@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KPIs — Indicadores, Metas e Gestão do Desempenho | JB Process &amp; Tech</title>
+<meta name="description" content="E-book técnico gratuito sobre KPIs: dado, métrica, indicador e KPI, indicadores de resultado e de processo, ficha técnica, linha de base e metas, OEE, FPY, OTIF, MTBF/MTTR, segurança e pessoas, gráfico de processo (XmR), gestão visual, análise de desvios, dashboards e Power BI, caso simulado, checklists, roteiro de 90 dias e exercícios.">
+<meta name="author" content="Bruno Hipólito">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://jbprocesstech.com.br/ebooks/kpis/">
+<meta property="og:type" content="book">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="JB Process &amp; Tech">
+<meta property="og:title" content="KPIs — Indicadores, Metas e Gestão do Desempenho">
+<meta property="og:description" content="Ficha técnica, linha de base, OEE, FPY, OTIF, MTBF/MTTR, gráfico XmR, gestão visual, Power BI, caso simulado e exercícios.">
+<meta property="og:url" content="https://jbprocesstech.com.br/ebooks/kpis/">
+<meta property="og:image" content="https://jbprocesstech.com.br/ebooks/kpis/og-kpis.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Capa do e-book KPIs — JB Process &amp; Tech">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KPIs — Indicadores, Metas e Gestão do Desempenho">
+<meta name="twitter:description" content="Ficha técnica, linha de base, OEE, FPY, OTIF, MTBF/MTTR, gráfico XmR, gestão visual, Power BI, caso simulado e exercícios.">
+<meta name="twitter:image" content="https://jbprocesstech.com.br/ebooks/kpis/og-kpis.png">
+<meta property="book:author" content="Bruno Hipólito">
+<meta property="book:release_date" content="2026-11-28">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Book", "name": "KPIs — Indicadores, Metas e Gestão do Desempenho", "bookEdition": "1ª edição", "inLanguage": "pt-BR", "author": {"@type": "Person", "name": "Bruno Hipólito", "jobTitle": "Fundador da JB Process & Tech"}, "publisher": {"@type": "Organization", "name": "JB Process & Tech", "url": "https://jbprocesstech.com.br/"}, "datePublished": "2026-11-28", "image": "https://jbprocesstech.com.br/ebooks/kpis/og-kpis.png", "copyrightYear": 2026, "copyrightHolder": {"@type": "Organization", "name": "JB Process & Tech"}, "url": "https://jbprocesstech.com.br/ebooks/kpis/", "isAccessibleForFree": true, "about": ["KPIs", "Indicadores de desempenho", "OEE", "OTIF", "Gestão visual", "Power BI", "Lean Seis Sigma"]}
+</script>
+<style>
+
+:root{
+--navy:#071A2B;--navy2:#0B2C46;--blue:#174A73;--teal:#0B7974;--cyan:#13A9A2;
+--green:#237A4A;--amber:#B26A0D;--red:#B63E35;--purple:#6B5FA8;--ink:#172330;
+--muted:#55667A;--line:#D9E2E9;--soft:#F4F8FA;--white:#FFF;--shadow:0 15px 42px rgba(7,26,43,.10)
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#EDF2F5;color:var(--ink);font:16px/1.68 Inter,Segoe UI,Arial,sans-serif}
+a{color:var(--teal)}
+.hero{min-height:94vh;display:flex;align-items:center;position:relative;overflow:hidden;color:white;
+background:radial-gradient(circle at 82% 19%,rgba(19,169,162,.30),transparent 28%),radial-gradient(circle at 72% 75%,rgba(35,122,74,.18),transparent 25%),linear-gradient(135deg,#05131F,#092B45 58%,#0B6267)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(black,transparent)}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-180px;bottom:-220px;border:1px solid #ffffff20;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05}
+.hero-inner{width:100%;max-width:1200px;margin:auto;padding:80px 42px;position:relative;z-index:1;text-align:center}
+.premium-cover:after{content:"2026";position:absolute;right:40px;top:15px;font-size:84px;font-weight:900;color:#ffffff08;letter-spacing:-.06em}
+.brand{font-size:14px;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:#A7F3D0}
+.cover-meta{margin-top:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#A9C9D9}
+.cover-grid{display:grid;grid-template-columns:1fr;justify-items:center;margin-top:32px;text-align:center}
+.cover-left{display:flex;flex-direction:column;align-items:center;max-width:940px}
+.eyebrow{display:inline-block;margin-top:34px;padding:7px 12px;border:1px solid #ffffff35;border-radius:999px;color:#D8F5F0;font-size:13px}
+h1{font-size:clamp(62px,10vw,112px);line-height:.88;letter-spacing:-.06em;margin:22px 0 18px}
+.subtitle{font-size:27px;line-height:1.35;max-width:930px;color:#DBE8F0;margin:auto}
+.cover-strap{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#9FDCD6;max-width:880px;margin:21px auto 0}
+.hero-note{margin:34px auto 0;max-width:840px;color:#C7D8E4;font-size:19px}
+.cover-bottom{margin-top:44px;padding-top:17px;border-top:1px solid #ffffff28;color:#C8DAE5;font-size:13px;letter-spacing:.045em;text-align:center;max-width:900px;margin-left:auto;margin-right:auto}
+nav{position:sticky;top:0;z-index:30;background:#fffffff8;border-bottom:1px solid var(--line);backdrop-filter:blur(9px)}
+nav .inner{max-width:1200px;margin:auto;padding:10px 30px;display:flex;gap:6px;overflow:auto}
+nav a{white-space:nowrap;text-decoration:none;font-size:12.5px;color:var(--blue);padding:8px 9px;border-radius:8px}
+nav a:hover{background:#EDF4F7}
+main{max-width:1200px;margin:auto;padding:34px}
+section{background:white;border-radius:24px;padding:42px;margin:28px 0;box-shadow:var(--shadow)}
+.chapter{border-top:6px solid var(--teal)}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:850;color:var(--teal)}
+h2{font-size:37px;line-height:1.1;letter-spacing:-.025em;margin:8px 0 14px;color:var(--navy)}
+h3{font-size:24px;line-height:1.25;color:var(--blue);margin:31px 0 10px}
+h4{font-size:17px;color:var(--navy);margin:20px 0 7px}
+.lead{font-size:19px;color:var(--muted);max-width:970px}.small{font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:19px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;background:white}.soft{background:var(--soft)}.card h3,.card h4{margin-top:0}
+.badge{display:inline-block;padding:5px 9px;border-radius:999px;background:#E5F7F4;color:#0A635F;font-size:12px;font-weight:800}
+.callout{border-left:5px solid var(--teal);background:#EFFAF8;border-radius:14px;padding:18px 20px;margin:21px 0}
+.warn{border-left-color:var(--amber);background:#FFF8EA}.danger{border-left-color:var(--red);background:#FFF1EF}.ok{border-left-color:var(--green);background:#F0FAF4}
+.quote{font-size:23px;line-height:1.5;color:var(--navy);font-weight:700;border-left:4px solid var(--cyan);padding:10px 0 10px 22px;margin:22px 0}
+.attribution{display:block;font-size:13px;color:var(--muted);font-weight:500;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:17px 0}th{background:#EAF1F6;color:var(--navy);text-align:left;padding:11px;border-bottom:2px solid #C7D3DD}td{padding:10px 11px;border-bottom:1px solid #E4EAF0;vertical-align:top}tr:hover td{background:#FAFCFD}
+ul,ol{padding-left:23px}li{margin:6px 0}
+.toc{columns:2;column-gap:34px}.toc a{display:block;break-inside:avoid;padding:9px 0;border-bottom:1px solid #E6EBEF;text-decoration:none;color:var(--blue)}.toc b{color:var(--teal);display:inline-block;min-width:36px}
+.flow{display:flex;gap:9px;align-items:stretch;flex-wrap:wrap;margin:20px 0}.step{flex:1;min-width:135px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-weight:800;color:var(--blue)}.arrow{display:flex;align-items:center;font-size:23px;font-weight:900;color:var(--teal)}
+.visual{border:1px solid var(--line);border-radius:20px;padding:19px;background:linear-gradient(#FCFEFF,#F3F8FA);margin:24px 0;overflow:hidden}.visual-title{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:850;color:var(--muted);margin-bottom:8px}svg{display:block;width:100%;height:auto}
+.pill{display:inline-block;padding:6px 9px;border-radius:999px;background:#EDF4F8;color:var(--blue);font-size:13px;font-weight:700;margin:3px}
+.formula{display:block;background:#091F32;color:#E5F5F3;border-radius:14px;padding:16px 18px;font-family:Consolas,monospace;margin:12px 0}
+.author{border-left:5px solid var(--blue);background:#F4F8FB}.author h3{margin-top:0}.author .name{font-size:21px;color:var(--navy);font-weight:850}.author .contrib{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-weight:850}
+.timeline{position:relative;padding-left:30px}.timeline:before{content:"";position:absolute;left:9px;top:6px;bottom:8px;width:3px;background:#C8E3DF}.time{position:relative;margin:19px 0}.time:before{content:"";position:absolute;left:-26px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--teal);border:3px solid #DDF2EF}.time b{color:var(--navy)}
+.case{background:#081E30;color:#E5EEF4}.case h2,.case h3,.case h4,.case .quote{color:white}.case .lead,.case .small{color:#C9D8E3}.case .card{background:#ffffff0d;border-color:#ffffff20}.case table{background:white;color:var(--ink)}.case th{background:#E8F0F5}
+.kpi{font-size:31px;font-weight:900;color:var(--navy)}.kpi-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.case .kpi,.case .kpi-label{color:white}
+.refs li{margin:11px 0}.refs a{word-break:break-word}.reference-note{background:#F8FAFB;border:1px solid var(--line);border-radius:15px;padding:16px;margin-top:22px;font-size:13px;color:#516171}.reference-note b{color:var(--navy)}
+.glossary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.term{border:1px solid var(--line);border-radius:14px;padding:13px}.term b{color:var(--navy)}
+.s-card{position:relative;overflow:hidden}.s-card .num{font-size:54px;line-height:1;font-weight:900;color:#D8EDEB;position:absolute;right:12px;top:9px}.s-card strong{display:block;font-size:20px;color:var(--navy);margin-bottom:4px}.s-card em{font-style:normal;font-size:12px;color:var(--teal);text-transform:uppercase;font-weight:800;letter-spacing:.08em}
+.score{display:grid;grid-template-columns:160px 1fr 60px;gap:10px;align-items:center;margin:8px 0;font-size:13px}.bar{height:13px;border-radius:999px;background:#E7EDF1;overflow:hidden}.bar i{height:100%;display:block;background:linear-gradient(90deg,#0B7974,#13A9A2);border-radius:999px}
+.message-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.message-card{position:relative;border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px 58px;background:linear-gradient(135deg,#FFFFFF,#F6FAFB)}.message-card span{position:absolute;left:17px;top:18px;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:white;font-size:11px;font-weight:900}.message-card strong{display:block;color:var(--navy);font-size:16px;line-height:1.35}.message-card p{margin:7px 0 0;color:var(--muted);font-size:14px}
+.author-signoff{margin-top:26px;padding:24px;border-radius:18px;background:linear-gradient(135deg,#071A2B,#0B4F59);color:white}.author-signoff span{display:block;font-size:11px;letter-spacing:.14em;color:#A7F3D0;text-transform:uppercase;font-weight:800}.author-signoff strong{display:block;font-size:24px;margin-top:5px}
+.back-toc{float:right;font-size:11px;text-decoration:none;color:var(--teal);background:#EAF7F5;border-radius:999px;padding:5px 9px;margin-top:-2px}
+.footer{text-align:center;padding:44px 30px 65px;color:#657586;font-size:13px}
+@media(max-width:900px){main{padding:18px}section{padding:28px}.grid2,.grid3,.grid4,.grid5,.glossary,.message-grid{grid-template-columns:1fr}.toc{columns:1}h2{font-size:31px}.hero-inner{padding:58px 24px}.subtitle{font-size:21px}.premium-cover:after{right:20px;top:20px;font-size:64px}.score{grid-template-columns:110px 1fr 45px}}
+@page{size:A4;margin:15mm 14mm 17mm 14mm;@bottom-left{content:"JB Process & Tech • KPIs";font-size:8pt;color:#7A8792}@bottom-right{content:"Página " counter(page);font-size:8pt;color:#7A8792}}
+@page cover{size:A4;margin:0}
+@media print{
+*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+body{background:#fff;font-size:10.2pt;line-height:1.52}
+nav{display:none!important}main{max-width:none;padding:0}
+.hero{page:cover;width:210mm;height:297mm;min-height:297mm;margin:0;break-after:page;overflow:hidden}
+.hero-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:297mm;max-width:none;padding:26mm 18mm 17mm;text-align:center}
+.cover-grid{grid-template-columns:1fr;justify-items:center;margin-top:14mm}.cover-left{max-width:150mm}.cover-left h1{font-size:64pt}.subtitle{font-size:20pt}.hero-note{font-size:10.5pt;max-width:128mm}.cover-strap{font-size:8.5pt}.cover-bottom{position:absolute;left:18mm;right:18mm;bottom:18mm}.premium-cover:after{right:18mm;top:14mm;font-size:52pt}
+section{box-shadow:none;border-radius:0;padding:0;margin:0 0 8mm;background:#fff}
+section.chapter{break-before:page;border-top:0;padding-top:0}#sumario{break-before:page}
+h2{font-size:23pt;margin-top:0}h3{font-size:14.5pt}h4{font-size:11.5pt}h2,h3,h4{break-after:avoid-page}
+p,li{orphans:3;widows:3}.lead{font-size:11.5pt}.grid2,.grid3,.grid4,.grid5,.message-grid{gap:4mm}.visual,.card,table{break-inside:avoid}.back-toc{display:none}
+}
+
+/* 1ª edição — classes adicionais */
+.ph{background:#FFF1B8;color:#5A4300;border:1px dashed #C79A00;border-radius:6px;padding:1px 6px;font-weight:800;font-style:normal}
+.exercise{border:1px solid var(--line);border-left:5px solid var(--purple);border-radius:14px;padding:16px 18px;margin:16px 0;background:#FAF9FE}
+.exercise b.n{color:var(--purple)}
+.answer{border:1px solid var(--line);border-left:5px solid var(--green);border-radius:14px;padding:14px 18px;margin:14px 0;background:#F6FBF8}
+.check td:last-child,.check th:last-child{text-align:center;width:120px}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right}
+.cta{background:linear-gradient(135deg,#071A2B,#0B4F59);color:#fff;border-radius:22px;padding:30px}
+.cta h2,.cta h3{color:#fff}.cta p{color:#D6E6EE}
+.cta .btn{display:inline-block;background:#13A9A2;color:#05131F;font-weight:900;text-decoration:none;padding:12px 18px;border-radius:12px;margin:8px 8px 0 0}
+.lead-form{background:#fff;color:var(--ink);border-radius:16px;padding:20px;margin-top:18px}
+.lead-form label{display:block;font-size:13px;font-weight:800;color:var(--navy);margin:10px 0 4px}
+.lead-form input,.lead-form select{width:100%;padding:10px;border:1px solid #B9C7D2;border-radius:10px;font:inherit}
+.lead-form .consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:12px}.lead-form .consent input{width:auto;margin-top:4px}
+.lead-form button{margin-top:14px;background:#9AA8B4;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:900}
+@media print{.lead-form{display:none}.footer{break-before:avoid;page-break-before:avoid;break-inside:avoid;padding:8px 10px;font-size:11px}.cta{padding:22px;break-inside:avoid;page-break-inside:avoid}.cta .btn{border:1px solid #13A9A2}}
+
+
+.case table{background:#fff;color:var(--ink)}.case table a{color:#0B7974}.case .formula{color:var(--ink)}
+@media print{.grid4{grid-template-columns:repeat(4,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}.grid2,.glossary,.message-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* destaque do livro */
+.book-promo{display:grid;grid-template-columns:230px 1fr;gap:30px;align-items:center;border:1px solid var(--line);border-left:6px solid var(--cyan);border-radius:22px;padding:28px;background:linear-gradient(135deg,#F4FBFA,#EEF5FA)}
+.bp-cover img{width:100%;height:auto;border-radius:12px;box-shadow:0 18px 40px rgba(7,26,43,.28)}
+.book-promo h2{margin:6px 0 4px}.bp-sub{color:var(--blue);font-weight:800;font-size:18px;margin:0 0 10px}
+.bp-benefits{margin:16px 0}.bp-benefits .card{padding:12px 14px;font-size:14px;color:var(--muted)}.bp-benefits strong{color:var(--navy)}
+.bp-actions .btn{display:inline-block;background:var(--teal);color:#fff;font-weight:900;text-decoration:none;padding:12px 18px;border-radius:12px;margin:4px 8px 0 0}.bp-actions .btn.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.bp-note{margin-top:12px}
+@media(max-width:900px){.book-promo{grid-template-columns:1fr}.bp-cover{max-width:220px}}
+@media print{.book-promo{break-inside:avoid;page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-inner premium-cover">
+<div class="brand">JB Process &amp; Tech • Knowledge Series</div>
+<div class="cover-meta">Edição Técnica Premium • 1ª edição • 2026 • Excelência Operacional</div>
+<div class="cover-grid"><div class="cover-left">
+<div class="eyebrow">E-book técnico gratuito • com fichas, caso simulado, checklists e exercícios</div>
+<h1>KPIs</h1>
+<div class="subtitle">Indicadores, Metas e Gestão do Desempenho</div>
+<p class="cover-strap">Ficha Técnica • Linha de Base • OEE • OTIF • FPY • MTBF/MTTR • Variação (XmR) • Gestão Visual • Power BI • Lean Seis Sigma</p>
+<p class="hero-note">Um guia aprofundado para transformar números em decisões: definir o que medir, garantir que o dado é confiável, ler a variação e reagir de forma sistemática na rotina da operação.</p>
+</div></div>
+<div class="cover-bottom">Autor: <strong>Bruno Hipólito</strong> • Master Black Belt em Lean Seis Sigma • Definir → Medir → Comparar → Interpretar → Reagir → Padronizar</div>
+</div></header>
+<nav><div class="inner"><a href="#sumario">Sumário</a><a href="#introducao">Introdução</a><a href="#conceitos">Conceitos</a><a href="#autores">Autores</a><a href="#tipos">Tipos</a><a href="#escolher">Escolher KPIs</a><a href="#ficha-indicador">Ficha técnica</a><a href="#dado">Dado</a><a href="#seguranca">Segurança</a><a href="#qualidade">Qualidade</a><a href="#entrega">Entrega</a><a href="#ativos">OEE / MTBF</a><a href="#custo">Custo</a><a href="#metas">Metas</a><a href="#variacao">Variação</a><a href="#visual">Gestão visual</a><a href="#desvios">Desvios</a><a href="#dashboards">Power BI</a><a href="#erros">Erros</a><a href="#lss">Lean Seis Sigma</a><a href="#caso">Caso</a><a href="#checklists">Checklists</a><a href="#roteiro">Roteiro</a><a href="#mapa">Mapa</a><a href="#mensagens">Mensagens</a><a href="#exercicios">Exercícios</a><a href="#gabarito">Gabarito</a><a href="#glossario">Glossário</a><a href="#referencias">Referências</a><a href="#livro">Livro</a><a href="#contato">Contato</a></div></nav>
+<main>
+<section id="ficha">
+<div class="kicker">Ficha técnica</div><h2>Sobre esta edição</h2>
+<table>
+<tr><th>Título</th><td>KPIs — Indicadores, Metas e Gestão do Desempenho</td></tr>
+<tr><th>Edição</th><td>1ª edição • publicada em 28/11/2026</td></tr>
+<tr><th>Autor</th><td>Bruno Hipólito — fundador da JB Process &amp; Tech; Master Black Belt em Lean Seis Sigma</td></tr>
+<tr><th>Editora</th><td>JB Process &amp; Tech • Knowledge Series</td></tr>
+<tr><th>Licença de uso</th><td>© 2026 JB Process &amp; Tech. Todos os direitos reservados. Uso pessoal; proibida a reprodução, total ou parcial, sem autorização.</td></tr>
+<tr><th>Como citar</th><td>HIPÓLITO, Bruno. <em>KPIs: indicadores, metas e gestão do desempenho</em>. 1. ed. JB Process &amp; Tech, 2026. Disponível em: https://jbprocesstech.com.br/ebooks/kpis/.</td></tr>
+</table>
+</section>
+<section id="nota">
+<div class="kicker">Nota ao leitor</div><h2>KPI não é número bonito. É número que muda a ação.</h2>
+<p class="lead">Este e-book trata os indicadores como um sistema de gestão — definição, dado, meta, leitura da variação e reação — e não como um painel de números.</p>
+<p>Os termos “indicador”, “métrica” e “KPI” aparecem como sinônimos em muitos materiais. Aqui, eles são separados (capítulo 1): um KPI é o indicador <strong>crítico</strong> para um objetivo, com meta, dono e rotina de reação. As fórmulas seguem as definições mais usuais na indústria e, quando existem, as normas aplicáveis; como as definições variam entre empresas, a recomendação central é registrá-las em uma ficha técnica (capítulo 5).</p>
+<div class="callout"><strong>Ponto central:</strong> o valor de um indicador não está no número, e sim na decisão que ele permite. Um sistema de KPIs maduro responde, para cada número, a três perguntas: <em>o que significa, quem age e o que acontece depois do vermelho?</em></div>
+<div class="callout warn"><strong>Sobre os dados.</strong> Todos os exemplos numéricos, o caso integrado (capítulo 19) e os exercícios usam dados <strong>fictícios ou simulados</strong>, construídos para fins didáticos e conferidos por script. Este e-book <strong>não apresenta cases reais, clientes ou estatísticas de mercado</strong>. As referências às normas foram conferidas em novembro de 2026; consulte sempre a versão vigente.</div>
+<div class="quote">Medir não é gerenciar. Gerenciar é usar a medição para decidir, agir e aprender.</div>
+</section>
+<section id="sumario">
+<div class="kicker">Sumário</div><h2>Mapa do e-book</h2>
+<div class="toc"><a href="#introducao"><b>00</b>KPIs como Sistema de Decisão, não como Painel</a><a href="#conceitos"><b>01</b>Dado, Métrica, Indicador e KPI</a><a href="#autores"><b>02</b>Autores e Referências Conceituais</a><a href="#tipos"><b>03</b>Tipos de Indicadores e a Árvore de Desempenho</a><a href="#escolher"><b>04</b>Como Escolher KPIs: da Estratégia ao Número</a><a href="#ficha-indicador"><b>05</b>A Ficha Técnica do Indicador</a><a href="#dado"><b>06</b>Qualidade do Dado e Definição Operacional</a><a href="#seguranca"><b>07</b>KPIs de Segurança e Pessoas</a><a href="#qualidade"><b>08</b>KPIs de Qualidade e de Processo</a><a href="#entrega"><b>09</b>KPIs de Entrega e Fluxo</a><a href="#ativos"><b>10</b>KPIs de Ativos: OEE, MTBF e MTTR</a><a href="#custo"><b>11</b>KPIs de Produtividade e Custo</a><a href="#metas"><b>12</b>Metas e Linha de Base</a><a href="#variacao"><b>13</b>Variação: Sinal ou Ruído?</a><a href="#visual"><b>14</b>Gestão Visual e Rotina de Indicadores</a><a href="#desvios"><b>15</b>Análise de Desvios, PDCA e Plano de Reação</a><a href="#dashboards"><b>16</b>Dashboards e Power BI: do Dado ao Painel</a><a href="#erros"><b>17</b>Erros Comuns e Como Evitá-los</a><a href="#lss"><b>18</b>KPIs no Lean Seis Sigma</a><a href="#caso"><b>19</b>Aplicação Industrial: do Painel ao Resultado</a><a href="#checklists"><b>20</b>Checklist e Modelos Práticos (para imprimir)</a><a href="#roteiro"><b>21</b>Roteiro de Implantação em 90 Dias</a><a href="#mapa"><b>22</b>Mapa Mental Executivo dos KPIs</a><a href="#mensagens"><b>23</b>Mensagens-chave do Autor</a><a href="#exercicios"><b>24</b>Exercícios de Fixação</a><a href="#gabarito"><b>25</b>Gabarito Comentado</a><a href="#glossario"><b>26</b>Glossário</a><a href="#referencias"><b>27</b>Referências</a><a href="#autor"><b>••</b>Sobre o autor e próximos passos</a><a href="#livro"><b>••</b>Para aprofundar: o livro Gestão de Indicadores</a></div>
+</section>
+<section class="chapter" id="introducao"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Introdução</div><h2>KPIs como Sistema de Decisão, não como Painel</h2>
+<p class="lead">Quase toda empresa mede muita coisa. Poucas conseguem dizer, ao olhar para um número, o que devem fazer a seguir. A distância entre medir e decidir é o tema deste e-book.</p>
+<p>Um indicador de desempenho só tem valor quando muda uma conversa, uma prioridade ou uma ação. Se o número é coletado, formatado, apresentado em reunião e arquivado sem que nada aconteça, ele é custo, não gestão. Por isso, o e-book trata os <strong>KPIs como um sistema</strong>: definição clara, dado confiável, meta com base de comparação, leitura que separa sinal de ruído, rotina de reação e dono para cada número.</p>
+<h3>O que você encontra aqui</h3>
+<div class="grid3">
+<div class="card soft"><span class="badge">Conceito</span><h4>Linguagem comum</h4><p>Dado, métrica, indicador, KPI, meta e linha de base, com critérios para decidir o que merece ser chamado de “chave”.</p></div>
+<div class="card soft"><span class="badge">Método</span><h4>Do objetivo ao número</h4><p>Alinhamento estratégico, ficha técnica do indicador, qualidade do dado, metas, variação e análise de desvios.</p></div>
+<div class="card soft"><span class="badge">Prática</span><h4>Indústria no Gemba</h4><p>OEE, FPY, refugo, OTIF, lead time, MTBF/MTTR, segurança e pessoas, gestão visual, dashboards, checklists e roteiro de 90 dias.</p></div>
+</div>
+<div class="callout"><strong>Para quem é:</strong> líderes de produção, qualidade, manutenção, logística e melhoria contínua; analistas de dados que constroem painéis; estudantes de engenharia e gestão. Não exige conhecimento prévio de estatística, mas pressupõe familiaridade com a rotina de uma operação.</div>
+<div class="visual"><div class="visual-title">Figura 1 — Da medição à decisão: onde a maioria dos sistemas para</div>
+<svg viewBox="0 0 1050 400" role="img" aria-label="Escada da medição à decisão"><g font-family="Arial" text-anchor="middle"><rect x="40" y="270" width="190" height="90" rx="12" fill="#CDEBE7"/><text x="135" y="304" fill="#071A2B" font-size="26" font-weight="700">1. Medir</text><text x="135" y="330" fill="#4B5E70" font-size="15">coletar o dado</text><rect x="240" y="215" width="190" height="145" rx="12" fill="#CDEBE7"/><text x="335" y="249" fill="#071A2B" font-size="26" font-weight="700">2. Definir</text><text x="335" y="275" fill="#4B5E70" font-size="15">ficha, fórmula, fonte</text><rect x="440" y="160" width="190" height="200" rx="12" fill="#E3EEF4"/><text x="535" y="194" fill="#071A2B" font-size="26" font-weight="700">3. Comparar</text><text x="535" y="220" fill="#4B5E70" font-size="15">linha de base e meta</text><rect x="640" y="105" width="190" height="255" rx="12" fill="#E3EEF4"/><text x="735" y="139" fill="#071A2B" font-size="26" font-weight="700">4. Interpretar</text><text x="735" y="165" fill="#4B5E70" font-size="15">sinal × ruído</text><rect x="840" y="50" width="190" height="310" rx="12" fill="#0B7974"/><text x="935" y="84" fill="#FFFFFF" font-size="26" font-weight="700">5. Reagir</text><text x="935" y="110" fill="#D7F4F0" font-size="15">ação, verificação, padrão</text><text x="235" y="38" fill="#627283" font-size="15" font-weight="700">Onde mais se investe</text><path d="M60 50H410" stroke="#9BB7C6" stroke-width="2"/><text x="820" y="38" fill="#B63E35" font-size="15" font-weight="700">Onde o valor aparece (e falta disciplina)</text><path d="M620 50H1020" stroke="#B63E35" stroke-width="2"/></g></svg>
+</div>
+<p>A Figura 1 resume a lógica do e-book. Cada degrau exige uma competência diferente: <em>medir</em> é técnica; <em>definir</em> é gestão; <em>comparar com meta</em> é estratégia; <em>interpretar a variação</em> é estatística básica; <em>reagir</em> é liderança. Programas de indicadores costumam investir pesado nos dois primeiros degraus e quase nada nos três últimos.</p>
+</section>
+
+<section class="chapter" id="conceitos"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 1</div><h2>Dado, Métrica, Indicador e KPI</h2>
+<p class="lead">Os quatro termos são usados como sinônimos no dia a dia. Separá-los evita painéis com 80 “KPIs” dos quais nenhum é chave.</p>
+<table><thead><tr><th>Termo</th><th>O que é</th><th>Exemplo (fictício)</th></tr></thead><tbody>
+<tr><td><strong>Dado</strong></td><td>Registro bruto de um fato, sem contexto.</td><td>37 peças refugadas no turno.</td></tr>
+<tr><td><strong>Métrica</strong></td><td>Medida definida e padronizada de um atributo.</td><td>Quantidade de peças refugadas por turno.</td></tr>
+<tr><td><strong>Indicador</strong></td><td>Métrica colocada em relação a uma base que permite comparar e interpretar (razão, taxa, índice).</td><td>Taxa de refugo = 37 ÷ 2.500 peças produzidas = 1,48%.</td></tr>
+<tr><td><strong>KPI</strong> (<em>Key Performance Indicator</em>)</td><td>Indicador que mede um aspecto crítico para o sucesso do objetivo estratégico, com meta, dono e rotina de reação.</td><td>Taxa de refugo da linha 3, meta de 1,2% no trimestre, dono: supervisor da linha, revisada diariamente.</td></tr>
+<tr><td><strong>Meta</strong></td><td>Valor-alvo, com prazo, para um indicador.</td><td>1,2% até 31/03.</td></tr>
+<tr><td><strong>Linha de base</strong></td><td>Desempenho medido antes da intervenção; é a referência para dizer se houve melhoria.</td><td>1,9% (média das últimas 12 semanas).</td></tr>
+</tbody></table>
+<p>Observe que 37 peças refugadas, isoladamente, nada dizem: pode ser muito num turno de 400 peças e pouco num de 40.000. A <strong>razão</strong> com o volume (taxa) é o que transforma métrica em indicador. E o indicador só vira <em>chave</em> quando existe uma pergunta de negócio por trás: “estamos perdendo margem e capacidade por refugo na linha que mais pesa no resultado?”.</p>
+<h3>Quando um indicador merece o título de KPI</h3>
+<ul>
+<li>Está ligado a um <strong>objetivo</strong> do negócio ou da área, e esse objetivo é crítico no horizonte considerado.</li>
+<li>Há <strong>dono</strong> identificável, que consegue influenciar o resultado.</li>
+<li>Tem <strong>meta</strong> e <strong>linha de base</strong>; sem elas, não existe “bom” nem “ruim”.</li>
+<li>É medido com <strong>frequência compatível</strong> com a velocidade em que a ação pode ser tomada.</li>
+<li>Provoca uma <strong>reação definida</strong> quando sai do esperado (plano de reação).</li>
+</ul>
+<div class="callout warn"><strong>Regra prática:</strong> se, quando o número piorar, ninguém souber quem age nem como, ele pode ser um indicador útil de acompanhamento, mas ainda não é um KPI.</div>
+<h3>Indicador, eficiência, eficácia e efetividade</h3>
+<p>Em muitos textos de gestão aparecem três ideias que convém não misturar: <strong>eficácia</strong> (atingir o resultado desejado — produzir o que foi pedido, com a qualidade pedida), <strong>eficiência</strong> (usar poucos recursos para produzir esse resultado — horas, material, energia) e <strong>efetividade</strong> (o resultado produz o impacto esperado para o cliente ou para o negócio). Um processo pode ser eficiente e ineficaz: produzir muito rápido o que ninguém pediu. Por isso, um conjunto equilibrado de KPIs inclui medidas dos três tipos.</p>
+</section>
+
+<section class="chapter" id="autores"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 2</div><h2>Autores e Referências Conceituais</h2>
+<p class="lead">As ideias deste e-book dialogam com a literatura clássica de medição de desempenho, qualidade e manutenção. Abaixo, o que cada referência contribui — em síntese própria, sem citações literais.</p>
+<div class="card author"><div class="contrib">Desempenho em múltiplas perspectivas</div><div class="name">Robert S. Kaplan e David P. Norton</div>
+<p>No artigo “The Balanced Scorecard — Measures That Drive Performance” (<em>Harvard Business Review</em>, jan.–fev. 1992) e no livro <em>The Balanced Scorecard: Translating Strategy into Action</em> (Harvard Business School Press, 1996), propõem olhar o desempenho por quatro perspectivas — financeira, clientes, processos internos e aprendizado e crescimento — e ligar medidas à estratégia. A contribuição central para este e-book é a ideia de que indicadores devem traduzir objetivos estratégicos, e não apenas acumular números financeiros do passado.</p></div>
+<div class="card author"><div class="contrib">KPIs “de verdade” e a regra 10/80/10</div><div class="name">David Parmenter</div>
+<p>Em <em>Key Performance Indicators: Developing, Implementing, and Using Winning KPIs</em> (Wiley, 4. ed., 2020), Parmenter distingue quatro tipos de medida: indicadores-chave de resultado (KRIs), indicadores de resultado (RIs), indicadores de desempenho (PIs) e KPIs propriamente ditos. Para ele, muita medida chamada de KPI é, na verdade, resultado de várias equipes, informa tarde demais e não diz onde agir. Sua regra 10/80/10 sugere, como limites superiores para uma organização, cerca de 10 KRIs, até 80 RIs e PIs e cerca de 10 KPIs. É uma referência de ordem de grandeza, não uma lei.</p></div>
+<div class="card author"><div class="contrib">Metas bem formuladas</div><div class="name">George T. Doran</div>
+<p>O artigo “There’s a S.M.A.R.T. way to write management’s goals and objectives” (<em>Management Review</em>, v. 70, n. 11, 1981) é a origem do acrônimo SMART. Na versão original, os critérios eram específico, mensurável, atribuível, realista e com prazo; versões posteriores trocam alguns termos (por exemplo, “alcançável” e “relevante”). O importante é que a meta seja clara o bastante para ser verificada.</p></div>
+<div class="card author"><div class="contrib">Variação e leitura de séries</div><div class="name">Donald J. Wheeler</div>
+<p>Em <em>Understanding Variation: The Key to Managing Chaos</em> (SPC Press, 2. ed., 2000), Wheeler defende que números de gestão sejam lidos como séries no tempo, com limites calculados a partir dos próprios dados (gráficos de processo, como o XmR), para separar variação rotineira de sinais reais. É a base do capítulo 13.</p></div>
+<div class="card author"><div class="contrib">OEE e as grandes perdas</div><div class="name">Seiichi Nakajima</div>
+<p><em>Introduction to TPM: Total Productive Maintenance</em> (Productivity Press, 1988) formaliza o OEE e as seis grandes perdas dos equipamentos. A norma <strong>ISO 22400-2:2014</strong> (indicadores de desempenho para gestão de operações de manufatura) também define o OEE como disponibilidade × efetividade × taxa de qualidade.</p></div>
+<div class="card author"><div class="contrib">Rotina de gestão e melhoria</div><div class="name">Masaaki Imai, Mike Rother e John Shook</div>
+<p>Imai (<em>Gemba Kaizen</em>), Rother (<em>Toyota Kata</em>, 2009) e Shook (<em>Managing to Learn</em>, 2008) tratam da gestão no local do trabalho, do ciclo de aprendizado e da forma como os indicadores alimentam a conversa entre líder e equipe. São a ponte entre o número e a rotina diária descrita nos capítulos 14 e 15.</p></div>
+<div class="card author"><div class="contrib">Normas de apoio</div><div class="name">ISO 22400-2, ABNT NBR 14280 e ABNT NBR ISO 9001</div>
+<p>A ISO 22400-2 padroniza definições de KPIs de manufatura. A ABNT NBR 14280 define taxas de frequência e de gravidade de acidentes. A ABNT NBR ISO 9001:2015 (item 9.1) exige que a organização determine o que precisa ser monitorado e medido, os métodos, quando medir e quando analisar os resultados.</p></div>
+<div class="callout"><strong>Como ler as referências:</strong> este e-book resume e interpreta; não substitui as fontes. As normas devem ser consultadas na versão vigente. Consulte o capítulo Referências para a lista completa.</div>
+</section>
+
+<section class="chapter" id="tipos"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 3</div><h2>Tipos de Indicadores e a Árvore de Desempenho</h2>
+<p class="lead">Um mesmo KPI pode ser excelente para o diretor e inútil para o supervisor. Classificar ajuda a decidir quem olha o quê, com que frequência e para fazer o quê.</p>
+<h3>Resultado × processo (<em>lagging</em> × <em>leading</em>)</h3>
+<div class="grid2">
+<div class="card soft"><span class="badge">Resultado (lagging)</span><h4>Mostra o que já aconteceu</h4><p>Reflete o efeito de muitas ações ao longo do tempo. É essencial para saber se a estratégia funciona, mas chega tarde para corrigir o turno. Exemplos: OTIF mensal, custo por unidade, reclamação de cliente, taxa de frequência de acidentes.</p></div>
+<div class="card soft"><span class="badge">Processo (leading)</span><h4>Mostra o que está acontecendo agora</h4><p>Mede o comportamento do processo que antecede o resultado e permite agir antes. Exemplos: aderência ao plano hora a hora, tempo de setup, cumprimento do plano preventivo, desvios de parâmetro de processo, condições inseguras registradas.</p></div>
+</div>
+<p>Um bom sistema liga os dois. O OTIF (resultado) depende de aderência ao plano, lead time e disponibilidade do gargalo (processo). Quando o OTIF cai, o gestor precisa descer a árvore até o indicador que o supervisor consegue mexer hoje.</p>
+<div class="visual"><div class="visual-title">Figura 2 — Árvore de desempenho (exemplo ilustrativo)</div>
+<svg viewBox="0 0 1050 470" role="img" aria-label="Árvore de desempenho de OTIF"><g font-family="Arial" text-anchor="middle"><g stroke="#9BB7C6" stroke-width="3" fill="none"><path d="M525 120V150H175V180"/><path d="M525 120V150H425V180"/><path d="M525 120V150H675V180"/><path d="M525 120V150H925V180"/><path d="M175 240V275"/><path d="M425 240V275"/><path d="M675 240V275"/><path d="M925 240V275"/></g><rect x="375" y="50" width="300" height="70" rx="14" fill="#0B7974"/><text x="525.0" y="82.0" fill="#FFFFFF" font-size="19" font-weight="700">OTIF</text><text x="525.0" y="105.0" fill="#FFFFFF" font-size="13" opacity=".85">resultado • dono: Planejamento e Logística</text><rect x="60" y="180" width="230" height="60" rx="14" fill="#E3EEF4"/><text x="175.0" y="207.0" fill="#071A2B" font-size="19" font-weight="700">Aderência ao programa</text><text x="175.0" y="230.0" fill="#071A2B" font-size="13" opacity=".85">processo • por turno</text><rect x="310" y="180" width="230" height="60" rx="14" fill="#E3EEF4"/><text x="425.0" y="207.0" fill="#071A2B" font-size="19" font-weight="700">OEE do gargalo</text><text x="425.0" y="230.0" fill="#071A2B" font-size="13" opacity=".85">processo • diário</text><rect x="560" y="180" width="230" height="60" rx="14" fill="#E3EEF4"/><text x="675.0" y="207.0" fill="#071A2B" font-size="19" font-weight="700">Lead time / WIP</text><text x="675.0" y="230.0" fill="#071A2B" font-size="13" opacity=".85">processo • semanal</text><rect x="810" y="180" width="230" height="60" rx="14" fill="#E3EEF4"/><text x="925.0" y="207.0" fill="#071A2B" font-size="19" font-weight="700">FPY do gargalo</text><text x="925.0" y="230.0" fill="#071A2B" font-size="13" opacity=".85">processo • por turno</text><rect x="60" y="275" width="230" height="100" rx="14" fill="#F5F9FB"/><text x="175.0" y="322.0" fill="#071A2B" font-size="19" font-weight="700">Ruptura de material</text><text x="175.0" y="345.0" fill="#071A2B" font-size="13" opacity=".85">setup • sequência do plano</text><rect x="310" y="275" width="230" height="100" rx="14" fill="#F5F9FB"/><text x="425.0" y="322.0" fill="#071A2B" font-size="19" font-weight="700">Disponibilidade</text><text x="425.0" y="345.0" fill="#071A2B" font-size="13" opacity=".85">Performance • Qualidade</text><rect x="560" y="275" width="230" height="100" rx="14" fill="#F5F9FB"/><text x="675.0" y="322.0" fill="#071A2B" font-size="19" font-weight="700">Tamanho de lote</text><text x="675.0" y="345.0" fill="#071A2B" font-size="13" opacity=".85">fila no gargalo • troca</text><rect x="810" y="275" width="230" height="100" rx="14" fill="#F5F9FB"/><text x="925.0" y="322.0" fill="#071A2B" font-size="19" font-weight="700">Padrão de ajuste</text><text x="925.0" y="345.0" fill="#071A2B" font-size="13" opacity=".85">inspeção na fonte • refugo</text><text x="525" y="425" fill="#627283" font-size="15">Cada nível explica o de cima: o gestor desce a árvore até o indicador em que alguém consegue agir hoje.</text></g></svg>
+</div>
+<h3>Outras classificações úteis</h3>
+<table><thead><tr><th>Critério</th><th>Tipos</th><th>Para que serve</th></tr></thead><tbody>
+<tr><td>Nível de gestão</td><td>Estratégico, tático, operacional</td><td>Define o público, a frequência e a granularidade do indicador.</td></tr>
+<tr><td>Direção desejada</td><td>Maior é melhor (OEE, FPY); menor é melhor (refugo, MTTR); faixa-alvo (nível de estoque)</td><td>Evita semáforo invertido no painel.</td></tr>
+<tr><td>Natureza</td><td>Absoluto (peças, horas) ou relativo (taxa, índice)</td><td>Relativos permitem comparar turnos, linhas e períodos de volumes diferentes.</td></tr>
+<tr><td>Dimensão</td><td>Segurança, Qualidade, Entrega, Custo, Pessoas, Ativos, Fluxo</td><td>Garante equilíbrio; melhorar custo à custa de segurança é falha de desenho.</td></tr>
+<tr><td>Horizonte</td><td>Tempo real, turno, dia, semana, mês</td><td>Alinha a frequência de medição à velocidade da ação possível.</td></tr>
+</tbody></table>
+<div class="callout"><strong>Ligação com os demais e-books:</strong> a organização dos indicadores por Segurança, Qualidade, Entrega, Custo, Pessoas, Ativos e Fluxo aparece também no e-book <a href="https://jbprocesstech.com.br/ebooks/excelencia-operacional-integrada/" target="_blank" rel="noopener">Excelência Operacional Integrada</a>. Aqui, o foco é aprofundar o <em>como definir, medir, ler e reagir</em>.</div>
+</section>
+
+<section class="chapter" id="escolher"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 4</div><h2>Como Escolher KPIs: da Estratégia ao Número</h2>
+<p class="lead">O erro mais comum é começar pelo que o sistema já mede. O caminho inverso funciona melhor: objetivo, fator crítico de sucesso, pergunta de gestão, indicador.</p>
+<div class="flow"><div class="step">Objetivo do negócio</div><div class="arrow">→</div><div class="step">Fator crítico de sucesso</div><div class="arrow">→</div><div class="step">Pergunta de gestão</div><div class="arrow">→</div><div class="step">Indicador candidato</div><div class="arrow">→</div><div class="step">Teste dos critérios</div><div class="arrow">→</div><div class="step">KPI com dono e meta</div></div>
+<h3>Exemplo de desdobramento (ilustrativo)</h3>
+<table><thead><tr><th>Etapa</th><th>Exemplo</th></tr></thead><tbody>
+<tr><td>Objetivo</td><td>Entregar pedidos completos e no prazo para os três maiores clientes.</td></tr>
+<tr><td>Fator crítico de sucesso</td><td>O gargalo da linha precisa produzir conforme o programa, sem parar por falta de material ou por falha.</td></tr>
+<tr><td>Pergunta de gestão</td><td>O gargalo está cumprindo o programa hora a hora? Onde perde tempo?</td></tr>
+<tr><td>Indicadores candidatos</td><td>Aderência ao programa; OEE do gargalo; minutos de parada por causa; OTIF (resultado).</td></tr>
+<tr><td>Escolha</td><td>OTIF como indicador de resultado; aderência ao programa e OEE do gargalo como KPIs de processo.</td></tr>
+</tbody></table>
+<h3>Teste dos critérios</h3>
+<p>Antes de adotar um indicador, aplique estas perguntas. Quanto mais respostas “não”, maior o risco de ele virar ruído.</p>
+<table class="check"><thead><tr><th>Critério</th><th>Pergunta de verificação</th><th>Sim / Não</th></tr></thead><tbody>
+<tr><td>Relevância</td><td>Se o número mudar, a decisão muda?</td><td>☐</td></tr>
+<tr><td>Acionabilidade</td><td>Existe alguém que consiga agir sobre ele?</td><td>☐</td></tr>
+<tr><td>Definição operacional</td><td>Duas pessoas calculariam o mesmo valor com os mesmos dados?</td><td>☐</td></tr>
+<tr><td>Confiabilidade do dado</td><td>A fonte é única, rastreável e auditável?</td><td>☐</td></tr>
+<tr><td>Oportunidade</td><td>O dado chega a tempo de a ação ainda ter efeito?</td><td>☐</td></tr>
+<tr><td>Comparabilidade</td><td>É relativo ao volume e permite comparar períodos e áreas?</td><td>☐</td></tr>
+<tr><td>Equilíbrio</td><td>Melhorá-lo não prejudica segurança, qualidade ou outro KPI?</td><td>☐</td></tr>
+<tr><td>Custo de medir</td><td>O benefício supera o esforço de coletar e manter?</td><td>☐</td></tr>
+</tbody></table>
+<h3>Quantos indicadores?</h3>
+<p>Não existe número mágico, mas existe um padrão: <strong>menos é melhor</strong>. Parmenter propõe como limites superiores 10 indicadores-chave de resultado, até 80 de resultado e desempenho e cerca de 10 KPIs para a organização inteira (regra 10/80/10); Kaplan e Norton, segundo Parmenter, recomendam no máximo cerca de 20 medidas num scorecard. Para uma <strong>linha de produção</strong>, uma regra prática, e portanto sujeita a adaptação, é ter de 5 a 8 indicadores visíveis no quadro, cobrindo Segurança, Qualidade, Entrega, Custo e Pessoas, e deixar o restante como consulta de apoio.</p>
+<h3>SMART aplicado à meta do KPI</h3>
+<table><thead><tr><th>Critério</th><th>Meta fraca</th><th>Meta bem formulada (exemplo fictício)</th></tr></thead><tbody>
+<tr><td>Específica</td><td>“Reduzir perdas.”</td><td>Reduzir o refugo da linha 3 (peças refugadas ÷ peças produzidas).</td></tr>
+<tr><td>Mensurável</td><td>“Melhorar bastante.”</td><td>De 1,9% (linha de base) para 1,2%.</td></tr>
+<tr><td>Atribuível</td><td>“A fábrica.”</td><td>Supervisor da linha 3, com apoio da Qualidade.</td></tr>
+<tr><td>Realista</td><td>“Zero refugo em 30 dias.”</td><td>Meta coerente com a capacidade do processo e com as ações previstas.</td></tr>
+<tr><td>Temporal</td><td>“Em breve.”</td><td>Até 31/03, com revisão quinzenal.</td></tr>
+</tbody></table>
+<div class="callout danger"><strong>Alerta:</strong> a meta SMART resolve a clareza, mas não garante que o indicador certo foi escolhido. Uma meta perfeita para o indicador errado só otimiza o problema errado.</div>
+</section>
+
+<section class="chapter" id="ficha-indicador"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 5</div><h2>A Ficha Técnica do Indicador</h2>
+<p class="lead">Se o indicador não cabe em uma página, com fórmula, fonte, frequência, meta e dono, ele ainda não está definido. A ficha técnica é o contrato que impede “três valores em três reuniões”.</p>
+<p>A ficha é o documento mestre do indicador. Ela deve ser curta, estar acessível a quem usa o número e ser revisada quando o processo ou o sistema de dados mudar. Uma mesma sigla, como OTIF ou FPY, pode ter definições diferentes entre empresas e até entre áreas da mesma empresa; a ficha elimina a ambiguidade.</p>
+<h3>Campos essenciais</h3>
+<table><thead><tr><th>Campo</th><th>O que registrar</th></tr></thead><tbody>
+<tr><td>Nome e código</td><td>Nome inequívoco e identificador (ex.: ENT-01).</td></tr>
+<tr><td>Objetivo / pergunta</td><td>Qual decisão o indicador apoia.</td></tr>
+<tr><td>Dimensão e tipo</td><td>Segurança, Qualidade, Entrega, Custo, Pessoas, Ativos ou Fluxo; resultado ou processo.</td></tr>
+<tr><td>Fórmula</td><td>Numerador, denominador, unidade e arredondamento.</td></tr>
+<tr><td>Regras de inclusão e exclusão</td><td>O que entra e o que sai (ex.: paradas planejadas, pedidos cancelados, lotes de teste).</td></tr>
+<tr><td>Fonte e sistema</td><td>Onde nasce o dado (ERP, MES, apontamento manual, planilha controlada) e quem é o responsável por ele.</td></tr>
+<tr><td>Frequência de coleta e de análise</td><td>Com que frequência é medido e com que frequência é analisado em reunião.</td></tr>
+<tr><td>Direção desejada</td><td>Maior é melhor, menor é melhor ou faixa-alvo.</td></tr>
+<tr><td>Linha de base e meta</td><td>Valor e período de referência; meta e prazo.</td></tr>
+<tr><td>Limites de alerta</td><td>Faixas de cor ou limites estatísticos (capítulo 13).</td></tr>
+<tr><td>Dono e usuários</td><td>Quem responde pelo resultado e quem usa o número.</td></tr>
+<tr><td>Plano de reação</td><td>O que fazer, quem aciona e em quanto tempo quando sai do esperado.</td></tr>
+<tr><td>Versão e data</td><td>Controle de revisão da definição.</td></tr>
+</tbody></table>
+<h3>Exemplo preenchido: OTIF (dados fictícios)</h3>
+<table>
+<tr><th style="width:26%">Campo</th><th>Conteúdo</th></tr>
+<tr><td>Nome / código</td><td>OTIF — pedidos entregues no prazo e completos • ENT-01</td></tr>
+<tr><td>Pergunta</td><td>Estamos entregando ao cliente o que prometemos, na data prometida?</td></tr>
+<tr><td>Fórmula</td><td>nº de pedidos entregues completos e dentro da janela acordada ÷ nº de pedidos com entrega prevista no período × 100</td></tr>
+<tr><td>Regras</td><td>Janela de aceitação: data acordada, tolerância de 0 dia; “completo” = 100% das linhas do pedido na quantidade pedida; pedidos cancelados pelo cliente e entregas de amostra ficam fora.</td></tr>
+<tr><td>Fonte</td><td>Sistema de expedição (data de saída) e confirmação de recebimento do cliente; responsável pelo dado: Logística.</td></tr>
+<tr><td>Frequência</td><td>Coleta diária; análise semanal (tático) e mensal (estratégico).</td></tr>
+<tr><td>Direção</td><td>Maior é melhor.</td></tr>
+<tr><td>Linha de base / meta</td><td>86% (média das últimas 12 semanas) / 92% até 30/06.</td></tr>
+<tr><td>Limites</td><td>Verde ≥ 92%; amarelo 88–92%; vermelho &lt; 88%.</td></tr>
+<tr><td>Dono</td><td>Gerente de Planejamento e Logística.</td></tr>
+<tr><td>Reação</td><td>Pedido atrasado ou incompleto abre registro de causa em até 24 h; três semanas seguidas em vermelho exigem análise A3.</td></tr>
+<tr><td>Versão</td><td>v1 • 28/11/2026 (exemplo)</td></tr>
+</table>
+<div class="callout"><strong>Dica de gestão:</strong> mantenha as fichas num único local controlado (pasta compartilhada, wiki ou o próprio modelo de dados do painel). O capítulo 20 traz o modelo em branco para imprimir.</div>
+</section>
+
+<section class="chapter" id="dado"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 6</div><h2>Qualidade do Dado e Definição Operacional</h2>
+<p class="lead">Um KPI é tão confiável quanto o dado que o alimenta. Discutir meta sobre um número que ninguém confia é uma das formas mais caras de perder tempo.</p>
+<h3>Definição operacional</h3>
+<p>Uma definição operacional diz exatamente <em>como</em> medir. Considere “tempo de setup”. Ele termina quando a máquina liga ou quando sai a primeira peça boa? Inclui a espera pelo mecânico? Cada resposta muda o número. A definição deve ser tão clara que uma pessoa nova consiga medir sem perguntar.</p>
+<h3>Seis perguntas sobre o dado</h3>
+<table><thead><tr><th>Dimensão</th><th>Pergunta</th><th>Sintoma de problema</th></tr></thead><tbody>
+<tr><td>Exatidão</td><td>O valor representa o que aconteceu?</td><td>Apontamentos arredondados, horário “fechado” de cabeça.</td></tr>
+<tr><td>Completude</td><td>Todos os eventos estão registrados?</td><td>Microparadas e retrabalho que não aparecem.</td></tr>
+<tr><td>Consistência</td><td>O mesmo evento é registrado igual em turnos e áreas?</td><td>Causas de parada com códigos diferentes para o mesmo problema.</td></tr>
+<tr><td>Oportunidade</td><td>O dado chega a tempo?</td><td>Painel atualizado só no dia 5 do mês seguinte.</td></tr>
+<tr><td>Unicidade</td><td>Há uma única versão da verdade?</td><td>Planilhas paralelas com valores diferentes.</td></tr>
+<tr><td>Rastreabilidade</td><td>É possível chegar ao registro original?</td><td>Número sem origem identificável.</td></tr>
+</tbody></table>
+<h3>Medir o sistema de medição</h3>
+<p>Quando o dado é gerado por uma medição (peso, dimensão, tempo cronometrado, inspeção visual), vale a lógica da análise do sistema de medição (MSA), apresentada no e-book de <a href="https://jbprocesstech.com.br/ebooks/six-sigma/" target="_blank" rel="noopener">Six Sigma</a>. Se dois inspetores classificam a mesma peça de formas diferentes, a taxa de refugo mede, em parte, o inspetor. Em dados manuais, uma auditoria simples já ajuda: compare uma amostra de apontamentos com a observação direta no Gemba.</p>
+<h3>Regras de ouro para a rotina de dados</h3>
+<ul>
+<li><strong>Capture na fonte e uma única vez.</strong> Digitar o mesmo dado em três lugares multiplica o erro.</li>
+<li><strong>Padronize códigos</strong> (causas de parada, tipos de defeito) com lista curta e exemplos.</li>
+<li><strong>Calcule razões a partir dos totais</strong>, nunca por média de percentuais (capítulo 16).</li>
+<li><strong>Registre mudanças de definição</strong> na ficha e marque o ponto no gráfico; a série antes e depois pode não ser comparável.</li>
+<li><strong>Trate dado ausente</strong> de forma explícita; “vazio” não deve virar “zero”.</li>
+</ul>
+<div class="callout warn"><strong>Dados pessoais e LGPD:</strong> indicadores de pessoas (absenteísmo, saúde, desempenho individual) podem envolver dados pessoais, inclusive sensíveis. A Lei Geral de Proteção de Dados (Lei nº 13.709/2018) exige finalidade, necessidade e segurança no tratamento. Prefira indicadores agregados por equipe e evite expor dados individuais em quadros públicos. Consulte o jurídico ou o encarregado de dados da empresa.</div>
+</section>
+
+<section class="chapter" id="seguranca"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 7</div><h2>KPIs de Segurança e Pessoas</h2>
+<p class="lead">Segurança vem primeiro no quadro e na reunião. Nos indicadores de pessoas, o cuidado maior é com definição, contexto e privacidade.</p>
+<div class="callout warn"><strong>Sobre os exemplos dos capítulos 7 a 11:</strong> todos os números são <strong>fictícios e ilustrativos</strong>, construídos para demonstrar o cálculo e conferidos por script. Não representam nenhuma empresa real nem servem como referência de mercado.</div>
+<h3>Taxa de frequência de acidentes</h3>
+<p>A ABNT NBR 14280:2001 define a taxa de frequência como o número de acidentes por milhão de horas-homem de exposição ao risco. As horas-homem devem vir de folha de ponto ou registro equivalente, incluindo horas extras e excluindo horas pagas e não trabalhadas (férias, licenças).</p>
+<div class="formula">Taxa de frequência = (nº de acidentes × 1.000.000) ÷ horas-homem de exposição ao risco</div>
+<p><strong>Exemplo (fictício):</strong> 2 acidentes no ano e 400.000 horas-homem (200 pessoas × 2.000 h): (2 × 1.000.000) ÷ 400.000 = <strong>5,00</strong>.</p>
+<div class="callout warn"><strong>Cuidado com a base:</strong> a NBR 14280 prevê taxas distintas (todos os acidentes; acidentados com lesão com afastamento; sem afastamento). Outras metodologias, como a da OSHA, usam 200.000 horas como base. Defina qual taxa acompanha e não compare números calculados com bases diferentes.</div>
+<h3>Taxa de gravidade</h3>
+<div class="formula">Taxa de gravidade = (dias perdidos + dias debitados) × 1.000.000 ÷ horas-homem de exposição ao risco</div>
+<p><strong>Exemplo (fictício):</strong> 45 dias computados e as mesmas 400.000 horas-homem: 45 × 1.000.000 ÷ 400.000 = <strong>112,5</strong>.</p>
+<h3>Indicadores de processo em segurança</h3>
+<p>Como acidentes são eventos raros, olhar só para eles é olhar tarde. Indicadores <em>leading</em> ajudam a agir antes: condições inseguras registradas e tratadas, quase-acidentes reportados, diálogos de segurança realizados, ações de inspeção concluídas no prazo, treinamentos obrigatórios em dia. Cuidado: um <em>aumento</em> de quase-acidentes reportados pode significar cultura de relato melhorando, não piora do risco. Interprete com a equipe.</p>
+<h3>Absenteísmo</h3>
+<div class="formula">Absenteísmo (%) = horas de ausência ÷ horas programadas de trabalho × 100</div>
+<p><strong>Exemplo (fictício):</strong> 220 pessoas × 176 h = 38.720 h programadas; 1.549 h de ausência. 1.549 ÷ 38.720 = <strong>4,0%</strong>. Defina na ficha quais ausências entram (faltas, atestados, atrasos) e quais são excluídas (férias, licenças legais planejadas). Sem essa regra, o número não é comparável entre empresas nem entre áreas.</p>
+<h3>Outros indicadores de pessoas</h3>
+<ul>
+<li><strong>Polivalência:</strong> habilidades certificadas ÷ habilidades requeridas na matriz de competências.</li>
+<li><strong>Horas de treinamento por pessoa</strong> e <strong>cumprimento do plano de treinamento</strong>: úteis se ligados à necessidade real do posto.</li>
+<li><strong>Rotatividade (<em>turnover</em>):</strong> existem várias fórmulas em uso (por exemplo, usando a média de admissões e desligamentos sobre o efetivo médio). Escolha uma, documente na ficha e mantenha.</li>
+<li><strong>Participação em melhoria:</strong> sugestões implementadas por pessoa, mais útil que sugestões recebidas.</li>
+</ul>
+<div class="callout"><strong>Princípio:</strong> indicadores de pessoas servem para melhorar o sistema de trabalho, não para expor indivíduos. Use-os em nível de equipe e com contexto.</div>
+</section>
+
+<section class="chapter" id="qualidade"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 8</div><h2>KPIs de Qualidade e de Processo</h2>
+<p class="lead">Qualidade na ótica de KPI é perguntar quanto do que entrou no processo saiu bom <em>de primeira</em>. O que depende de reinspeção e retrabalho esconde custo e capacidade.</p>
+<h3>Refugo e retrabalho</h3>
+<div class="formula">Taxa de refugo = peças refugadas ÷ peças produzidas × 100<br>Taxa de retrabalho = peças retrabalhadas ÷ peças produzidas × 100</div>
+<p><strong>Exemplo (fictício):</strong> em um mês, 12.000 peças produzidas, 150 refugadas e 360 retrabalhadas. Refugo = 1,25%; retrabalho = 3,0%. Olhar só o refugo esconde que o retrabalho é mais de duas vezes maior e consome horas, energia e capacidade.</p>
+<h3>FPY e RTY</h3>
+<div class="formula">FPY (rendimento na primeira passagem) = unidades boas sem retrabalho ÷ unidades iniciadas<br>RTY (rendimento acumulado) = FPY₁ × FPY₂ × … × FPYₙ</div>
+<p>Com os mesmos dados: (12.000 − 150 − 360) ÷ 12.000 = 11.490 ÷ 12.000 = <strong>95,75%</strong>. Já o RTY mostra por que processos com muitas etapas “aparentemente boas” entregam pouco de primeira. <strong>Exemplo (fictício):</strong> quatro etapas com FPY de 98%, 96%, 99% e 95% resultam em 0,98 × 0,96 × 0,99 × 0,95 = <strong>88,5%</strong>. Mais de 11% das unidades precisam de algum retrabalho ou são descartadas em alguma etapa.</p>
+<div class="callout ok"><strong>Por que o RTY importa:</strong> ele revela a “fábrica oculta” de retrabalho e reinspeção. É um dos indicadores de processo mais úteis em projetos Six Sigma; veja o e-book <a href="https://jbprocesstech.com.br/ebooks/six-sigma/" target="_blank" rel="noopener">Six Sigma</a> para a relação com DPMO e capacidade.</div>
+<h3>PPM e DPMO</h3>
+<div class="formula">PPM = peças rejeitadas × 1.000.000 ÷ peças entregues<br>DPMO = defeitos × 1.000.000 ÷ (unidades × oportunidades de defeito por unidade)</div>
+<p><strong>Exemplo (fictício):</strong> 18 peças rejeitadas pelo cliente em 60.000 entregues = <strong>300 PPM</strong>. Em outro processo, 27 defeitos em 1.800 unidades, cada uma com 5 oportunidades de defeito: 27 ÷ (1.800 × 5) × 10⁶ = <strong>3.000 DPMO</strong>. O conceito de “oportunidade” precisa ser definido com cuidado; sem isso, o DPMO pode ser manipulado.</p>
+<h3>Outros KPIs de qualidade</h3>
+<ul>
+<li><strong>Reclamações de cliente</strong> por milhão de peças ou por mil entregas.</li>
+<li><strong>Custo da má qualidade (COPQ):</strong> refugo, retrabalho, reinspeção, garantia e devoluções convertidos em valor; só tem credibilidade se a Controladoria validar o método.</li>
+<li><strong>Índices de capacidade (Cp, Cpk, Pp, Ppk)</strong> para características críticas, com amostragem e medição confiáveis (ver e-book de Six Sigma).</li>
+<li><strong>Eficácia de ações corretivas:</strong> reincidência do mesmo defeito no período definido.</li>
+</ul>
+<table><thead><tr><th>KPI</th><th>Tipo</th><th>Direção</th><th>Cuidado</th></tr></thead><tbody>
+<tr><td>Refugo</td><td>Processo/resultado</td><td>Menor é melhor</td><td>Defina se inclui peças sucateadas na inspeção final e partidas de máquina.</td></tr>
+<tr><td>Retrabalho</td><td>Processo</td><td>Menor é melhor</td><td>Só aparece se houver registro disciplinado.</td></tr>
+<tr><td>FPY / RTY</td><td>Processo</td><td>Maior é melhor</td><td>Não confundir FPY com “aprovação final”, que inclui peças retrabalhadas.</td></tr>
+<tr><td>PPM do cliente</td><td>Resultado</td><td>Menor é melhor</td><td>Depende de o cliente retornar o dado; atraso típico.</td></tr>
+</tbody></table>
+</section>
+
+<section class="chapter" id="entrega"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 9</div><h2>KPIs de Entrega e Fluxo</h2>
+<p class="lead">Entrega é a dimensão que o cliente enxerga primeiro. Fluxo é a que explica por que a entrega falha.</p>
+<h3>OTIF — <em>On Time In Full</em></h3>
+<div class="formula">OTIF = pedidos entregues no prazo <u>e</u> completos ÷ pedidos com entrega prevista no período × 100</div>
+<p><strong>Exemplo (fictício):</strong> 400 pedidos no mês; 372 no prazo; 380 completos; 356 simultaneamente no prazo e completos. OTIF = 356 ÷ 400 = <strong>89,0%</strong>. No prazo = 93,0%; completos = 95,0%.</p>
+<div class="callout warn"><strong>OTIF não é o produto de OT × IF.</strong> 93% × 95% daria 88,35%, que difere dos 89,0% reais porque os pedidos atrasados e os incompletos não são independentes. Meça sempre pelo número de pedidos que cumprem as duas condições juntas. Defina também a unidade de contagem (pedido, linha do pedido ou quantidade), a janela de aceitação e quem mede (a empresa ou o cliente), pois cada escolha muda o valor.</div>
+<h3>Lead time e Lei de Little</h3>
+<div class="formula">Lead time = WIP ÷ taxa de saída (throughput)</div>
+<p>A Lei de Little (L = λW, J. D. C. Little, 1961) relaciona estoque em processo, taxa de saída e tempo de atravessamento. <strong>Exemplo (fictício):</strong> 600 unidades em processo e saída média de 150 unidades por dia: lead time = 600 ÷ 150 = <strong>4 dias</strong>. Para reduzir o prazo sem aumentar a velocidade, a alavanca é reduzir WIP.</p>
+<h3>Eficiência do ciclo do processo</h3>
+<div class="formula">PCE = tempo de valor agregado ÷ lead time total × 100</div>
+<p><strong>Exemplo (fictício):</strong> 45 min de trabalho que agrega valor em 1.440 min (1 dia) de lead time: 45 ÷ 1.440 = <strong>3,1%</strong>. É comum que fluxos não otimizados tenham PCE baixo; o dado ajuda a mostrar onde está a espera.</p>
+<h3>Aderência ao plano</h3>
+<div class="formula">Aderência = quantidade (ou horas) produzida conforme o plano ÷ quantidade planejada × 100</div>
+<p><strong>Exemplo (fictício):</strong> 9.120 peças conforme o programa de 9.600: <strong>95,0%</strong>. Defina se o excesso de produção “compensa” a falta de outro item; em geral não deve. A aderência hora a hora é um dos melhores KPIs de processo para a supervisão.</p>
+<h3>Outros indicadores de entrega e fluxo</h3>
+<ul>
+<li><strong>Giro de estoque</strong> e <strong>cobertura</strong> (dias de estoque): definição de custo e de estoque médio precisa ser padronizada.</li>
+<li><strong>Tempo de setup</strong> (da última peça boa à primeira peça boa) e <strong>tempo de troca</strong> (ver SMED no e-book de <a href="https://jbprocesstech.com.br/ebooks/lean-manufacturing/" target="_blank" rel="noopener">Lean Manufacturing</a>).</li>
+<li><strong>Aderência ao <em>takt</em></strong> e <strong>tempo de atravessamento por família</strong>.</li>
+<li><strong>Nível de serviço</strong> do almoxarifado interno e <strong>rupturas</strong> de material na linha.</li>
+</ul>
+</section>
+
+<section class="chapter" id="ativos"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 10</div><h2>KPIs de Ativos: OEE, MTBF e MTTR</h2>
+<p class="lead">O OEE resume em um número como o equipamento usa o tempo disponível. Seu valor está menos no percentual e mais na decomposição das perdas.</p>
+<h3>OEE (<em>Overall Equipment Effectiveness</em>)</h3>
+<div class="formula">Disponibilidade = tempo de operação ÷ tempo de carga<br>Performance = (peças produzidas × ciclo ideal) ÷ tempo de operação<br>Qualidade = peças boas ÷ peças produzidas<br>OEE = Disponibilidade × Performance × Qualidade</div>
+<p>O OEE foi sistematizado por Nakajima no contexto do TPM. A ISO 22400-2 o define como disponibilidade × efetividade × taxa de qualidade. O <em>tempo de carga</em> é o tempo planejado para produzir, depois de descontadas as paradas planejadas (refeição, reunião, manutenção programada).</p>
+<h4>Exemplo calculado (dados fictícios)</h4>
+<p>Um turno de 480 min tem 40 min de paradas planejadas. O tempo de carga é 440 min. Houve 36 min de falhas e 24 min de setup, logo o tempo de operação foi 440 − 36 − 24 = 380 min. O ciclo ideal é 0,40 min/peça (150 peças/hora). Foram produzidas 840 peças, das quais 798 boas.</p>
+<table class="num"><thead><tr><th>Componente</th><th>Cálculo</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>Disponibilidade</td><td>380 ÷ 440</td><td>86,4%</td></tr>
+<tr><td>Performance</td><td>(840 × 0,40) ÷ 380 = 336 ÷ 380</td><td>88,4%</td></tr>
+<tr><td>Qualidade</td><td>798 ÷ 840</td><td>95,0%</td></tr>
+<tr><td><strong>OEE</strong></td><td>86,4% × 88,4% × 95,0% = (798 × 0,40) ÷ 440 = 319,2 ÷ 440</td><td><strong>72,5%</strong></td></tr>
+</tbody></table>
+<div class="visual"><div class="visual-title">Figura 3 — Cascata de perdas do turno em minutos (OEE = 72,5%)</div>
+<svg viewBox="0 0 900 360" role="img" aria-label="Cascata de perdas do OEE"><line x1="60" y1="300.0" x2="880" y2="300.0" stroke="#D9E2E9"/><text x="54" y="304.0" text-anchor="end" font-family="Arial" font-size="12" fill="#172330">0</text><line x1="60" y1="248.9" x2="880" y2="248.9" stroke="#D9E2E9"/><text x="54" y="252.9" text-anchor="end" font-family="Arial" font-size="12" fill="#172330">100</text><line x1="60" y1="197.8" x2="880" y2="197.8" stroke="#D9E2E9"/><text x="54" y="201.8" text-anchor="end" font-family="Arial" font-size="12" fill="#172330">200</text><line x1="60" y1="146.7" x2="880" y2="146.7" stroke="#D9E2E9"/><text x="54" y="150.7" text-anchor="end" font-family="Arial" font-size="12" fill="#172330">300</text><line x1="60" y1="95.6" x2="880" y2="95.6" stroke="#D9E2E9"/><text x="54" y="99.6" text-anchor="end" font-family="Arial" font-size="12" fill="#172330">400</text><rect x="70" y="75.1" width="110" height="224.9" fill="#0B7974" rx="4"/><text x="125.0" y="67.1" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#172330">440 min</text><text x="125.0" y="322" text-anchor="middle" font-family="Arial" font-size="12.5" fill="#172330">Tempo de carga</text><rect x="208" y="75.1" width="110" height="18.4" fill="#B63E35" rx="4"/><text x="263.0" y="67.1" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#172330">−36 min</text><text x="263.0" y="322" text-anchor="middle" font-family="Arial" font-size="12.5" fill="#172330">Falhas</text><rect x="346" y="93.5" width="110" height="12.3" fill="#B63E35" rx="4"/><text x="401.0" y="85.5" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#172330">−24 min</text><text x="401.0" y="322" text-anchor="middle" font-family="Arial" font-size="12.5" fill="#172330">Setup</text><rect x="484" y="105.8" width="110" height="22.5" fill="#B26A0D" rx="4"/><text x="539.0" y="97.8" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#172330">−44 min</text><text x="539.0" y="322" text-anchor="middle" font-family="Arial" font-size="12.5" fill="#172330">Velocidade</text><rect x="622" y="128.3" width="110" height="8.6" fill="#B63E35" rx="4"/><text x="677.0" y="120.3" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#172330">−16,8 min</text><text x="677.0" y="322" text-anchor="middle" font-family="Arial" font-size="12.5" fill="#172330">Defeitos (equiv.)</text><rect x="760" y="136.9" width="110" height="163.1" fill="#237A4A" rx="4"/><text x="815.0" y="128.9" text-anchor="middle" font-family="Arial" font-size="14" font-weight="700" fill="#172330">319,2 min</text><text x="815.0" y="322" text-anchor="middle" font-family="Arial" font-size="12.5" fill="#172330">Tempo produtivo</text></svg>
+</div>
+<p>A leitura da cascata: dos 440 min de carga, 60 min foram perdidos por parada (36 de falha e 24 de setup); 44 min por velocidade abaixo do ideal (380 − 336); e 16,8 min equivalentes por peças defeituosas (42 peças × 0,40 min). Restaram <strong>319,2 min de tempo plenamente produtivo</strong>. Esse tipo de decomposição direciona a ação: setup pede SMED; falha pede manutenção autônoma e planejada; velocidade pede análise de microparadas e ajustes.</p>
+<div class="callout warn"><strong>Cuidados com o OEE:</strong> (1) o valor depende do que se considera “tempo de carga” e “ciclo ideal”; documente. (2) Não compare OEE de equipamentos diferentes sem alinhar as regras. (3) Um OEE alto no equipamento errado não melhora a entrega: priorize o gargalo. (4) Meta de 100% não é realista; use a evolução e a decomposição. Para o contexto de TPM e as seis grandes perdas, veja o e-book de <a href="https://jbprocesstech.com.br/ebooks/lean-manufacturing/" target="_blank" rel="noopener">Lean Manufacturing</a>.</div>
+<h3>MTBF e MTTR</h3>
+<div class="formula">MTBF = tempo total de operação ÷ nº de falhas<br>MTTR = tempo total de reparo ÷ nº de falhas<br>Disponibilidade inerente = MTBF ÷ (MTBF + MTTR)</div>
+<p><strong>Exemplo (fictício):</strong> em 600 h de calendário planejado houve 12 falhas e 30 h de reparo. Tempo de operação = 600 − 30 = 570 h. MTBF = 570 ÷ 12 = <strong>47,5 h</strong>; MTTR = 30 ÷ 12 = <strong>2,5 h</strong>; disponibilidade inerente = 47,5 ÷ 50 = <strong>95,0%</strong>.</p>
+<p>O MTBF mede a <em>confiabilidade</em> (com que frequência falha); o MTTR mede a <em>manutenibilidade</em> (com que rapidez se recupera). Ações diferentes atuam em cada um: análise de causa de falha e manutenção preditiva elevam o MTBF; peças sobressalentes, padrões de reparo e diagnóstico rápido reduzem o MTTR. A norma europeia EN 15341 (<em>Maintenance — Maintenance Key Performance Indicators</em>) trata de indicadores de manutenção; em qualquer caso, a definição do que conta como “falha” deve estar na ficha.</p>
+<h3>Outros indicadores de ativos</h3>
+<ul><li>Cumprimento do plano preventivo (ordens executadas no prazo ÷ programadas).</li><li>Proporção de manutenção planejada × corretiva.</li><li>Backlog de manutenção em horas.</li><li>Cumprimento de rotinas de manutenção autônoma.</li></ul>
+</section>
+
+<section class="chapter" id="custo"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 11</div><h2>KPIs de Produtividade e Custo</h2>
+<p class="lead">Produtividade só é boa notícia quando mede o que o cliente valoriza. Produzir mais do que se vende apenas converte capital em estoque.</p>
+<h3>Produtividade</h3>
+<div class="formula">Produtividade = saída (unidades boas) ÷ entrada (horas-homem, horas-máquina, energia)</div>
+<p><strong>Exemplo (fictício):</strong> 8.400 peças boas com 420 horas-homem = <strong>20 peças por hora-homem</strong>. Ela só é comparável se a mistura de produtos for parecida; para famílias diferentes, converta para uma unidade equivalente (por exemplo, minutos-padrão).</p>
+<h3>Custo de conversão por unidade</h3>
+<div class="formula">Custo de conversão por unidade = (mão de obra + energia + manutenção + custos indiretos) ÷ unidades boas</div>
+<p><strong>Exemplo (fictício):</strong> R$ 84.000 + R$ 21.000 + R$ 12.600 + R$ 22.400 = R$ 140.000. Para 8.400 unidades boas: R$ 140.000 ÷ 8.400 = <strong>R$ 16,67 por unidade</strong>. Os valores são ilustrativos; a definição dos rateios deve ser validada com a Controladoria.</p>
+<h3>Ganho de produtividade não é, automaticamente, economia financeira</h3>
+<p>Horas liberadas só viram resultado financeiro quando são realocadas para algo que gera valor mensurável: menos hora extra, mais volume vendido, menos serviço contratado. Antes disso, trata-se de <em>ganho de capacidade</em> ou de produtividade. Essa distinção, também usada no e-book de <a href="https://jbprocesstech.com.br/ebooks/5s/" target="_blank" rel="noopener">5S</a>, protege a credibilidade do sistema de indicadores.</p>
+<h3>Outros indicadores de custo</h3>
+<ul>
+<li>Custo por tonelada, por litro ou por peça, conforme o produto.</li>
+<li>Energia específica (kWh por unidade produzida).</li>
+<li>Consumo de materiais e rendimento (yield) em relação ao teórico.</li>
+<li>Perdas físicas convertidas em valor.</li>
+</ul>
+<table><thead><tr><th>Dimensão</th><th>KPI de resultado (exemplos)</th><th>KPI de processo (exemplos)</th></tr></thead><tbody>
+<tr><td>Segurança</td><td>Taxa de frequência e de gravidade</td><td>Condições inseguras tratadas; diálogos de segurança</td></tr>
+<tr><td>Qualidade</td><td>PPM do cliente; reclamações; COPQ</td><td>FPY; refugo; retrabalho; Cpk de características críticas</td></tr>
+<tr><td>Entrega</td><td>OTIF; atraso médio</td><td>Aderência ao programa; ruptura de material; setup</td></tr>
+<tr><td>Custo</td><td>Custo de conversão; R$/t</td><td>Energia específica; yield; horas extras</td></tr>
+<tr><td>Ativos</td><td>Disponibilidade; custo de manutenção</td><td>OEE; MTBF; MTTR; preventivo no prazo</td></tr>
+<tr><td>Pessoas</td><td>Absenteísmo; rotatividade</td><td>Polivalência; treinamento no prazo</td></tr>
+<tr><td>Fluxo</td><td>Lead time; giro de estoque</td><td>WIP; PCE; aderência ao takt</td></tr>
+</tbody></table>
+</section>
+
+<section class="chapter" id="metas"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 12</div><h2>Metas e Linha de Base</h2>
+<p class="lead">Uma meta sem linha de base é um desejo. Uma linha de base sem noção de variação é uma foto: pode ter sido tirada num dia atípico.</p>
+<h3>Como estabelecer a linha de base</h3>
+<ol>
+<li><strong>Defina o período</strong> com dados suficientes e representativos (por exemplo, 12 semanas), cobrindo turnos, produtos e sazonalidades relevantes.</li>
+<li><strong>Verifique a estabilidade</strong> do período com um gráfico de processo (capítulo 13). Se a série é instável, a média é só uma referência provisória.</li>
+<li><strong>Registre o contexto:</strong> mix de produtos, equipamentos, equipes e eventos atípicos (greve, parada geral, lançamento).</li>
+<li><strong>Congele a definição:</strong> a linha de base só vale se calculada com a mesma fórmula da ficha.</li>
+</ol>
+<h3>De onde vem a meta</h3>
+<table><thead><tr><th>Fonte</th><th>Quando faz sentido</th><th>Risco</th></tr></thead><tbody>
+<tr><td>Necessidade do cliente ou do contrato</td><td>Requisito externo (nível de serviço, PPM máximo).</td><td>Ignorar a capacidade do processo.</td></tr>
+<tr><td>Orçamento e estratégia</td><td>Meta derivada de objetivo financeiro.</td><td>Desdobrar de cima para baixo sem plano de ação.</td></tr>
+<tr><td>Melhor desempenho já demonstrado (<em>demonstrated best</em>)</td><td>Existe uma semana ou turno que provou ser possível.</td><td>O melhor resultado pode ter sido sorte ou condição especial.</td></tr>
+<tr><td>Capacidade do processo</td><td>Dados estáveis que mostram o que o processo entrega de forma consistente.</td><td>Meta abaixo da necessidade do cliente.</td></tr>
+<tr><td>Benchmark externo</td><td>Quando há dados comparáveis e definições idênticas.</td><td>Comparar números calculados de forma diferente.</td></tr>
+</tbody></table>
+<h3>Meta e plano de ação andam juntos</h3>
+<p>Meta sem plano é pressão. Para cada meta relevante, escreva a pergunta: “quais mudanças no processo nos levam até lá?”. Se a resposta for “vamos nos esforçar mais”, a meta dificilmente será atingida de forma sustentável; se a variação natural do processo é maior que o gap a fechar, parte das “conquistas” ou “fracassos” do mês será apenas ruído.</p>
+<h3>Variação relativa × pontos percentuais</h3>
+<p>Confusão clássica: o refugo caiu de 2,0% para 1,5%. A redução foi de <strong>0,5 ponto percentual</strong> (p.p.), ou de <strong>25% em termos relativos</strong> ((2,0 − 1,5) ÷ 2,0). Ambos os números são corretos, mas respondem a perguntas diferentes. Especifique sempre qual está sendo usado na meta.</p>
+<h3>Semáforo e metas escalonadas</h3>
+<p>Um semáforo de duas ou três cores deve ter critério explícito: verde (meta atingida), amarelo (atenção, dentro da tolerância), vermelho (ação obrigatória). Metas escalonadas (trimestrais, por exemplo) ajudam a manter o ritmo, desde que o plano de ação acompanhe cada degrau. Não ajuste a meta durante o período para “ficar verde”: registre a revisão com justificativa e data.</p>
+<div class="callout warn"><strong>Lei de Goodhart:</strong> na formulação popularizada por Marilyn Strathern (1997), “quando uma medida se torna uma meta, deixa de ser uma boa medida”. Metas individuais agressivas sobre um único indicador estimulam manipulação do número e sacrifício de outras dimensões. Use conjuntos equilibrados e discuta o <em>porquê</em> do número, não só o valor.</div>
+</section>
+
+<section class="chapter" id="variacao"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 13</div><h2>Variação: Sinal ou Ruído?</h2>
+<p class="lead">Todo indicador oscila. A pergunta central da rotina de gestão é: “essa mudança é uma resposta real do processo ou apenas variação normal?”. Reagir ao ruído desperdiça energia e pode piorar o processo.</p>
+<p>Comparar o resultado de hoje com o de ontem, ou com o mesmo mês do ano anterior, é uma prática comum, mas produz explicações falsas: o número de ontem é só <em>uma</em> amostra do processo. Gráficos de processo, como o gráfico de valores individuais e amplitude móvel (<strong>XmR</strong>), de Wheeler, resolvem isso com limites calculados a partir dos próprios dados.</p>
+<h3>Como construir o gráfico XmR</h3>
+<ol>
+<li>Reúna de 15 a 20 pontos consecutivos (ou ao menos de 10 a 12, com cautela) de um período considerado estável.</li>
+<li>Calcule a média dos valores (<strong>x̄</strong>) e a média das amplitudes móveis (<strong>mR̄</strong>), isto é, o módulo da diferença entre pontos consecutivos.</li>
+<li>Limites naturais: <strong>LSC = x̄ + 2,66 × mR̄</strong> e <strong>LIC = x̄ − 2,66 × mR̄</strong>. A constante 2,66 vem de 3 ÷ 1,128, em que 1,128 é o fator de correção d₂ para amplitudes de dois pontos.</li>
+<li>Limite superior da amplitude móvel: <strong>3,268 × mR̄</strong>.</li>
+<li>Plote os pontos, a linha central e os limites. Observe sinais.</li>
+</ol>
+<h3>Exemplo com dados fictícios: taxa de refugo semanal (%)</h3>
+<p>Vinte semanas de taxa de refugo da linha 3 (valores ilustrativos). Os limites foram calculados com as semanas 1 a 14 (período de referência): x̄ = 2,03% e mR̄ = 0,29 p.p. Então LSC = 2,03 + 2,66 × 0,29 = <strong>2,81%</strong> e LIC = 2,03 − 2,66 × 0,29 = <strong>1,25%</strong>.</p>
+<div class="visual"><div class="visual-title">Figura 4 — Gráfico XmR da taxa de refugo semanal (dados fictícios)</div>
+<svg viewBox="0 0 900 380" role="img" aria-label="Gráfico XmR da taxa de refugo semanal"><line x1="60" y1="300.7" x2="880" y2="300.7" stroke="#E4EAF0"/><text x="54" y="304.7" text-anchor="end" font-family="Arial" font-size="12" fill="#172330">1,0%</text><line x1="60" y1="252.3" x2="880" y2="252.3" stroke="#E4EAF0"/><text x="54" y="256.3" text-anchor="end" font-family="Arial" font-size="12" fill="#172330">1,5%</text><line x1="60" y1="204.0" x2="880" y2="204.0" stroke="#E4EAF0"/><text x="54" y="208.0" text-anchor="end" font-family="Arial" font-size="12" fill="#172330">2,0%</text><line x1="60" y1="155.7" x2="880" y2="155.7" stroke="#E4EAF0"/><text x="54" y="159.7" text-anchor="end" font-family="Arial" font-size="12" fill="#172330">2,5%</text><line x1="60" y1="107.3" x2="880" y2="107.3" stroke="#E4EAF0"/><text x="54" y="111.3" text-anchor="end" font-family="Arial" font-size="12" fill="#172330">3,0%</text><line x1="60" y1="59.0" x2="880" y2="59.0" stroke="#E4EAF0"/><text x="54" y="63.0" text-anchor="end" font-family="Arial" font-size="12" fill="#172330">3,5%</text><rect x="70.0" y="30" width="553.7" height="290" fill="#EAF7F5" opacity=".6"/><text x="346.8" y="44" text-anchor="middle" font-family="Arial" font-size="12" fill="#0A635F" font-weight="700">período de referência (semanas 1–14)</text><line x1="60" y1="201.2" x2="880" y2="201.2" stroke="#174A73" stroke-width="2" stroke-dasharray=""/><text x="880" y="196.2" text-anchor="end" font-family="Arial" font-size="12.5" font-weight="700" fill="#174A73">x̄ = 2,03%</text><line x1="60" y1="126.1" x2="880" y2="126.1" stroke="#B63E35" stroke-width="2" stroke-dasharray="6 4"/><text x="880" y="121.1" text-anchor="end" font-family="Arial" font-size="12.5" font-weight="700" fill="#B63E35">LSC = 2,81%</text><line x1="60" y1="276.4" x2="880" y2="276.4" stroke="#B63E35" stroke-width="2" stroke-dasharray="6 4"/><text x="880" y="271.4" text-anchor="end" font-family="Arial" font-size="12.5" font-weight="700" fill="#B63E35">LIC = 1,25%</text><polyline points="80.0,223.3 121.1,194.3 162.1,213.7 203.2,175.0 244.2,204.0 285.3,233.0 326.3,184.7 367.4,165.3 408.4,213.7 449.5,204.0 490.5,194.3 531.6,223.3 572.6,184.7 613.7,204.0 654.7,68.7 695.8,194.3 736.8,213.7 777.9,184.7 818.9,204.0 860.0,223.3" fill="none" stroke="#0B7974" stroke-width="2.5"/><circle cx="80.0" cy="223.3" r="4.5" fill="#0B7974"/><text x="80.0" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">1</text><circle cx="121.1" cy="194.3" r="4.5" fill="#0B7974"/><text x="121.1" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">2</text><circle cx="162.1" cy="213.7" r="4.5" fill="#0B7974"/><text x="162.1" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">3</text><circle cx="203.2" cy="175.0" r="4.5" fill="#0B7974"/><text x="203.2" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">4</text><circle cx="244.2" cy="204.0" r="4.5" fill="#0B7974"/><text x="244.2" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">5</text><circle cx="285.3" cy="233.0" r="4.5" fill="#0B7974"/><text x="285.3" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">6</text><circle cx="326.3" cy="184.7" r="4.5" fill="#0B7974"/><text x="326.3" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">7</text><circle cx="367.4" cy="165.3" r="4.5" fill="#0B7974"/><text x="367.4" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">8</text><circle cx="408.4" cy="213.7" r="4.5" fill="#0B7974"/><text x="408.4" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">9</text><circle cx="449.5" cy="204.0" r="4.5" fill="#0B7974"/><text x="449.5" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">10</text><circle cx="490.5" cy="194.3" r="4.5" fill="#0B7974"/><text x="490.5" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">11</text><circle cx="531.6" cy="223.3" r="4.5" fill="#0B7974"/><text x="531.6" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">12</text><circle cx="572.6" cy="184.7" r="4.5" fill="#0B7974"/><text x="572.6" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">13</text><circle cx="613.7" cy="204.0" r="4.5" fill="#0B7974"/><text x="613.7" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">14</text><circle cx="654.7" cy="68.7" r="7" fill="#B63E35"/><text x="654.7" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">15</text><text x="664.7" y="66.7" font-family="Arial" font-size="13" font-weight="700" fill="#B63E35">sinal: 3,4%</text><circle cx="695.8" cy="194.3" r="4.5" fill="#0B7974"/><text x="695.8" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">16</text><circle cx="736.8" cy="213.7" r="4.5" fill="#0B7974"/><text x="736.8" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">17</text><circle cx="777.9" cy="184.7" r="4.5" fill="#0B7974"/><text x="777.9" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">18</text><circle cx="818.9" cy="204.0" r="4.5" fill="#0B7974"/><text x="818.9" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">19</text><circle cx="860.0" cy="223.3" r="4.5" fill="#0B7974"/><text x="860.0" y="340" text-anchor="middle" font-family="Arial" font-size="11" fill="#172330">20</text><text x="470.0" y="372" text-anchor="middle" font-family="Arial" font-size="12" fill="#627283">semana</text></svg>
+</div>
+<p>A semana 15 (3,4%) ultrapassa o LSC: <strong>é um sinal</strong>, ou seja, algo específico aconteceu (troca de lote de matéria-prima, ajuste errado, falha de inspeção) e vale investigar a causa. As demais semanas, mesmo as de 2,4% e de 1,7%, estão dentro dos limites: a oscilação entre elas é <strong>variação natural do processo</strong> e não deve gerar caça às bruxas. Para reduzir o refugo médio de 2,0% de forma duradoura, é preciso atuar no sistema (causas comuns), não em cada semana individual.</p>
+<h3>Regras usuais para detectar sinais</h3>
+<table><thead><tr><th>Sinal</th><th>Interpretação</th></tr></thead><tbody>
+<tr><td>Um ponto fora dos limites naturais</td><td>Causa especial provável; investigar o evento.</td></tr>
+<tr><td>Oito pontos consecutivos do mesmo lado da linha central</td><td>Mudança de nível do processo (para melhor ou pior).</td></tr>
+<tr><td>Dois de três pontos consecutivos no terço externo (próximo de um dos limites), do mesmo lado</td><td>Afastamento do nível habitual; observar e investigar.</td></tr>
+<tr><td>Tendência longa e monotônica (por exemplo, seis ou mais pontos subindo)</td><td>Deriva gradual; verificar desgaste, calibração, sazonalidade.</td></tr>
+</tbody></table>
+<div class="callout ok"><strong>Dois tipos de reação:</strong> <em>causa especial</em> (sinal) pede investigação do evento específico. <em>Causa comum</em> (variação natural) pede melhoria do sistema com método (DMAIC, A3, Kaizen). Tratar causa comum como especial gera “caça ao culpado”; tratar causa especial como comum deixa passar a oportunidade de aprender.</div>
+<h3>Limites estatísticos × metas</h3>
+<p>Os limites do gráfico descrevem <strong>o que o processo faz</strong> (a “voz do processo”); a meta descreve <strong>o que se deseja</strong> (a “voz do cliente” ou da estratégia). Se a meta de refugo for 1,2% e os limites naturais forem 1,25% a 2,81%, o processo, como está, não consegue atingi-la de forma consistente: exige mudança do sistema, não esforço. Essa distinção evita cobrar do turno o que depende de projeto.</p>
+</section>
+
+<section class="chapter" id="visual"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 14</div><h2>Gestão Visual e Rotina de Indicadores</h2>
+<p class="lead">Indicadores que ficam em um relatório mensal não gerenciam nada. A gestão diária transforma números em conversa curta, no local do trabalho, com decisão no mesmo dia.</p>
+<h3>O quadro de gestão à vista</h3>
+<p>Um quadro simples organizado por <strong>Segurança, Qualidade, Entrega, Custo e Pessoas</strong> (SQDCP, por vezes SQDCM, com Moral ou Motivação) é o padrão mais usado. Para cada dimensão, mostre o indicador, a meta, o resultado do período e um gráfico de tendência curto. Abaixo, um espaço para desvios e plano de ação.</p>
+<div class="grid3">
+<div class="card soft"><span class="badge">1</span><h4>Resultado hora a hora</h4><p>Planejado × realizado por hora (ou por bloco). Em branco ou vermelho = desvio, com motivo registrado no mesmo momento.</p></div>
+<div class="card soft"><span class="badge">2</span><h4>Tendência</h4><p>Gráfico dos últimos dias ou semanas, com linha de meta e, idealmente, limites do processo.</p></div>
+<div class="card soft"><span class="badge">3</span><h4>Pareto de causas</h4><p>As causas de parada ou defeito mais frequentes do período, para orientar o foco de ação.</p></div>
+</div>
+<div class="grid2" style="margin-top:14px">
+<div class="card soft"><span class="badge">4</span><h4>Plano de ação</h4><p>O que, quem, quando e status; o que está vencido aparece em vermelho.</p></div>
+<div class="card soft"><span class="badge">5</span><h4>Escalonamento</h4><p>Critério visível: quando o problema sobe de nível, a quem e em quanto tempo.</p></div>
+</div>
+<h3>Reuniões em camadas</h3>
+<table><thead><tr><th>Nível</th><th>Participantes</th><th>Frequência e duração</th><th>Foco</th></tr></thead><tbody>
+<tr><td>Camada 1 — equipe</td><td>Operadores e líder de equipe</td><td>Início de turno, 5 a 10 min, em pé, diante do quadro</td><td>Ontem × meta; riscos do dia; paradas e defeitos principais; ajuda necessária.</td></tr>
+<tr><td>Camada 2 — área</td><td>Supervisores, qualidade, manutenção, logística</td><td>Diária, 15 min</td><td>Desvios que a equipe não resolveu; recursos; ações vencidas.</td></tr>
+<tr><td>Camada 3 — gerência da planta</td><td>Gerentes e coordenadores</td><td>Semanal, 30 a 45 min</td><td>Tendência, reincidências, ações sistêmicas, projetos de melhoria.</td></tr>
+<tr><td>Camada 4 — diretoria</td><td>Direção e gerentes</td><td>Mensal</td><td>Resultado, estratégia, investimentos, prioridades.</td></tr>
+</tbody></table>
+<h3>Pauta de 15 minutos (modelo)</h3>
+<ol>
+<li><strong>Segurança</strong> (2 min): incidente, quase-acidente, risco do dia.</li>
+<li><strong>Resultado de ontem × meta</strong> (3 min): onde ficou fora do esperado.</li>
+<li><strong>Desvios e causas</strong> (5 min): foco no Pareto, sem discutir tudo.</li>
+<li><strong>Ações</strong> (3 min): novas, concluídas e vencidas, com dono e prazo.</li>
+<li><strong>Apoio necessário e escalonamento</strong> (2 min).</li>
+</ol>
+<div class="callout ok"><strong>Boas práticas:</strong> reuniões em pé; mesmo horário e lugar; quem tem o problema mostra o problema; discutir fatos, não culpados; o líder pergunta mais do que responde; terminar no horário. A ligação com 5S (ambiente organizado para o quadro funcionar), Kaizen e trabalho padronizado é tratada nos e-books de <a href="https://jbprocesstech.com.br/ebooks/5s/" target="_blank" rel="noopener">5S</a> e <a href="https://jbprocesstech.com.br/ebooks/kaizen/" target="_blank" rel="noopener">Kaizen</a>.</div>
+<h3>Quadro físico ou digital?</h3>
+<p>O quadro físico, atualizado à mão, tem a vantagem do contato com o processo e da visibilidade de quem passa. O digital ganha em histórico, análise e alcance. Muitas operações usam os dois: o digital como base de dados e o físico como ponto de conversa. O risco comum é um painel eletrônico bonito, sem ninguém na frente dele.</p>
+</section>
+
+<section class="chapter" id="desvios"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 15</div><h2>Análise de Desvios, PDCA e Plano de Reação</h2>
+<p class="lead">O KPI mostra que existe um problema; não diz por quê. A rotina de gestão se prova pelo que acontece depois do vermelho.</p>
+<div class="flow"><div class="step">1. Confirmar o dado</div><div class="arrow">→</div><div class="step">2. Estratificar (onde, quando, o quê)</div><div class="arrow">→</div><div class="step">3. Contenção</div><div class="arrow">→</div><div class="step">4. Causa raiz</div><div class="arrow">→</div><div class="step">5. Ação e verificação</div><div class="arrow">→</div><div class="step">6. Padronizar</div></div>
+<h3>Passo a passo</h3>
+<ul>
+<li><strong>Confirmar o dado.</strong> O desvio é real ou erro de apontamento, fórmula ou fonte? Evite mobilizar a fábrica por um dado errado.</li>
+<li><strong>Estratificar.</strong> Quebre o indicador por turno, produto, máquina, causa e período. O desvio quase sempre se concentra em poucos pontos (Pareto).</li>
+<li><strong>Contenção.</strong> Proteja o cliente e o processo imediatamente (separar lote, reforçar inspeção, ajustar plano), sem confundir com solução definitiva.</li>
+<li><strong>Causa raiz.</strong> Ferramentas como 5 porquês, diagrama de causa e efeito e análise de dados. Valide a causa antes de agir.</li>
+<li><strong>Ação e verificação.</strong> Defina ação, dono, prazo e como saberá que funcionou (qual indicador mudará, quanto e quando).</li>
+<li><strong>Padronizar.</strong> Atualize o padrão de trabalho, o plano de controle e o treinamento; só assim a melhoria permanece.</li>
+</ul>
+<h3>Escolha a ferramenta pelo tamanho do problema</h3>
+<table><thead><tr><th>Situação</th><th>Resposta adequada</th></tr></thead><tbody>
+<tr><td>Desvio pontual, causa óbvia, dentro do limite natural</td><td>Registrar e acompanhar; sem investigação formal.</td></tr>
+<tr><td>Sinal (ponto fora dos limites, nível mudou)</td><td>Investigar o evento; ação corretiva local e verificação.</td></tr>
+<tr><td>Reincidência (vermelho em semanas seguidas)</td><td>Relatório A3 curto, com causa raiz e plano de ação.</td></tr>
+<tr><td>Problema crônico de alto impacto, causa complexa</td><td>Projeto DMAIC/Lean Seis Sigma com dados e equipe.</td></tr>
+<tr><td>Oportunidade clara no Gemba</td><td>Kaizen rápido, com teste e padronização.</td></tr>
+</tbody></table>
+<h3>Plano de reação (modelo)</h3>
+<table><thead><tr><th>Indicador</th><th>Gatilho</th><th>Quem age</th><th>Prazo para resposta</th><th>Escalona para</th></tr></thead><tbody>
+<tr><td>Refugo da linha 3 (exemplo)</td><td>Turno acima da meta ou ponto fora do limite</td><td>Líder de turno + qualidade</td><td>No mesmo turno (contenção)</td><td>Supervisor, se persistir por dois turnos</td></tr>
+<tr><td>OTIF (exemplo)</td><td>Pedido incompleto ou atrasado</td><td>Planejamento</td><td>24 h (registro de causa)</td><td>Gerente, se três semanas em vermelho</td></tr>
+</tbody></table>
+<div class="callout danger"><strong>Armadilha:</strong> plano de ação como lista de desculpas, sem dono nem prazo, ou com ações do tipo “conscientizar a equipe”. Ações fracas raramente mudam o sistema. Prefira ações que alterem o processo: padrão, dispositivo, parâmetro, sinal visual, poka-yoke.</div>
+<p>O ciclo PDCA, o relatório A3 e a gestão diária são aprofundados no e-book de <a href="https://jbprocesstech.com.br/ebooks/kaizen/" target="_blank" rel="noopener">Kaizen</a>; a ferramenta de resolução de problemas com dados está no de <a href="https://jbprocesstech.com.br/ebooks/six-sigma/" target="_blank" rel="noopener">Six Sigma</a>.</p>
+</section>
+
+<section class="chapter" id="dashboards"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 16</div><h2>Dashboards e Power BI: do Dado ao Painel</h2>
+<p class="lead">Um dashboard é a interface de um sistema de decisão. Se o sistema é fraco, o dashboard apenas torna o problema mais colorido.</p>
+<h3>Princípios de projeto</h3>
+<ul>
+<li><strong>Comece pelas perguntas</strong>, não pelos gráficos: quem usa, que decisão, com que frequência.</li>
+<li><strong>Hierarquia da informação:</strong> resumo no topo (cartões de KPI com meta e variação), tendência no meio, detalhe e estratificação abaixo ou em páginas de drill-down.</li>
+<li><strong>Uma tela, uma mensagem principal.</strong> Se é preciso rolar muito, provavelmente são dois painéis.</li>
+<li><strong>Série temporal para tendência</strong>, barras para comparação entre categorias, Pareto para priorização; evite gráficos 3D e excesso de cores.</li>
+<li><strong>Cor com significado e acessibilidade:</strong> não dependa só de vermelho e verde; use também rótulo, ícone ou posição.</li>
+<li><strong>Mostre sempre meta e período de comparação</strong> ao lado do número.</li>
+<li><strong>Padronize</strong> a navegação, as cores e os nomes de medidas entre painéis.</li>
+</ul>
+<p>Stephen Few, em <em>Information Dashboard Design</em> (2006), reforça que o painel deve caber em uma tela e priorizar a leitura rápida do que importa, sem decoração desnecessária.</p>
+<h3>Arquitetura no Power BI (visão prática)</h3>
+<div class="flow"><div class="step">Fontes (ERP, MES, planilhas controladas)</div><div class="arrow">→</div><div class="step">Power Query (limpeza e padronização)</div><div class="arrow">→</div><div class="step">Modelo em estrela (fatos e dimensões)</div><div class="arrow">→</div><div class="step">Medidas DAX (KPIs)</div><div class="arrow">→</div><div class="step">Relatório e serviço (atualização, acesso)</div></div>
+<ul>
+<li><strong>Power Query:</strong> trata e padroniza os dados antes do modelo (tipos, códigos, duplicidades, tabelas de apoio).</li>
+<li><strong>Modelo em estrela:</strong> tabelas fato (produção, paradas, pedidos) ligadas a dimensões (calendário, produto, linha, turno, causa). Uma dimensão <em>Calendário</em> contínua é pré-requisito para funções de tempo.</li>
+<li><strong>Medidas DAX:</strong> o cálculo do KPI vive no modelo, em um lugar só, com o mesmo nome da ficha técnica.</li>
+<li><strong>Serviço:</strong> atualização agendada, segurança em nível de linha (RLS) quando houver acesso restrito, e controle de versão do relatório.</li>
+</ul>
+<h4>Exemplos de medidas (nomes de tabelas e colunas ilustrativos)</h4>
+<div class="formula">Taxa de Refugo = DIVIDE ( SUM ( Producao[PecasRefugadas] ), SUM ( Producao[PecasProduzidas] ) )<br><br>Disponibilidade = DIVIDE ( SUM ( Producao[TempoOperacao] ), SUM ( Producao[TempoCarga] ) )<br>Performance = DIVIDE ( SUM ( Producao[TempoIdealMin] ), SUM ( Producao[TempoOperacao] ) )<br>Qualidade = DIVIDE ( SUM ( Producao[PecasBoas] ), SUM ( Producao[PecasProduzidas] ) )<br>OEE = [Disponibilidade] * [Performance] * [Qualidade]<br><br>Refugo Mes Anterior = CALCULATE ( [Taxa de Refugo], DATEADD ( Calendario[Data], -1, MONTH ) )</div>
+<div class="callout warn"><strong>Verifique antes de usar:</strong> a coluna <em>TempoIdealMin</em> deve ser calculada linha a linha (peças produzidas × ciclo ideal do item, em minutos), no Power Query ou na origem; assim, o cálculo respeita o ciclo de cada produto. Somar uma coluna de “ciclo ideal” distorceria o resultado. Teste as medidas contra um cálculo manual, como o do capítulo 10, antes de publicar.</div>
+<h3>O erro mais comum: média de percentuais</h3>
+<p>Num dia, a linha produziu 1.000 peças com 5% de refugo (50 peças); em outro, 4.000 peças com 1% (40 peças). A <strong>média simples</strong> dos percentuais é (5% + 1%) ÷ 2 = <strong>3,0%</strong>. A taxa real do período é (50 + 40) ÷ 5.000 = <strong>1,8%</strong>. Sempre calcule razões a partir da soma dos numeradores e dos denominadores. Em Power BI, isso significa criar a medida como razão de somas, e não usar a média de uma coluna de percentuais.</p>
+<h3>Visual de KPI no Power BI</h3>
+<p>O Power BI oferece um visual de KPI que compara um valor real com uma meta ao longo de uma tendência; consulte a documentação da Microsoft (Referências) para os requisitos de configuração. Use-o com critério: o cartão com meta, variação e um gráfico de linhas ao lado costuma transmitir mais contexto.</p>
+<div class="callout"><strong>Governança:</strong> defina quem aprova novas medidas, quem mantém o modelo, como se versiona e quem é o dono de cada dataset. Sem governança, nascem “versões” do OEE em cada relatório. A JB Process &amp; Tech atua com dados e BI justamente para estruturar essa jornada do dado ao indicador.</div>
+</section>
+
+<section class="chapter" id="erros"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 17</div><h2>Erros Comuns e Como Evitá-los</h2>
+<p class="lead">A maioria dos sistemas de indicadores falha por razões de gestão, não de tecnologia.</p>
+<table><thead><tr><th>Erro</th><th>Consequência</th><th>Contramedida</th></tr></thead><tbody>
+<tr><td>Medir tudo e chamar tudo de KPI</td><td>Painéis poluídos; ninguém sabe o que priorizar.</td><td>Poucos KPIs por nível; o restante é indicador de apoio.</td></tr>
+<tr><td>Só indicadores de resultado</td><td>Informação tardia; reação só depois do dano.</td><td>Para cada resultado, dois ou três indicadores de processo.</td></tr>
+<tr><td>Sem ficha técnica</td><td>Várias fórmulas para o mesmo nome.</td><td>Ficha padronizada e versionada (capítulo 5).</td></tr>
+<tr><td>Meta sem linha de base e sem plano</td><td>Cobrança sem direção; descrédito.</td><td>Baseline, capacidade e plano de ação (capítulo 12).</td></tr>
+<tr><td>Reagir a cada oscilação</td><td>Mudanças constantes; piora por ajuste excessivo.</td><td>Gráfico de processo e regras de sinal (capítulo 13).</td></tr>
+<tr><td>Média de percentuais</td><td>Taxa errada; decisão equivocada.</td><td>Razão entre somas (capítulo 16).</td></tr>
+<tr><td>Dado manual sem auditoria</td><td>Números “bonitos” e irreais.</td><td>Verificação periódica na fonte e padrões de apontamento.</td></tr>
+<tr><td>Indicador usado para punir</td><td>Esconder problemas; manipulação do número.</td><td>Cultura de aprender com o desvio; foco no sistema.</td></tr>
+<tr><td>Dashboard sem rotina</td><td>Painel bonito e sem uso.</td><td>Reunião curta, em camadas, com dono para cada ação.</td></tr>
+<tr><td>Meta que conflita com outra</td><td>Otimização local (produzir mais x reduzir estoque).</td><td>Conjunto equilibrado e revisão conjunta entre áreas.</td></tr>
+<tr><td>Indicadores nunca aposentados</td><td>Acúmulo de números sem uso.</td><td>Revisão semestral: manter, ajustar ou descontinuar.</td></tr>
+<tr><td>Comparar o incomparável</td><td>Conclusões erradas entre áreas e unidades.</td><td>Mesma definição, mesmo escopo, mesma base de volume.</td></tr>
+</tbody></table>
+<div class="callout danger"><strong>Teste de realidade:</strong> pergunte a três pessoas da operação o que cada KPI do quadro significa e o que elas fazem quando ele fica vermelho. Se as respostas forem diferentes ou vazias, o problema não é o dashboard.</div>
+</section>
+
+<section class="chapter" id="lss"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 18</div><h2>KPIs no Lean Seis Sigma</h2>
+<p class="lead">No Lean Seis Sigma, o indicador não é só um acompanhamento: ele define o problema, mede a melhoria e protege o ganho.</p>
+<h3>Do cliente ao indicador: Y = f(X)</h3>
+<p>No DMAIC, a voz do cliente (VOC) é traduzida em requisitos críticos para a qualidade (CTQ), que viram o <strong>Y</strong> do projeto: o indicador de resultado a melhorar. Os <strong>X</strong> são os fatores do processo que influenciam o Y. Um bom sistema de KPIs reproduz essa lógica na rotina: o KPI de resultado (Y) é sustentado por indicadores de processo (X) que a equipe controla.</p>
+<table><thead><tr><th>Fase DMAIC</th><th>Papel dos indicadores</th><th>Entregas típicas</th></tr></thead><tbody>
+<tr><td>Definir</td><td>Traduzir VOC em CTQ e escolher o Y do projeto.</td><td>Carta do projeto com indicador, baseline e meta.</td></tr>
+<tr><td>Medir</td><td>Validar o sistema de medição, coletar dados, estabelecer a linha de base e a capacidade.</td><td>Plano de coleta, MSA, baseline, gráfico de processo.</td></tr>
+<tr><td>Analisar</td><td>Estratificar o Y e testar relações com os X.</td><td>Pareto, hipóteses, causas raiz validadas.</td></tr>
+<tr><td>Melhorar</td><td>Verificar o efeito das ações sobre o Y e os X.</td><td>Piloto com antes e depois, ganhos medidos.</td></tr>
+<tr><td>Controlar</td><td>Manter o ganho com monitoramento e plano de reação.</td><td>Plano de controle, gráficos de controle, dono definido.</td></tr>
+</tbody></table>
+<h3>Lean: indicadores de fluxo e valor</h3>
+<ul>
+<li><strong>Lead time</strong>, <strong>WIP</strong> e <strong>PCE</strong> mostram onde o fluxo espera (capítulo 9).</li>
+<li><strong>Aderência ao takt</strong> e <strong>aderência ao programa</strong> mostram se o ritmo é respeitado.</li>
+<li><strong>OEE do gargalo</strong> prioriza onde a perda custa mais capacidade.</li>
+<li><strong>Anomalias e ações abertas</strong> indicam se a gestão visual está viva.</li>
+</ul>
+<h3>Indicadores do projeto × indicadores da rotina</h3>
+<p>O indicador de um projeto de melhoria é temporário (existe até o fim do projeto e a transferência do ganho). Depois, ele deve se integrar à rotina como KPI do processo, com dono e plano de controle. Muitos ganhos se perdem porque o indicador do projeto desaparece do painel da área.</p>
+<div class="callout ok"><strong>Integração:</strong> para estruturar como metodologias (5S, Kaizen, TPM, Lean, Six Sigma) conectam-se a um sistema único de resultados e direcionadores, veja o e-book <a href="https://jbprocesstech.com.br/ebooks/excelencia-operacional-integrada/" target="_blank" rel="noopener">Excelência Operacional Integrada</a>. Para a visão de DMAIC e de capacidade, o e-book <a href="https://jbprocesstech.com.br/ebooks/six-sigma/" target="_blank" rel="noopener">Six Sigma</a>.</div>
+</section>
+
+<section class="chapter case" id="caso"><a class="back-toc" href="#sumario">↑ Sumário</a><div class="kicker" style="color:#8FE5D6">Capítulo 19 • Caso Integrado</div><h2>Aplicação Industrial: do Painel ao Resultado</h2>
+<p class="lead"><strong>Dados simulados</strong> para demonstrar como estruturar KPIs, ler o desvio e priorizar ações em uma linha de envase fictícia. Os números foram conferidos por script e não representam uma empresa real.</p>
+<h3>Cenário</h3>
+<p>Uma linha de envase de uma indústria fictícia, com velocidade ideal de 60 unidades/min e <strong>8.400 min de tempo de carga por semana</strong>, é o gargalo da planta. O OTIF está baixo, o supervisor “corre atrás” de pedidos e há uma sensação geral de que “a linha para muito”. A primeira pergunta do projeto: <em>para onde vai o tempo?</em></p>
+<h3>Estrutura de KPIs adotada</h3>
+<table><thead><tr><th>Dimensão</th><th>KPI</th><th>Tipo</th><th>Dono</th><th>Frequência</th></tr></thead><tbody>
+<tr><td>Entrega</td><td>OTIF</td><td>Resultado</td><td>Gerente de Planejamento</td><td>Semanal</td></tr>
+<tr><td>Entrega</td><td>Aderência ao programa (hora a hora)</td><td>Processo</td><td>Supervisor da linha</td><td>Por turno</td></tr>
+<tr><td>Ativos</td><td>OEE do gargalo e sua decomposição</td><td>Processo</td><td>Supervisor + Manutenção</td><td>Diária</td></tr>
+<tr><td>Qualidade</td><td>Refugo e retrabalho</td><td>Processo</td><td>Qualidade da linha</td><td>Por turno</td></tr>
+<tr><td>Fluxo</td><td>Minutos de parada por causa (Pareto)</td><td>Processo</td><td>Líder de turno</td><td>Por turno</td></tr>
+<tr><td>Segurança</td><td>Condições inseguras tratadas no prazo</td><td>Processo</td><td>SESMT + Supervisor</td><td>Semanal</td></tr>
+</tbody></table>
+<h3>Linha de base (12 semanas, médias)</h3>
+<div class="grid4"><div class="card"><div class="kpi">65,6%</div><div class="kpi-label">OEE do gargalo</div></div><div class="card"><div class="kpi">1.500 min</div><div class="kpi-label">paradas por semana (82,1% de disponibilidade)</div></div><div class="card"><div class="kpi">85% • 94%</div><div class="kpi-label">performance • qualidade</div></div><div class="card"><div class="kpi">84%</div><div class="kpi-label">OTIF</div></div></div>
+<p>Conta: disponibilidade = (8.400 − 1.500) ÷ 8.400 = 82,1%; OEE = 82,1% × 85,0% × 94,0% = 65,6%. A produção boa equivale a 65,6% × 8.400 min × 60 un/min = <strong>330.786 unidades por semana</strong>.</p>
+<h3>Diagnóstico: o Pareto das paradas</h3>
+<div class="visual" style="background:#fff"><div class="visual-title">Figura 5 — Pareto de minutos de parada por semana (linha de base, dados fictícios)</div>
+<svg viewBox="0 0 900 380" role="img" aria-label="Pareto de paradas"><line x1="70" y1="300.0" x2="830" y2="300.0" stroke="#D9E2E9"/><text x="838" y="304.0" font-family="Arial" font-size="12" fill="#172330">0%</text><line x1="70" y1="232.5" x2="830" y2="232.5" stroke="#D9E2E9"/><text x="838" y="236.5" font-family="Arial" font-size="12" fill="#172330">25%</text><line x1="70" y1="165.0" x2="830" y2="165.0" stroke="#D9E2E9"/><text x="838" y="169.0" font-family="Arial" font-size="12" fill="#172330">50%</text><line x1="70" y1="97.5" x2="830" y2="97.5" stroke="#D9E2E9"/><text x="838" y="101.5" font-family="Arial" font-size="12" fill="#172330">75%</text><line x1="70" y1="30.0" x2="830" y2="30.0" stroke="#D9E2E9"/><text x="838" y="34.0" font-family="Arial" font-size="12" fill="#172330">100%</text><text x="62" y="304.0" text-anchor="end" font-family="Arial" font-size="12" fill="#172330">0</text><text x="62" y="214.0" text-anchor="end" font-family="Arial" font-size="12" fill="#172330">200</text><text x="62" y="124.0" text-anchor="end" font-family="Arial" font-size="12" fill="#172330">400</text><text x="62" y="34.0" text-anchor="end" font-family="Arial" font-size="12" fill="#172330">600</text><rect x="88.3" y="57.0" width="90" height="243.0" rx="4" fill="#0B7974"/><text x="133.3" y="51.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#172330">540</text><text x="133.3" y="320" text-anchor="middle" font-family="Arial" font-size="12" fill="#172330">Setup</text><rect x="215.0" y="111.0" width="90" height="189.0" rx="4" fill="#0B7974"/><text x="260.0" y="105.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#172330">420</text><text x="260.0" y="320" text-anchor="middle" font-family="Arial" font-size="12" fill="#172330">Falha</text><text x="260.0" y="335" text-anchor="middle" font-family="Arial" font-size="12" fill="#172330">da rotuladora</text><rect x="341.7" y="205.5" width="90" height="94.5" rx="4" fill="#9BB7C6"/><text x="386.7" y="199.5" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#172330">210</text><text x="386.7" y="320" text-anchor="middle" font-family="Arial" font-size="12" fill="#172330">Falta</text><text x="386.7" y="335" text-anchor="middle" font-family="Arial" font-size="12" fill="#172330">de material</text><rect x="468.3" y="219.0" width="90" height="81.0" rx="4" fill="#9BB7C6"/><text x="513.3" y="213.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#172330">180</text><text x="513.3" y="320" text-anchor="middle" font-family="Arial" font-size="12" fill="#172330">Ajustes</text><text x="513.3" y="335" text-anchor="middle" font-family="Arial" font-size="12" fill="#172330">/ microparadas</text><rect x="595.0" y="259.5" width="90" height="40.5" rx="4" fill="#9BB7C6"/><text x="640.0" y="253.5" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#172330">90</text><text x="640.0" y="320" text-anchor="middle" font-family="Arial" font-size="12" fill="#172330">Limpeza</text><text x="640.0" y="335" text-anchor="middle" font-family="Arial" font-size="12" fill="#172330">não planejada</text><rect x="721.7" y="273.0" width="90" height="27.0" rx="4" fill="#9BB7C6"/><text x="766.7" y="267.0" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#172330">60</text><text x="766.7" y="320" text-anchor="middle" font-family="Arial" font-size="12" fill="#172330">Outros</text><polyline points="133.3,202.8 260.0,127.2 386.7,89.4 513.3,57.0 640.0,40.8 766.7,30.0" fill="none" stroke="#B26A0D" stroke-width="2.5"/><circle cx="133.3" cy="202.8" r="4.5" fill="#B26A0D"/><rect x="113.3" y="210.8" width="40" height="18" rx="6" fill="#FFFFFF" stroke="#B26A0D" stroke-width="1"/><text x="133.3" y="223.8" text-anchor="middle" font-family="Arial" font-size="12" font-weight="700" fill="#8A5200">36%</text><circle cx="260.0" cy="127.2" r="4.5" fill="#B26A0D"/><rect x="240.0" y="135.2" width="40" height="18" rx="6" fill="#FFFFFF" stroke="#B26A0D" stroke-width="1"/><text x="260.0" y="148.2" text-anchor="middle" font-family="Arial" font-size="12" font-weight="700" fill="#8A5200">64%</text><circle cx="386.7" cy="89.4" r="4.5" fill="#B26A0D"/><rect x="366.7" y="97.4" width="40" height="18" rx="6" fill="#FFFFFF" stroke="#B26A0D" stroke-width="1"/><text x="386.7" y="110.4" text-anchor="middle" font-family="Arial" font-size="12" font-weight="700" fill="#8A5200">78%</text><circle cx="513.3" cy="57.0" r="4.5" fill="#B26A0D"/><rect x="493.3" y="65.0" width="40" height="18" rx="6" fill="#FFFFFF" stroke="#B26A0D" stroke-width="1"/><text x="513.3" y="78.0" text-anchor="middle" font-family="Arial" font-size="12" font-weight="700" fill="#8A5200">90%</text><circle cx="640.0" cy="40.8" r="4.5" fill="#B26A0D"/><rect x="620.0" y="48.8" width="40" height="18" rx="6" fill="#FFFFFF" stroke="#B26A0D" stroke-width="1"/><text x="640.0" y="61.8" text-anchor="middle" font-family="Arial" font-size="12" font-weight="700" fill="#8A5200">96%</text><circle cx="766.7" cy="30.0" r="4.5" fill="#B26A0D"/><rect x="746.7" y="38.0" width="40" height="18" rx="6" fill="#FFFFFF" stroke="#B26A0D" stroke-width="1"/><text x="766.7" y="51.0" text-anchor="middle" font-family="Arial" font-size="12" font-weight="700" fill="#8A5200">100%</text><text x="450.0" y="374" text-anchor="middle" font-family="Arial" font-size="12" fill="#627283">minutos de parada por semana (barras) • percentual acumulado (linha)</text></svg>
+</div>
+<p>Dois motivos (setup e falha da rotuladora) respondem por <strong>64%</strong> dos 1.500 minutos. O supervisor tinha a impressão de que “falta de material” era o grande vilão (14%); o dado redirecionou o foco.</p>
+<h3>Ações priorizadas</h3>
+<table><thead><tr><th>Causa</th><th>Ação</th><th>Mecanismo esperado</th></tr></thead><tbody>
+<tr><td>Setup (540 min)</td><td>Estudo de troca com separação de atividades internas e externas (SMED), kit de troca e padrão visual.</td><td>Reduzir o tempo de parada por troca.</td></tr>
+<tr><td>Falha da rotuladora (420 min)</td><td>Análise de falhas recorrentes, rotina de limpeza e lubrificação e peças críticas em estoque.</td><td>Aumentar o MTBF e reduzir o MTTR.</td></tr>
+<tr><td>Falta de material (210 min)</td><td>Ponto de reposição com mínimo/máximo e checagem antes do turno.</td><td>Evitar parada por ruptura.</td></tr>
+<tr><td>Ajustes e microparadas (180 min)</td><td>Registro simples de microparadas e padronização de ajustes.</td><td>Elevar performance.</td></tr>
+<tr><td>Qualidade (6,0% de perdas)</td><td>Padrão de ajuste de início de turno e inspeção na fonte.</td><td>Reduzir refugo e retrabalho.</td></tr>
+</tbody></table>
+<h3>Resultado simulado após 12 semanas</h3>
+<div class="grid4"><div class="card"><div class="kpi">77,4%</div><div class="kpi-label">OEE (+11,8 p.p.)</div></div><div class="card"><div class="kpi">910 min</div><div class="kpi-label">paradas/semana (−39%; disponibilidade 89,2%)</div></div><div class="card"><div class="kpi">90% • 96,5%</div><div class="kpi-label">performance • qualidade</div></div><div class="card"><div class="kpi">91%</div><div class="kpi-label">OTIF (simulado)</div></div></div>
+<table class="num"><thead><tr><th>Causa de parada (min/semana)</th><th>Linha de base</th><th>Semana 12</th></tr></thead><tbody>
+<tr><td>Setup</td><td>540</td><td>300</td></tr><tr><td>Falha da rotuladora</td><td>420</td><td>260</td></tr><tr><td>Falta de material</td><td>210</td><td>120</td></tr><tr><td>Ajustes e microparadas</td><td>180</td><td>130</td></tr><tr><td>Limpeza não planejada</td><td>90</td><td>60</td></tr><tr><td>Outros</td><td>60</td><td>40</td></tr><tr><td><strong>Total</strong></td><td><strong>1.500</strong></td><td><strong>910</strong></td></tr>
+</tbody></table>
+<div class="formula">Disponibilidade = (8.400 − 910) ÷ 8.400 = 89,2% • OEE = 89,2% × 90,0% × 96,5% = 77,4%</div>
+<p>Produção boa: 77,4% × 8.400 × 60 = <strong>390.304 unidades por semana</strong>, ou seja, <strong>+59.518 unidades (+18,0%)</strong> de capacidade de produção boa no mesmo tempo de carga. É um <em>ganho de capacidade</em>; ele só vira resultado financeiro se houver demanda para vender essas unidades, redução de horas extras ou de terceirização. Antes de apresentar valores em reais, valide as premissas com a Controladoria. O OTIF de 91% é parte do resultado simulado e depende também do planejamento, não só do OEE.</p>
+<h3>Rotina que sustenta</h3>
+<table><thead><tr><th>Item</th><th>Controle</th><th>Frequência</th><th>Reação</th></tr></thead><tbody>
+<tr><td>Aderência ao programa</td><td>Quadro hora a hora na linha</td><td>Por turno</td><td>Registro imediato do motivo; contenção no turno.</td></tr>
+<tr><td>Pareto de paradas</td><td>Minutos por causa, estratificados por turno</td><td>Diária (camada 2)</td><td>Ação sobre as duas causas principais.</td></tr>
+<tr><td>OEE e componentes</td><td>Gráfico XmR semanal</td><td>Semanal (camada 3)</td><td>Investigar sinais; A3 em reincidência.</td></tr>
+<tr><td>Fichas técnicas</td><td>Revisão das definições e fontes</td><td>Semestral</td><td>Atualizar, ajustar ou descontinuar KPIs.</td></tr>
+</tbody></table>
+</section>
+
+<section class="chapter" id="checklists"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 20</div><h2>Checklist e Modelos Práticos (para imprimir)</h2>
+<p class="lead">Use a autoavaliação para localizar as lacunas do seu sistema de indicadores e os modelos para estruturar a rotina.</p>
+<h3>Autoavaliação do sistema de indicadores</h3>
+<p>Pontue cada item: <strong>0</strong> = não existe; <strong>1</strong> = existe em parte ou sem rotina; <strong>2</strong> = existe, é usado e é revisado. Total máximo: 32 pontos.</p>
+<table class="check"><thead><tr><th>#</th><th>Item</th><th>0 / 1 / 2</th></tr></thead><tbody>
+<tr><td>1</td><td>Cada KPI está ligado a um objetivo do negócio ou da área.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>2</td><td>Há poucos KPIs por nível (a lista cabe em uma página).</td><td>☐ ☐ ☐</td></tr>
+<tr><td>3</td><td>Cada KPI tem ficha técnica com fórmula, fonte, frequência e dono.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>4</td><td>Há indicadores de resultado e de processo para a mesma dimensão.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>5</td><td>As dimensões principais (Segurança, Qualidade, Entrega, Custo e Pessoas) estão cobertas.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>6</td><td>As razões são calculadas a partir de totais, não de médias de percentuais.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>7</td><td>A fonte do dado é única e rastreável; há auditoria periódica.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>8</td><td>Existe linha de base documentada para cada KPI principal.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>9</td><td>As metas têm prazo, dono e plano de ação.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>10</td><td>A série é lida com gráfico de processo ou, ao menos, tendência (não só “hoje × ontem”).</td><td>☐ ☐ ☐</td></tr>
+<tr><td>11</td><td>Há quadro de gestão à vista atualizado no local de trabalho.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>12</td><td>Existem reuniões curtas e regulares em camadas, com pauta padrão.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>13</td><td>Desvios geram ação com dono e prazo; ações vencidas ficam visíveis.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>14</td><td>O dashboard usa as mesmas definições da ficha e mostra meta e período.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>15</td><td>Os KPIs são revisados (manter, ajustar, descontinuar) ao menos uma vez por semestre.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>16</td><td>Os indicadores são usados para aprender e melhorar, não para punir.</td><td>☐ ☐ ☐</td></tr>
+</tbody></table>
+<table><thead><tr><th>Pontuação</th><th>Nível</th><th>Leitura</th></tr></thead><tbody>
+<tr><td>0–10</td><td>1 — Inicial</td><td>Números dispersos, sem rotina. Comece pelo inventário e pelas fichas.</td></tr>
+<tr><td>11–20</td><td>2 — Em estruturação</td><td>Há partes funcionando. Priorize qualidade do dado, linha de base e rotina.</td></tr>
+<tr><td>21–27</td><td>3 — Estruturado</td><td>Sistema usado. Avance na leitura da variação e no desdobramento até o Gemba.</td></tr>
+<tr><td>28–32</td><td>4 — Maduro</td><td>Sistema vivo. Foque em revisão, simplificação e aprendizado entre áreas.</td></tr>
+</tbody></table>
+<h3>Modelo 1 — Ficha técnica do indicador</h3>
+<table><tr><th style="width:28%">Campo</th><th>Preenchimento</th></tr>
+<tr><td>Nome e código</td><td>&nbsp;</td></tr><tr><td>Pergunta de gestão / objetivo</td><td>&nbsp;</td></tr><tr><td>Dimensão e tipo (resultado ou processo)</td><td>&nbsp;</td></tr><tr><td>Fórmula (numerador ÷ denominador) e unidade</td><td>&nbsp;</td></tr><tr><td>Regras de inclusão e exclusão</td><td>&nbsp;</td></tr><tr><td>Fonte, sistema e responsável pelo dado</td><td>&nbsp;</td></tr><tr><td>Frequência de coleta e de análise</td><td>&nbsp;</td></tr><tr><td>Direção desejada</td><td>&nbsp;</td></tr><tr><td>Linha de base (período) e meta (prazo)</td><td>&nbsp;</td></tr><tr><td>Limites de alerta / limites estatísticos</td><td>&nbsp;</td></tr><tr><td>Dono e usuários</td><td>&nbsp;</td></tr><tr><td>Plano de reação</td><td>&nbsp;</td></tr><tr><td>Versão e data</td><td>&nbsp;</td></tr></table>
+<h3>Modelo 2 — Pauta da reunião de indicadores (15 min)</h3>
+<table><thead><tr><th>Tempo</th><th>Item</th><th>Registro</th></tr></thead><tbody>
+<tr><td>2 min</td><td>Segurança</td><td>&nbsp;</td></tr><tr><td>3 min</td><td>Resultado de ontem × meta</td><td>&nbsp;</td></tr><tr><td>5 min</td><td>Desvios principais (Pareto) e causas</td><td>&nbsp;</td></tr><tr><td>3 min</td><td>Ações: novas, concluídas, vencidas</td><td>&nbsp;</td></tr><tr><td>2 min</td><td>Apoio necessário e escalonamento</td><td>&nbsp;</td></tr>
+</tbody></table>
+<h3>Modelo 3 — Registro de ação sobre desvio</h3>
+<table><thead><tr><th>Data</th><th>KPI e desvio</th><th>Causa (validada)</th><th>Ação</th><th>Dono</th><th>Prazo</th><th>Verificação (qual indicador muda)</th></tr></thead><tbody>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</tbody></table>
+</section>
+
+<section class="chapter" id="roteiro"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 21</div><h2>Roteiro de Implantação em 90 Dias</h2>
+<p class="lead">Um roteiro de referência para uma área-piloto. Os prazos são indicativos e dependem do tamanho da área, da qualidade dos dados e do tempo disponível da equipe.</p>
+<table><thead><tr><th>Semanas</th><th>Etapa</th><th>Atividades principais</th><th>Entregável</th></tr></thead><tbody>
+<tr><td>1–2</td><td>Diagnóstico</td><td>Inventário dos indicadores existentes (quem calcula, para quem, como é usado); entrevistas no Gemba; autoavaliação do capítulo 20.</td><td>Mapa de indicadores e lacunas.</td></tr>
+<tr><td>3–4</td><td>Seleção</td><td>Desdobrar objetivos em fatores críticos; escolher 5 a 8 KPIs para a área-piloto; aplicar o teste de critérios; descontinuar o que não é usado.</td><td>Lista curta de KPIs e árvore de desempenho.</td></tr>
+<tr><td>5–6</td><td>Definição e dados</td><td>Fichas técnicas; fonte e responsável pelo dado; ajustar apontamentos; coletar linha de base e montar gráficos de processo.</td><td>Fichas, base de dados e linha de base.</td></tr>
+<tr><td>7–8</td><td>Gestão visual e rotina</td><td>Montar o quadro; definir reuniões em camadas e pauta; treinar líderes; iniciar o piloto.</td><td>Quadro e reunião de 15 min em funcionamento.</td></tr>
+<tr><td>9–10</td><td>Dashboard v1</td><td>Modelo de dados, medidas, painel de apoio; validar valores com cálculo manual; definir acessos.</td><td>Painel v1 validado.</td></tr>
+<tr><td>11</td><td>Análise de desvios</td><td>Primeiros A3 curtos sobre reincidências; ajuste de metas com justificativa.</td><td>Planos de ação ativos.</td></tr>
+<tr><td>12</td><td>Avaliar e replicar</td><td>Reautoavaliação; comparação antes e depois; lições aprendidas; plano de expansão por ondas.</td><td>Relatório e plano de replicação.</td></tr>
+</tbody></table>
+<div class="callout ok"><strong>Replicação:</strong> replique o <em>método</em> (fichas, rotina, critérios), não o painel. Cada área tem seus processos e seus indicadores de processo; apenas parte dos KPIs de resultado é comum.</div>
+</section>
+
+<section class="chapter" id="mapa"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 22 • Síntese Visual</div><h2>Mapa Mental Executivo dos KPIs</h2>
+<p class="lead">Uma visão única para revisar o sistema: da definição à reação.</p>
+<div class="visual"><div class="visual-title">Figura 6 — Mapa Mental Executivo</div>
+<svg viewBox="0 0 1200 760" role="img" aria-label="Mapa mental dos KPIs">
+<ellipse cx="600" cy="380" rx="140" ry="82" fill="#0B7974"/>
+<text x="600" y="372" text-anchor="middle" fill="white" font-family="Arial" font-size="40" font-weight="700">KPIs</text>
+<text x="600" y="407" text-anchor="middle" fill="#D7F4F0" font-family="Arial" font-size="17">medir • decidir • agir</text>
+<g stroke="#9BB7C6" stroke-width="3" fill="none"><path d="M600 298C600 210 600 175 600 130"/><path d="M720 330C835 270 900 240 980 205"/><path d="M730 435C845 495 910 530 985 565"/><path d="M600 462C600 545 600 590 600 650"/><path d="M470 435C350 500 290 530 205 570"/><path d="M475 325C355 255 300 225 205 185"/></g>
+<g font-family="Arial" text-anchor="middle">
+<rect x="455" y="45" width="290" height="95" rx="20" fill="#E8F7F5"/><text x="600" y="78" fill="#071A2B" font-size="22" font-weight="700">OBJETIVO</text><text x="600" y="108" fill="#627283" font-size="16">estratégia • fator crítico</text>
+<rect x="920" y="145" width="235" height="115" rx="20" fill="#EEF4F8"/><text x="1037" y="180" fill="#071A2B" font-size="22" font-weight="700">DEFINIÇÃO</text><text x="1037" y="208" fill="#627283" font-size="16">ficha técnica</text><text x="1037" y="231" fill="#627283" font-size="16">fórmula • dono</text>
+<rect x="930" y="510" width="225" height="115" rx="20" fill="#FFF4E7"/><text x="1042" y="546" fill="#071A2B" font-size="22" font-weight="700">DADO</text><text x="1042" y="574" fill="#627283" font-size="16">fonte única</text><text x="1042" y="598" fill="#627283" font-size="16">qualidade • LGPD</text>
+<rect x="445" y="645" width="310" height="95" rx="20" fill="#F0FAF4"/><text x="600" y="678" fill="#071A2B" font-size="22" font-weight="700">META E VARIAÇÃO</text><text x="600" y="708" fill="#627283" font-size="16">baseline • XmR • sinal × ruído</text>
+<rect x="40" y="510" width="260" height="115" rx="20" fill="#FFF1EF"/><text x="170" y="546" fill="#071A2B" font-size="22" font-weight="700">REAÇÃO</text><text x="170" y="574" fill="#627283" font-size="16">gestão à vista • reunião</text><text x="170" y="598" fill="#627283" font-size="16">A3 • PDCA • padrão</text>
+<rect x="40" y="130" width="270" height="120" rx="20" fill="#EDF7FD"/><text x="175" y="166" fill="#071A2B" font-size="22" font-weight="700">RESULTADOS</text><text x="175" y="194" fill="#627283" font-size="16">segurança • qualidade</text><text x="175" y="217" fill="#627283" font-size="16">entrega • custo</text><text x="175" y="240" fill="#627283" font-size="16">ativos • pessoas</text>
+</g></svg>
+</div>
+<div class="callout ok"><strong>Leitura do mapa:</strong> o KPI nasce do objetivo; é definido na ficha; alimentado por dado confiável; comparado com linha de base e meta; lido à luz da variação; e confirmado pela reação. Sem qualquer um desses elos, o número vira decoração.</div>
+</section>
+
+<section class="chapter" id="mensagens"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 23</div><h2>Mensagens-chave do Autor</h2>
+<p class="lead">Sínteses editoriais da JB Process &amp; Tech para aplicação prática. Não são citações atribuídas aos autores clássicos.</p>
+<div class="message-grid">
+<div class="message-card"><span>01</span><strong>Número sem decisão é custo.</strong><p>Se o indicador não muda uma ação, ele não precisa estar no quadro.</p></div>
+<div class="message-card"><span>02</span><strong>Poucos e bons.</strong><p>Um KPI para tudo é um KPI para nada; prefira poucos, com dono e reação.</p></div>
+<div class="message-card"><span>03</span><strong>Defina antes de medir.</strong><p>A ficha técnica evita três valores para o mesmo nome.</p></div>
+<div class="message-card"><span>04</span><strong>Resultado conta a história; processo muda o final.</strong><p>Ligue o que aconteceu ao que está acontecendo.</p></div>
+<div class="message-card"><span>05</span><strong>Linha de base antes da meta.</strong><p>Sem ponto de partida, não há melhoria que possa ser demonstrada.</p></div>
+<div class="message-card"><span>06</span><strong>Não reaja ao ruído.</strong><p>Separe sinal de variação natural antes de cobrar explicação.</p></div>
+<div class="message-card"><span>07</span><strong>Média de percentuais mente.</strong><p>Razões se calculam a partir das somas.</p></div>
+<div class="message-card"><span>08</span><strong>Dashboard sem rotina é decoração.</strong><p>O valor está na conversa diária diante do número.</p></div>
+<div class="message-card"><span>09</span><strong>Indicador é para aprender.</strong><p>Quando vira instrumento de punição, o dado deixa de ser verdadeiro.</p></div>
+<div class="message-card"><span>10</span><strong>Ganho sem padrão evapora.</strong><p>Feche o ciclo: ação, verificação e padronização.</p></div>
+</div>
+<div class="callout"><strong>Quer ir além?</strong> O livro <em>Gestão de Indicadores — Da teoria à prática: KPIs, metas e desempenho</em>, do mesmo autor, aprofunda estes temas. Veja os detalhes e como adquirir <a href="#livro">no final deste e-book</a>.</div>
+</section>
+
+<section class="chapter" id="exercicios"><a class="back-toc" href="#sumario">↑ Sumário</a><div class="kicker">Capítulo 24</div><h2>Exercícios de Fixação</h2><p class="lead">Os exercícios cobrem classificação, cálculo de indicadores, leitura de variação e desenho de sistemas de indicadores. Resolva antes de consultar o gabarito do capítulo seguinte. Todos os dados são fictícios.</p>
+<div class="exercise"><b class="n">Exercício 1 — Resultado ou processo.</b> Classifique cada indicador como de resultado (<em>lagging</em>) ou de processo (<em>leading</em>): (a) OTIF mensal; (b) aderência ao programa hora a hora; (c) PPM do cliente; (d) percentual de preventivas executadas no prazo; (e) número de reclamações de clientes; (f) tempo de setup.</div>
+<div class="exercise"><b class="n">Exercício 2 — Taxa e meta.</b> Uma linha produziu 4.800 peças e refugou 96. Qual a taxa de refugo? Se a meta é 1,5%, qual a redução necessária em pontos percentuais e em termos relativos?</div>
+<div class="exercise"><b class="n">Exercício 3 — RTY.</b> Um processo tem três etapas, com FPY de 97%, 98% e 96%. Qual o rendimento acumulado (RTY)?</div>
+<div class="exercise"><b class="n">Exercício 4 — OEE.</b> Turno de 480 min; paradas planejadas de 30 min; falhas de 45 min; setup de 20 min; ciclo ideal de 0,5 min/peça; 700 peças produzidas, das quais 672 boas. Calcule disponibilidade, performance, qualidade e OEE.</div>
+<div class="exercise"><b class="n">Exercício 5 — OTIF.</b> Em um mês, 250 pedidos foram previstos para entrega. Destes, 230 foram entregues no prazo, 235 completos e 215 no prazo e completos. Calcule o OTIF, o percentual no prazo e o percentual completo.</div>
+<div class="exercise"><b class="n">Exercício 6 — MTBF, MTTR e disponibilidade.</b> Um equipamento tem 720 h de calendário planejado, 8 falhas e 24 h totais de reparo. Calcule MTBF, MTTR e disponibilidade inerente.</div>
+<div class="exercise"><b class="n">Exercício 7 — Média ponderada.</b> No dia A, 2.000 peças com 4% de refugo; no dia B, 500 peças com 10%. Qual a média simples dos percentuais? Qual a taxa real do período?</div>
+<div class="exercise"><b class="n">Exercício 8 — Taxa de frequência.</b> Três acidentes ocorreram em um ano, com 150 pessoas que trabalharam, em média, 1.800 h cada (horas efetivamente registradas). Calcule a taxa de frequência segundo a lógica da NBR 14280.</div>
+<div class="exercise"><b class="n">Exercício 9 — Limites do XmR.</b> Um indicador estável tem média de 5,0 e amplitude móvel média de 0,5. Calcule os limites naturais. Um ponto de 6,5 é sinal? E um de 6,0?</div>
+<div class="exercise"><b class="n">Exercício 10 — Desenho do painel.</b> A supervisão de uma linha mostra 23 indicadores em um quadro, quase todos de resultado mensal, sem metas explícitas e sem donos. Proponha, em tópicos, como reorganizar.</div></section>
+
+<section class="chapter" id="gabarito"><a class="back-toc" href="#sumario">↑ Sumário</a><div class="kicker">Capítulo 25</div><h2>Gabarito Comentado</h2><p class="lead">Respostas conferidas por script quando há cálculo.</p>
+<div class="answer"><b>1. Resultado ou processo.</b> (a) resultado; (b) processo; (c) resultado; (d) processo; (e) resultado; (f) processo. Os de processo permitem agir antes do resultado ser consolidado.</div>
+<div class="answer"><b>2. Taxa e meta.</b> 96 ÷ 4.800 = 2,0%. Para 1,5%: redução de 0,5 p.p., ou 25% em termos relativos ((2,0 − 1,5) ÷ 2,0). A meta deve especificar qual das duas medidas usa.</div>
+<div class="answer"><b>3. RTY.</b> 0,97 × 0,98 × 0,96 = 0,9126, ou 91,3%. Cerca de 8,7% das unidades passam por retrabalho ou são descartadas em alguma etapa.</div>
+<div class="answer"><b>4. OEE.</b> Tempo de carga = 480 − 30 = 450 min. Operação = 450 − 45 − 20 = 385 min. Disponibilidade = 385 ÷ 450 = 85,6%. Performance = (700 × 0,5) ÷ 385 = 350 ÷ 385 = 90,9%. Qualidade = 672 ÷ 700 = 96,0%. OEE = 85,6% × 90,9% × 96,0% = 74,7% (conferência: 672 × 0,5 ÷ 450 = 336 ÷ 450 = 74,7%).</div>
+<div class="answer"><b>5. OTIF.</b> OTIF = 215 ÷ 250 = 86,0%. No prazo = 230 ÷ 250 = 92,0%. Completos = 235 ÷ 250 = 94,0%. Multiplicar 92% × 94% daria 86,5%, valor diferente do real; meça os pedidos que cumprem as duas condições ao mesmo tempo.</div>
+<div class="answer"><b>6. MTBF, MTTR e disponibilidade.</b> Tempo de operação = 720 − 24 = 696 h. MTBF = 696 ÷ 8 = 87,0 h. MTTR = 24 ÷ 8 = 3,0 h. Disponibilidade inerente = 87 ÷ (87 + 3) = 96,7%.</div>
+<div class="answer"><b>7. Média ponderada.</b> Média simples = (4% + 10%) ÷ 2 = 7,0%. Taxa real = (80 + 50) ÷ 2.500 = 5,2%. A taxa deve ser sempre calculada pela razão das somas.</div>
+<div class="answer"><b>8. Taxa de frequência.</b> Horas-homem = 150 × 1.800 = 270.000 h. Taxa = 3 × 1.000.000 ÷ 270.000 = 11,11 acidentes por milhão de horas-homem. Informe sempre qual taxa é (total de acidentes ou apenas com afastamento).</div>
+<div class="answer"><b>9. Limites do XmR.</b> LSC = 5,0 + 2,66 × 0,5 = 6,33; LIC = 5,0 − 1,33 = 3,67. O ponto 6,5 está acima do LSC: é um sinal (causa especial provável). O ponto 6,0 está dentro: pode ser variação natural.</div>
+<div class="answer"><b>10. Desenho do painel.</b> Sugestões: (1) reduzir para 5 a 8 indicadores por quadro, cobrindo Segurança, Qualidade, Entrega, Custo e Pessoas; (2) incluir indicadores de processo diários e por turno, ligados aos de resultado; (3) definir metas e linha de base; (4) atribuir donos e fichas técnicas; (5) criar reunião curta diante do quadro, com plano de ação; (6) mover o restante para consulta e revisar semestralmente.</div></section>
+
+<section id="glossario">
+<div class="kicker">Glossário</div><h2>Termos Essenciais</h2>
+<div class="glossary">
+<div class="term"><b>KPI</b><br>Indicador-chave de desempenho: indicador crítico para um objetivo, com meta, dono e rotina de reação.</div>
+<div class="term"><b>Indicador</b><br>Medida colocada em relação a uma base (taxa, razão, índice) que permite interpretar e comparar.</div>
+<div class="term"><b>Métrica</b><br>Medida padronizada de um atributo, sem necessariamente comparação ou meta.</div>
+<div class="term"><b>Linha de base (baseline)</b><br>Desempenho medido antes da intervenção; referência para avaliar a melhoria.</div>
+<div class="term"><b>Meta</b><br>Valor-alvo com prazo para um indicador.</div>
+<div class="term"><b>Lagging / leading</b><br>Indicador de resultado (reflete o que ocorreu) / de processo (antecede e permite agir).</div>
+<div class="term"><b>Ficha técnica</b><br>Documento que define fórmula, fonte, frequência, meta, dono e reação de um indicador.</div>
+<div class="term"><b>SMART</b><br>Critérios para formular metas: específica, mensurável, atribuível (ou alcançável), realista (ou relevante) e temporal.</div>
+<div class="term"><b>OEE</b><br>Overall Equipment Effectiveness: disponibilidade × performance × qualidade.</div>
+<div class="term"><b>FPY</b><br>First Pass Yield: proporção de unidades boas de primeira, sem retrabalho.</div>
+<div class="term"><b>RTY</b><br>Rolled Throughput Yield: produto dos FPY de todas as etapas do processo.</div>
+<div class="term"><b>PPM / DPMO</b><br>Partes (ou defeitos) por milhão de peças (ou de oportunidades).</div>
+<div class="term"><b>OTIF</b><br>On Time In Full: pedidos entregues no prazo e completos sobre o total previsto.</div>
+<div class="term"><b>Lead time</b><br>Tempo total de atravessamento do pedido ou do produto no processo.</div>
+<div class="term"><b>WIP</b><br>Work in Process: estoque em processo.</div>
+<div class="term"><b>Lei de Little</b><br>Relação L = λW: estoque em processo = taxa de saída × tempo de atravessamento.</div>
+<div class="term"><b>PCE</b><br>Process Cycle Efficiency: tempo de valor agregado sobre lead time total.</div>
+<div class="term"><b>MTBF / MTTR</b><br>Tempo médio entre falhas / tempo médio para reparo.</div>
+<div class="term"><b>Taxa de frequência</b><br>Acidentes por milhão de horas-homem de exposição ao risco (NBR 14280).</div>
+<div class="term"><b>Gráfico XmR</b><br>Gráfico de valores individuais e amplitude móvel, com limites naturais calculados dos próprios dados.</div>
+<div class="term"><b>Causa especial / comum</b><br>Variação por evento específico (sinal) / variação inerente ao sistema (ruído).</div>
+<div class="term"><b>Pareto</b><br>Ordenação de causas por contribuição, para priorizar as poucas mais relevantes.</div>
+<div class="term"><b>Gestão à vista</b><br>Quadro visual no local de trabalho com indicadores, metas, desvios e ações.</div>
+<div class="term"><b>A3</b><br>Relatório curto de resolução de problemas em uma folha, com causa e plano.</div>
+<div class="term"><b>DAX</b><br>Linguagem de fórmulas do Power BI usada para criar medidas e cálculos.</div>
+<div class="term"><b>Lei de Goodhart</b><br>Quando uma medida vira meta, tende a perder sua capacidade de medir bem.</div>
+</div>
+</section>
+
+<section id="referencias">
+<div class="kicker">Referências</div><h2>Bibliografia e Fontes de Aprofundamento</h2>
+<p class="lead">Páginas on-line sem data de publicação aparecem como “s.d.”; os endereços foram acessados em 28 nov. 2026.</p>
+<h3>Obras fundamentais</h3><ol class="refs">
+<li><b>KAPLAN, Robert S.; NORTON, David P.</b> The Balanced Scorecard — Measures That Drive Performance. <em>Harvard Business Review</em>, v. 70, n. 1, p. 71–79, jan.–fev. 1992.</li>
+<li><b>KAPLAN, Robert S.; NORTON, David P.</b> <em>The Balanced Scorecard: Translating Strategy into Action.</em> Boston: Harvard Business School Press, 1996.</li>
+<li><b>PARMENTER, David.</b> <em>Key Performance Indicators: Developing, Implementing, and Using Winning KPIs.</em> 4. ed. Hoboken: Wiley, 2020.</li>
+<li><b>DORAN, George T.</b> There’s a S.M.A.R.T. way to write management’s goals and objectives. <em>Management Review</em>, v. 70, n. 11, p. 35–36, 1981.</li>
+<li><b>WHEELER, Donald J.</b> <em>Understanding Variation: The Key to Managing Chaos.</em> 2. ed. Knoxville: SPC Press, 2000.</li>
+<li><b>NAKAJIMA, Seiichi.</b> <em>Introduction to TPM: Total Productive Maintenance.</em> Cambridge: Productivity Press, 1988.</li>
+<li><b>LITTLE, John D. C.</b> A Proof for the Queuing Formula: L = λW. <em>Operations Research</em>, v. 9, n. 3, p. 383–387, 1961.</li>
+<li><b>STRATHERN, Marilyn.</b> ‘Improving ratings’: audit in the British University system. <em>European Review</em>, v. 5, n. 3, p. 305–321, 1997.</li>
+<li><b>FEW, Stephen.</b> <em>Information Dashboard Design: The Effective Visual Communication of Data.</em> Sebastopol: O’Reilly, 2006.</li>
+<li><b>IMAI, Masaaki.</b> <em>Gemba Kaizen.</em> New York: McGraw-Hill, 1997 (2. ed., 2012).</li>
+<li><b>ROTHER, Mike.</b> <em>Toyota Kata: Managing People for Improvement, Adaptiveness and Superior Results.</em> New York: McGraw-Hill, 2009.</li>
+<li><b>SHOOK, John.</b> <em>Managing to Learn: Using the A3 Management Process to Solve Problems, Gain Agreement, Mentor, and Lead.</em> Cambridge: Lean Enterprise Institute, 2008.</li>
+</ol>
+<h3>Normas e legislação</h3><ol class="refs">
+<li><b>ISO.</b> <em>ISO 22400-2:2014 — Automation systems and integration — Key performance indicators (KPIs) for manufacturing operations management — Part 2: Definitions and descriptions.</em> Geneva: ISO, 2014. <a href="https://www.iso.org/standard/54497.html" target="_blank" rel="noopener">Fonte</a>.</li>
+<li><b>ABNT.</b> <em>NBR 14280: Cadastro de acidente do trabalho — Procedimento e classificação.</em> Rio de Janeiro: ABNT, 2001. Consulte a versão vigente.</li>
+<li><b>ABNT.</b> <em>NBR ISO 9001:2015 — Sistemas de gestão da qualidade — Requisitos</em> (item 9.1, Monitoramento, medição, análise e avaliação). Rio de Janeiro: ABNT, 2015.</li>
+<li><b>CEN.</b> <em>EN 15341 — Maintenance — Maintenance Key Performance Indicators.</em> Consulte a versão vigente.</li>
+<li><b>BRASIL.</b> Lei nº 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais — LGPD). <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener">Fonte</a>.</li>
+</ol>
+<h3>Fontes institucionais e documentação</h3><ol class="refs">
+<li><b>LEAN ENTERPRISE INSTITUTE.</b> Lean Lexicon: Overall Equipment Effectiveness (OEE). s.d. <a href="https://www.lean.org/lexicon-terms/overall-equipment-effectiveness/" target="_blank" rel="noopener">Fonte</a>.</li>
+<li><b>MICROSOFT.</b> Visuais de KPI (Indicador Chave de Desempenho) — Power BI. Microsoft Learn, s.d. <a href="https://learn.microsoft.com/pt-br/power-bi/visuals/power-bi-visualization-kpi" target="_blank" rel="noopener">Fonte</a>.</li>
+</ol>
+<div class="reference-note"><b>Nota de integridade:</b> este e-book usa síntese e interpretação próprias. Não há casos reais nem estatísticas de mercado: os dados do caso integrado, dos exemplos numéricos e dos exercícios são identificados como <strong>fictícios ou simulados</strong> e foram conferidos por script. As normas foram resumidas a partir das fontes; consulte sempre o texto integral na versão vigente. As definições de indicadores variam entre empresas e normas: sempre registre a sua na ficha técnica.</div>
+</section>
+
+
+<section class="chapter" id="autor"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Sobre o autor</div><h2>Quem escreveu este e-book</h2>
+<div class="grid2">
+<div class="card soft"><p style="font-size:22px;font-weight:900;color:var(--navy);margin-bottom:4px">Bruno Hipólito</p><p class="small" style="margin-top:0">Fundador da JB Process &amp; Tech • Master Black Belt em Lean Seis Sigma</p><p><strong>Bruno Hipólito</strong> é fundador da JB Process &amp; Tech, consultoria em Lean Six Sigma, melhoria contínua, treinamentos, engenharia de processos e soluções digitais com dados e inteligência artificial.</p><p>Atua como Coordenador de Engenharia de Processo na indústria e soma mais de 20 anos de trajetória industrial, da operação de produção ao controle de qualidade, P&amp;D e engenharia de processos.</p><p>É Master Black Belt em Lean Seis Sigma e concluiu a Formação de Líderes Kaizen (Grupo Voitto, 2021). É bacharel em Química (FAI) e em Engenharia de Produção (UniCesumar), especialista em Biotecnologia (UEM) e pós-graduado em Ciência de Dados e Big Data Analytics (FAMEESP).</p><p>É autor do livro <em>Gestão de Indicadores — Da teoria à prática: KPIs, metas e desempenho</em>.</p></div>
+<div class="card"><h4>JB Process &amp; Tech</h4><p>Engenharia de Processos • Excelência Operacional • Lean Six Sigma • Dados &amp; BI • Tecnologia &amp; IA.</p><p>Outros e-books da coleção Knowledge Series: <a href="https://jbprocesstech.com.br/ebooks/5s/" target="_blank" rel="noopener">5S</a>, <a href="https://jbprocesstech.com.br/ebooks/lean-manufacturing/" target="_blank" rel="noopener">Lean Manufacturing</a>, <a href="https://jbprocesstech.com.br/ebooks/six-sigma/" target="_blank" rel="noopener">Six Sigma</a>, <a href="https://jbprocesstech.com.br/ebooks/kaizen/" target="_blank" rel="noopener">Kaizen</a> e <a href="https://jbprocesstech.com.br/ebooks/excelencia-operacional-integrada/" target="_blank" rel="noopener">Excelência Operacional Integrada</a>.</p><p><a href="https://jbprocesstech.com.br/" target="_blank" rel="noopener">jbprocesstech.com.br</a></p></div>
+</div>
+</section>
+
+<section id="livro">
+<div class="book-promo">
+<div class="bp-cover"><img src="/livro-gestao-indicadores-premium.webp" width="800" height="1281" loading="lazy" decoding="async" alt="Capa do livro Gestão de Indicadores — Da teoria à prática: KPIs, metas e desempenho, de Bruno Hipólito"></div>
+<div class="bp-copy">
+<div class="kicker">Para aprofundar • Livro do autor</div>
+<h2>Gestão de Indicadores</h2>
+<p class="bp-sub">Da teoria à prática: KPIs, metas e desempenho</p>
+<p>Um guia prático para transformar dados em decisões, alinhar estratégia e impulsionar resultados sustentáveis. O conteúdo conecta gestão, indicadores e execução para profissionais que precisam sair da medição isolada e construir uma rotina de performance.</p>
+<div class="grid2 bp-benefits">
+<div class="card"><strong>Metas consistentes</strong><br>Estruture indicadores conectados aos objetivos do negócio.</div>
+<div class="card"><strong>Estratégia alinhada</strong><br>Conecte KPIs, prioridades e tomada de decisão.</div>
+<div class="card"><strong>Processos &amp; desempenho</strong><br>Use indicadores para direcionar melhoria e gestão.</div>
+<div class="card"><strong>Decisões com dados</strong><br>Transforme informação em ação gerencial.</div>
+</div>
+<div class="bp-actions"><a class="btn" href="https://wa.me/5518996328579?text=Olá%21%20Gostaria%20de%20adquirir%20o%20livro%20Gestão%20de%20Indicadores%20—%20Da%20teoria%20à%20prática%3A%20KPIs%2C%20metas%20e%20desempenho%2C%20de%20Bruno%20Hipólito.%20Poderia%20me%20informar%20valor%2C%20disponibilidade%2C%20frete%20e%20forma%20de%20pagamento%3F" target="_blank" rel="noopener">Comprar pelo WhatsApp →</a><a class="btn alt" href="https://jbprocesstech.com.br/#ebooks" target="_blank" rel="noopener">Ver o livro no site</a></div>
+<p class="small bp-note">Livro impresso • venda assistida pelo WhatsApp nesta etapa. Valor, disponibilidade, frete e forma de pagamento são confirmados no atendimento.</p>
+</div>
+</div>
+</section>
+
+<section id="contato">
+<div class="cta">
+<div class="kicker" style="color:#9FE3DE">Próximo passo</div>
+<h2>Estruture um sistema de indicadores que muda decisões na sua operação</h2>
+<p>A JB Process &amp; Tech apoia indústrias com <strong>diagnóstico e consultoria</strong>: definição e governança de KPIs, fichas técnicas, linha de base e metas, gestão à vista e rotina de reuniões em camadas, análise de desvios com A3 e DMAIC, e <strong>dashboards em Power BI</strong> ligados às definições do negócio. Também oferece <strong>treinamentos</strong> in company em gestão de indicadores, Lean, Kaizen e Six Sigma, aplicados às áreas da sua empresa.</p>
+<a class="btn" href="https://wa.me/5518996328579?text=Ol%C3%A1%21%20Li%20o%20e-book%20KPIs%20da%20JB%20Process%20%26%20Tech%20e%20gostaria%20de%20solicitar%20um%20diagn%C3%B3stico." target="_blank" rel="noopener">Solicitar diagnóstico pelo WhatsApp</a>
+<a class="btn" href="https://wa.me/5518996328579?text=Ol%C3%A1%21%20Li%20o%20e-book%20KPIs%20da%20JB%20Process%20%26%20Tech%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20treinamentos." target="_blank" rel="noopener">Treinamentos para minha equipe</a>
+<a class="btn" href="https://jbprocesstech.com.br/#contato" target="_blank" rel="noopener">Contato pelo site</a>
+<p class="small" style="color:#D6E6EE;margin-top:14px">WhatsApp e telefone: (18) 99632-8579 • jbprocesstech.com.br</p>
+</div>
+</section>
+</main>
+<footer class="footer">
+<strong>JB Process &amp; Tech</strong><br>
+Excelência Operacional • Lean Six Sigma • Engenharia • Data Analytics • Transformação Digital<br><br>
+E-book técnico • Knowledge Series • 1ª edição • 28/11/2026 • Autor: Bruno Hipólito<br>© 2026 JB Process &amp; Tech. Todos os direitos reservados. Uso pessoal; proibida a reprodução, total ou parcial, sem autorização.
+<br><a href="https://jbprocesstech.com.br/politica-de-privacidade/">Política de Privacidade</a>
+</footer>
+</body>
+</html>
