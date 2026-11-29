@@ -127,6 +127,16 @@ p,li{orphans:3;widows:3}.lead{font-size:11.5pt}.grid2,.grid3,.grid4,.grid5,.mess
 
 .case table{background:#fff;color:var(--ink)}.case table a{color:#0B7974}.case .formula{color:var(--ink)}
 @media print{.grid4{grid-template-columns:repeat(4,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}.grid2,.glossary,.message-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* destaque do livro */
+.book-promo{display:grid;grid-template-columns:230px 1fr;gap:30px;align-items:center;border:1px solid var(--line);border-left:6px solid var(--cyan);border-radius:22px;padding:28px;background:linear-gradient(135deg,#F4FBFA,#EEF5FA)}
+.bp-cover img{width:100%;height:auto;border-radius:12px;box-shadow:0 18px 40px rgba(7,26,43,.28)}
+.book-promo h2{margin:6px 0 4px}.bp-sub{color:var(--blue);font-weight:800;font-size:18px;margin:0 0 10px}
+.bp-benefits{margin:16px 0}.bp-benefits .card{padding:12px 14px;font-size:14px;color:var(--muted)}.bp-benefits strong{color:var(--navy)}
+.bp-actions .btn{display:inline-block;background:var(--teal);color:#fff;font-weight:900;text-decoration:none;padding:12px 18px;border-radius:12px;margin:4px 8px 0 0}.bp-actions .btn.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.bp-note{margin-top:12px}
+@media(max-width:900px){.book-promo{grid-template-columns:1fr}.bp-cover{max-width:220px}}
+@media print{.book-promo{break-inside:avoid;page-break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -142,7 +152,7 @@ p,li{orphans:3;widows:3}.lead{font-size:11.5pt}.grid2,.grid3,.grid4,.grid5,.mess
 </div></div>
 <div class="cover-bottom">Autor: <strong>Bruno Hipólito</strong> • Master Black Belt em Lean Seis Sigma • Definir → Medir → Comparar → Interpretar → Reagir → Padronizar</div>
 </div></header>
-<nav><div class="inner"><a href="#sumario">Sumário</a><a href="#introducao">Introdução</a><a href="#conceitos">Conceitos</a><a href="#autores">Autores</a><a href="#tipos">Tipos</a><a href="#escolher">Escolher KPIs</a><a href="#ficha-indicador">Ficha técnica</a><a href="#dado">Dado</a><a href="#seguranca">Segurança</a><a href="#qualidade">Qualidade</a><a href="#entrega">Entrega</a><a href="#ativos">OEE / MTBF</a><a href="#custo">Custo</a><a href="#metas">Metas</a><a href="#variacao">Variação</a><a href="#visual">Gestão visual</a><a href="#desvios">Desvios</a><a href="#dashboards">Power BI</a><a href="#erros">Erros</a><a href="#lss">Lean Seis Sigma</a><a href="#caso">Caso</a><a href="#checklists">Checklists</a><a href="#roteiro">Roteiro</a><a href="#mapa">Mapa</a><a href="#mensagens">Mensagens</a><a href="#exercicios">Exercícios</a><a href="#gabarito">Gabarito</a><a href="#glossario">Glossário</a><a href="#referencias">Referências</a><a href="#contato">Contato</a></div></nav>
+<nav><div class="inner"><a href="#sumario">Sumário</a><a href="#introducao">Introdução</a><a href="#conceitos">Conceitos</a><a href="#autores">Autores</a><a href="#tipos">Tipos</a><a href="#escolher">Escolher KPIs</a><a href="#ficha-indicador">Ficha técnica</a><a href="#dado">Dado</a><a href="#seguranca">Segurança</a><a href="#qualidade">Qualidade</a><a href="#entrega">Entrega</a><a href="#ativos">OEE / MTBF</a><a href="#custo">Custo</a><a href="#metas">Metas</a><a href="#variacao">Variação</a><a href="#visual">Gestão visual</a><a href="#desvios">Desvios</a><a href="#dashboards">Power BI</a><a href="#erros">Erros</a><a href="#lss">Lean Seis Sigma</a><a href="#caso">Caso</a><a href="#checklists">Checklists</a><a href="#roteiro">Roteiro</a><a href="#mapa">Mapa</a><a href="#mensagens">Mensagens</a><a href="#exercicios">Exercícios</a><a href="#gabarito">Gabarito</a><a href="#glossario">Glossário</a><a href="#referencias">Referências</a><a href="#livro">Livro</a><a href="#contato">Contato</a></div></nav>
 <main>
 <section id="ficha">
 <div class="kicker">Ficha técnica</div><h2>Sobre esta edição</h2>
@@ -165,7 +175,7 @@ p,li{orphans:3;widows:3}.lead{font-size:11.5pt}.grid2,.grid3,.grid4,.grid5,.mess
 </section>
 <section id="sumario">
 <div class="kicker">Sumário</div><h2>Mapa do e-book</h2>
-<div class="toc"><a href="#introducao"><b>00</b>KPIs como Sistema de Decisão, não como Painel</a><a href="#conceitos"><b>01</b>Dado, Métrica, Indicador e KPI</a><a href="#autores"><b>02</b>Autores e Referências Conceituais</a><a href="#tipos"><b>03</b>Tipos de Indicadores e a Árvore de Desempenho</a><a href="#escolher"><b>04</b>Como Escolher KPIs: da Estratégia ao Número</a><a href="#ficha-indicador"><b>05</b>A Ficha Técnica do Indicador</a><a href="#dado"><b>06</b>Qualidade do Dado e Definição Operacional</a><a href="#seguranca"><b>07</b>KPIs de Segurança e Pessoas</a><a href="#qualidade"><b>08</b>KPIs de Qualidade e de Processo</a><a href="#entrega"><b>09</b>KPIs de Entrega e Fluxo</a><a href="#ativos"><b>10</b>KPIs de Ativos: OEE, MTBF e MTTR</a><a href="#custo"><b>11</b>KPIs de Produtividade e Custo</a><a href="#metas"><b>12</b>Metas e Linha de Base</a><a href="#variacao"><b>13</b>Variação: Sinal ou Ruído?</a><a href="#visual"><b>14</b>Gestão Visual e Rotina de Indicadores</a><a href="#desvios"><b>15</b>Análise de Desvios, PDCA e Plano de Reação</a><a href="#dashboards"><b>16</b>Dashboards e Power BI: do Dado ao Painel</a><a href="#erros"><b>17</b>Erros Comuns e Como Evitá-los</a><a href="#lss"><b>18</b>KPIs no Lean Seis Sigma</a><a href="#caso"><b>19</b>Aplicação Industrial: do Painel ao Resultado</a><a href="#checklists"><b>20</b>Checklist e Modelos Práticos (para imprimir)</a><a href="#roteiro"><b>21</b>Roteiro de Implantação em 90 Dias</a><a href="#mapa"><b>22</b>Mapa Mental Executivo dos KPIs</a><a href="#mensagens"><b>23</b>Mensagens-chave do Autor</a><a href="#exercicios"><b>24</b>Exercícios de Fixação</a><a href="#gabarito"><b>25</b>Gabarito Comentado</a><a href="#glossario"><b>26</b>Glossário</a><a href="#referencias"><b>27</b>Referências</a><a href="#autor"><b>••</b>Sobre o autor e próximos passos</a></div>
+<div class="toc"><a href="#introducao"><b>00</b>KPIs como Sistema de Decisão, não como Painel</a><a href="#conceitos"><b>01</b>Dado, Métrica, Indicador e KPI</a><a href="#autores"><b>02</b>Autores e Referências Conceituais</a><a href="#tipos"><b>03</b>Tipos de Indicadores e a Árvore de Desempenho</a><a href="#escolher"><b>04</b>Como Escolher KPIs: da Estratégia ao Número</a><a href="#ficha-indicador"><b>05</b>A Ficha Técnica do Indicador</a><a href="#dado"><b>06</b>Qualidade do Dado e Definição Operacional</a><a href="#seguranca"><b>07</b>KPIs de Segurança e Pessoas</a><a href="#qualidade"><b>08</b>KPIs de Qualidade e de Processo</a><a href="#entrega"><b>09</b>KPIs de Entrega e Fluxo</a><a href="#ativos"><b>10</b>KPIs de Ativos: OEE, MTBF e MTTR</a><a href="#custo"><b>11</b>KPIs de Produtividade e Custo</a><a href="#metas"><b>12</b>Metas e Linha de Base</a><a href="#variacao"><b>13</b>Variação: Sinal ou Ruído?</a><a href="#visual"><b>14</b>Gestão Visual e Rotina de Indicadores</a><a href="#desvios"><b>15</b>Análise de Desvios, PDCA e Plano de Reação</a><a href="#dashboards"><b>16</b>Dashboards e Power BI: do Dado ao Painel</a><a href="#erros"><b>17</b>Erros Comuns e Como Evitá-los</a><a href="#lss"><b>18</b>KPIs no Lean Seis Sigma</a><a href="#caso"><b>19</b>Aplicação Industrial: do Painel ao Resultado</a><a href="#checklists"><b>20</b>Checklist e Modelos Práticos (para imprimir)</a><a href="#roteiro"><b>21</b>Roteiro de Implantação em 90 Dias</a><a href="#mapa"><b>22</b>Mapa Mental Executivo dos KPIs</a><a href="#mensagens"><b>23</b>Mensagens-chave do Autor</a><a href="#exercicios"><b>24</b>Exercícios de Fixação</a><a href="#gabarito"><b>25</b>Gabarito Comentado</a><a href="#glossario"><b>26</b>Glossário</a><a href="#referencias"><b>27</b>Referências</a><a href="#autor"><b>••</b>Sobre o autor e próximos passos</a><a href="#livro"><b>••</b>Para aprofundar: o livro Gestão de Indicadores</a></div>
 </section>
 <section class="chapter" id="introducao"><a class="back-toc" href="#sumario">↑ Sumário</a>
 <div class="kicker">Introdução</div><h2>KPIs como Sistema de Decisão, não como Painel</h2>
@@ -826,6 +836,7 @@ p,li{orphans:3;widows:3}.lead{font-size:11.5pt}.grid2,.grid3,.grid4,.grid5,.mess
 <div class="message-card"><span>09</span><strong>Indicador é para aprender.</strong><p>Quando vira instrumento de punição, o dado deixa de ser verdadeiro.</p></div>
 <div class="message-card"><span>10</span><strong>Ganho sem padrão evapora.</strong><p>Feche o ciclo: ação, verificação e padronização.</p></div>
 </div>
+<div class="callout"><strong>Quer ir além?</strong> O livro <em>Gestão de Indicadores — Da teoria à prática: KPIs, metas e desempenho</em>, do mesmo autor, aprofunda estes temas. Veja os detalhes e como adquirir <a href="#livro">no final deste e-book</a>.</div>
 </section>
 
 <section class="chapter" id="exercicios"><a class="back-toc" href="#sumario">↑ Sumário</a><div class="kicker">Capítulo 24</div><h2>Exercícios de Fixação</h2><p class="lead">Os exercícios cobrem classificação, cálculo de indicadores, leitura de variação e desenho de sistemas de indicadores. Resolva antes de consultar o gabarito do capítulo seguinte. Todos os dados são fictícios.</p>
@@ -921,6 +932,26 @@ p,li{orphans:3;widows:3}.lead{font-size:11.5pt}.grid2,.grid3,.grid4,.grid5,.mess
 <div class="grid2">
 <div class="card soft"><p style="font-size:22px;font-weight:900;color:var(--navy);margin-bottom:4px">Bruno Hipólito</p><p class="small" style="margin-top:0">Fundador da JB Process &amp; Tech • Master Black Belt em Lean Seis Sigma</p><p><strong>Bruno Hipólito</strong> é fundador da JB Process &amp; Tech, consultoria em Lean Six Sigma, melhoria contínua, treinamentos, engenharia de processos e soluções digitais com dados e inteligência artificial.</p><p>Atua como Coordenador de Engenharia de Processo na indústria e soma mais de 20 anos de trajetória industrial, da operação de produção ao controle de qualidade, P&amp;D e engenharia de processos.</p><p>É Master Black Belt em Lean Seis Sigma e concluiu a Formação de Líderes Kaizen (Grupo Voitto, 2021). É bacharel em Química (FAI) e em Engenharia de Produção (UniCesumar), especialista em Biotecnologia (UEM) e pós-graduado em Ciência de Dados e Big Data Analytics (FAMEESP).</p><p>É autor do livro <em>Gestão de Indicadores — Da teoria à prática: KPIs, metas e desempenho</em>.</p></div>
 <div class="card"><h4>JB Process &amp; Tech</h4><p>Engenharia de Processos • Excelência Operacional • Lean Six Sigma • Dados &amp; BI • Tecnologia &amp; IA.</p><p>Outros e-books da coleção Knowledge Series: <a href="https://jbprocesstech.com.br/ebooks/5s/" target="_blank" rel="noopener">5S</a>, <a href="https://jbprocesstech.com.br/ebooks/lean-manufacturing/" target="_blank" rel="noopener">Lean Manufacturing</a>, <a href="https://jbprocesstech.com.br/ebooks/six-sigma/" target="_blank" rel="noopener">Six Sigma</a>, <a href="https://jbprocesstech.com.br/ebooks/kaizen/" target="_blank" rel="noopener">Kaizen</a> e <a href="https://jbprocesstech.com.br/ebooks/excelencia-operacional-integrada/" target="_blank" rel="noopener">Excelência Operacional Integrada</a>.</p><p><a href="https://jbprocesstech.com.br/" target="_blank" rel="noopener">jbprocesstech.com.br</a></p></div>
+</div>
+</section>
+
+<section id="livro">
+<div class="book-promo">
+<div class="bp-cover"><img src="/livro-gestao-indicadores-premium.webp" width="800" height="1281" loading="lazy" decoding="async" alt="Capa do livro Gestão de Indicadores — Da teoria à prática: KPIs, metas e desempenho, de Bruno Hipólito"></div>
+<div class="bp-copy">
+<div class="kicker">Para aprofundar • Livro do autor</div>
+<h2>Gestão de Indicadores</h2>
+<p class="bp-sub">Da teoria à prática: KPIs, metas e desempenho</p>
+<p>Um guia prático para transformar dados em decisões, alinhar estratégia e impulsionar resultados sustentáveis. O conteúdo conecta gestão, indicadores e execução para profissionais que precisam sair da medição isolada e construir uma rotina de performance.</p>
+<div class="grid2 bp-benefits">
+<div class="card"><strong>Metas consistentes</strong><br>Estruture indicadores conectados aos objetivos do negócio.</div>
+<div class="card"><strong>Estratégia alinhada</strong><br>Conecte KPIs, prioridades e tomada de decisão.</div>
+<div class="card"><strong>Processos &amp; desempenho</strong><br>Use indicadores para direcionar melhoria e gestão.</div>
+<div class="card"><strong>Decisões com dados</strong><br>Transforme informação em ação gerencial.</div>
+</div>
+<div class="bp-actions"><a class="btn" href="https://wa.me/5518996328579?text=Olá%21%20Gostaria%20de%20adquirir%20o%20livro%20Gestão%20de%20Indicadores%20—%20Da%20teoria%20à%20prática%3A%20KPIs%2C%20metas%20e%20desempenho%2C%20de%20Bruno%20Hipólito.%20Poderia%20me%20informar%20valor%2C%20disponibilidade%2C%20frete%20e%20forma%20de%20pagamento%3F" target="_blank" rel="noopener">Comprar pelo WhatsApp →</a><a class="btn alt" href="https://jbprocesstech.com.br/#ebooks" target="_blank" rel="noopener">Ver o livro no site</a></div>
+<p class="small bp-note">Livro impresso • venda assistida pelo WhatsApp nesta etapa. Valor, disponibilidade, frete e forma de pagamento são confirmados no atendimento.</p>
+</div>
 </div>
 </section>
 
