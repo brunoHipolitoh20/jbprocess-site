@@ -264,6 +264,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,15,.8
 /* CONTENT */
 .content-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
 .ebook-grid{grid-template-columns:repeat(3,1fr)}
+@media(min-width:901px){.ebook-grid>.content-card:last-child:nth-child(3n+1){grid-column:2}}
 .book-feature{display:grid;grid-template-columns:minmax(280px,.82fr) 1.18fr;gap:2.2rem;align-items:center;background:linear-gradient(135deg,rgba(0,229,160,.07),rgba(0,196,255,.035) 48%,rgba(91,110,245,.06));border:1px solid rgba(0,229,160,.22);border-radius:22px;padding:clamp(1.2rem,3vw,2.2rem);margin-bottom:2.4rem;overflow:hidden;position:relative}
 .book-feature::before{content:'';position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--accent1),var(--accent4),var(--accent2))}
 .book-cover{background:#070b12;border:1px solid rgba(0,229,160,.18);border-radius:18px;overflow:hidden;box-shadow:0 28px 65px rgba(0,0,0,.42),0 0 44px rgba(0,229,160,.07);width:min(100%,360px);max-width:none;margin:0 auto;position:relative;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
@@ -785,6 +786,11 @@ footer{background:#08080d;border-top:1px solid var(--border)}
         <div class="cat">Knowledge Series • E-book Premium</div>
         <h3>KPIs — Indicadores, Metas e Gestão do Desempenho</h3>
         <p>Ficha técnica, linha de base, metas, OEE, OTIF, FPY, variação, gestão visual, dashboards e rotina de análise de desvios.</p>
+      </a>
+      <a class="content-card" href="/ebooks/just-in-time/" target="_blank" rel="noopener">
+        <div class="cat">Knowledge Series • E-book Premium</div>
+        <h3>Just-in-Time — Fluxo, Produção Puxada e Entrega no Momento Certo</h3>
+        <p>Takt time, fluxo contínuo, kanban, supermercados, heijunka, SMED, jidoka e estoque de segurança como decisão, com caso simulado e roteiro de 90 dias.</p>
       </a>
     </div>
     <div style="text-align:center;margin-top:1.6rem;color:var(--muted);font-size:.8rem">Os e-books abrem em uma nova aba para você continuar navegando pelo site.</div>
