@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Just-in-Time — Fluxo, Produção Puxada e Entrega no Momento Certo | JB Process &amp; Tech</title>
+<meta name="description" content="E-book técnico gratuito sobre Just-in-Time: origem na Toyota, sete perdas, takt time, fluxo contínuo, produção puxada, kanban e supermercados, heijunka, SMED, pré-requisitos (5S, TPM, jidoka), riscos da cadeia de suprimentos, estoque de segurança como decisão, caso simulado, modelos, roteiro de 90 dias e exercícios.">
+<meta name="author" content="Bruno Hipólito">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://jbprocesstech.com.br/ebooks/just-in-time/">
+<meta property="og:type" content="book">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="JB Process &amp; Tech">
+<meta property="og:title" content="Just-in-Time — Fluxo, Produção Puxada e Entrega no Momento Certo">
+<meta property="og:description" content="Takt time, kanban, supermercados, heijunka, SMED, jidoka, estoque de segurança como decisão, caso simulado e exercícios.">
+<meta property="og:url" content="https://jbprocesstech.com.br/ebooks/just-in-time/">
+<meta property="og:image" content="https://jbprocesstech.com.br/ebooks/just-in-time/og-just-in-time.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Capa do e-book Just-in-Time — JB Process &amp; Tech">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Just-in-Time — Fluxo, Produção Puxada e Entrega no Momento Certo">
+<meta name="twitter:description" content="Takt time, kanban, supermercados, heijunka, SMED, jidoka, estoque de segurança como decisão, caso simulado e exercícios.">
+<meta name="twitter:image" content="https://jbprocesstech.com.br/ebooks/just-in-time/og-just-in-time.png">
+<meta property="book:author" content="Bruno Hipólito">
+<meta property="book:release_date" content="2026-12-06">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Book", "name": "Just-in-Time — Fluxo, Produção Puxada e Entrega no Momento Certo", "bookEdition": "1ª edição", "inLanguage": "pt-BR", "author": {"@type": "Person", "name": "Bruno Hipólito", "jobTitle": "Fundador da JB Process & Tech"}, "publisher": {"@type": "Organization", "name": "JB Process & Tech", "url": "https://jbprocesstech.com.br/"}, "datePublished": "2026-12-06", "image": "https://jbprocesstech.com.br/ebooks/just-in-time/og-just-in-time.png", "copyrightYear": 2026, "copyrightHolder": {"@type": "Organization", "name": "JB Process & Tech"}, "url": "https://jbprocesstech.com.br/ebooks/just-in-time/", "isAccessibleForFree": true, "about": ["Just-in-Time", "Kanban", "Takt time", "Heijunka", "SMED", "Jidoka", "Lean Six Sigma"]}
+</script>
+<style>
+
+:root{
+--navy:#071A2B;--navy2:#0B2C46;--blue:#174A73;--teal:#0B7974;--cyan:#13A9A2;
+--green:#237A4A;--amber:#B26A0D;--red:#B63E35;--purple:#6B5FA8;--ink:#172330;
+--muted:#55667A;--line:#D9E2E9;--soft:#F4F8FA;--white:#FFF;--shadow:0 15px 42px rgba(7,26,43,.10)
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#EDF2F5;color:var(--ink);font:16px/1.68 Inter,Segoe UI,Arial,sans-serif}
+a{color:var(--teal)}
+.hero{min-height:94vh;display:flex;align-items:center;position:relative;overflow:hidden;color:white;
+background:radial-gradient(circle at 82% 19%,rgba(19,169,162,.30),transparent 28%),radial-gradient(circle at 72% 75%,rgba(35,122,74,.18),transparent 25%),linear-gradient(135deg,#05131F,#092B45 58%,#0B6267)}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(black,transparent)}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-180px;bottom:-220px;border:1px solid #ffffff20;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05}
+.hero-inner{width:100%;max-width:1200px;margin:auto;padding:80px 42px;position:relative;z-index:1;text-align:center}
+.premium-cover:after{content:"2026";position:absolute;right:40px;top:15px;font-size:84px;font-weight:900;color:#ffffff08;letter-spacing:-.06em}
+.brand{font-size:14px;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:#A7F3D0}
+.cover-meta{margin-top:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#A9C9D9}
+.cover-grid{display:grid;grid-template-columns:1fr;justify-items:center;margin-top:32px;text-align:center}
+.cover-left{display:flex;flex-direction:column;align-items:center;max-width:940px}
+.eyebrow{display:inline-block;margin-top:34px;padding:7px 12px;border:1px solid #ffffff35;border-radius:999px;color:#D8F5F0;font-size:13px}
+h1{font-size:clamp(62px,10vw,112px);line-height:.88;letter-spacing:-.06em;margin:22px 0 18px}
+.subtitle{font-size:27px;line-height:1.35;max-width:930px;color:#DBE8F0;margin:auto}
+.cover-strap{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#9FDCD6;max-width:880px;margin:21px auto 0}
+.hero-note{margin:34px auto 0;max-width:840px;color:#C7D8E4;font-size:19px}
+.cover-bottom{margin-top:44px;padding-top:17px;border-top:1px solid #ffffff28;color:#C8DAE5;font-size:13px;letter-spacing:.045em;text-align:center;max-width:900px;margin-left:auto;margin-right:auto}
+nav{position:sticky;top:0;z-index:30;background:#fffffff8;border-bottom:1px solid var(--line);backdrop-filter:blur(9px)}
+nav .inner{max-width:1200px;margin:auto;padding:10px 30px;display:flex;gap:6px;overflow:auto}
+nav a{white-space:nowrap;text-decoration:none;font-size:12.5px;color:var(--blue);padding:8px 9px;border-radius:8px}
+nav a:hover{background:#EDF4F7}
+main{max-width:1200px;margin:auto;padding:34px}
+section{background:white;border-radius:24px;padding:42px;margin:28px 0;box-shadow:var(--shadow)}
+.chapter{border-top:6px solid var(--teal)}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:850;color:var(--teal)}
+h2{font-size:37px;line-height:1.1;letter-spacing:-.025em;margin:8px 0 14px;color:var(--navy)}
+h3{font-size:24px;line-height:1.25;color:var(--blue);margin:31px 0 10px}
+h4{font-size:17px;color:var(--navy);margin:20px 0 7px}
+.lead{font-size:19px;color:var(--muted);max-width:970px}.small{font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:19px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;background:white}.soft{background:var(--soft)}.card h3,.card h4{margin-top:0}
+.badge{display:inline-block;padding:5px 9px;border-radius:999px;background:#E5F7F4;color:#0A635F;font-size:12px;font-weight:800}
+.callout{border-left:5px solid var(--teal);background:#EFFAF8;border-radius:14px;padding:18px 20px;margin:21px 0}
+.warn{border-left-color:var(--amber);background:#FFF8EA}.danger{border-left-color:var(--red);background:#FFF1EF}.ok{border-left-color:var(--green);background:#F0FAF4}
+.quote{font-size:23px;line-height:1.5;color:var(--navy);font-weight:700;border-left:4px solid var(--cyan);padding:10px 0 10px 22px;margin:22px 0}
+.attribution{display:block;font-size:13px;color:var(--muted);font-weight:500;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:17px 0}th{background:#EAF1F6;color:var(--navy);text-align:left;padding:11px;border-bottom:2px solid #C7D3DD}td{padding:10px 11px;border-bottom:1px solid #E4EAF0;vertical-align:top}tr:hover td{background:#FAFCFD}
+ul,ol{padding-left:23px}li{margin:6px 0}
+.toc{columns:2;column-gap:34px}.toc a{display:block;break-inside:avoid;padding:9px 0;border-bottom:1px solid #E6EBEF;text-decoration:none;color:var(--blue)}.toc b{color:var(--teal);display:inline-block;min-width:36px}
+.flow{display:flex;gap:9px;align-items:stretch;flex-wrap:wrap;margin:20px 0}.step{flex:1;min-width:135px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-weight:800;color:var(--blue)}.arrow{display:flex;align-items:center;font-size:23px;font-weight:900;color:var(--teal)}
+.visual{border:1px solid var(--line);border-radius:20px;padding:19px;background:linear-gradient(#FCFEFF,#F3F8FA);margin:24px 0;overflow:hidden}.visual-title{font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:850;color:var(--muted);margin-bottom:8px}svg{display:block;width:100%;height:auto}
+.pill{display:inline-block;padding:6px 9px;border-radius:999px;background:#EDF4F8;color:var(--blue);font-size:13px;font-weight:700;margin:3px}
+.formula{display:block;background:#091F32;color:#E5F5F3;border-radius:14px;padding:16px 18px;font-family:Consolas,monospace;margin:12px 0}
+.author{border-left:5px solid var(--blue);background:#F4F8FB}.author h3{margin-top:0}.author .name{font-size:21px;color:var(--navy);font-weight:850}.author .contrib{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);font-weight:850}
+.timeline{position:relative;padding-left:30px}.timeline:before{content:"";position:absolute;left:9px;top:6px;bottom:8px;width:3px;background:#C8E3DF}.time{position:relative;margin:19px 0}.time:before{content:"";position:absolute;left:-26px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--teal);border:3px solid #DDF2EF}.time b{color:var(--navy)}
+.case{background:#081E30;color:#E5EEF4}.case h2,.case h3,.case h4,.case .quote{color:white}.case .lead,.case .small{color:#C9D8E3}.case .card{background:#ffffff0d;border-color:#ffffff20}.case table{background:white;color:var(--ink)}.case th{background:#E8F0F5}
+.kpi{font-size:31px;font-weight:900;color:var(--navy)}.kpi-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.case .kpi,.case .kpi-label{color:white}
+.refs li{margin:11px 0}.refs a{word-break:break-word}.reference-note{background:#F8FAFB;border:1px solid var(--line);border-radius:15px;padding:16px;margin-top:22px;font-size:13px;color:#516171}.reference-note b{color:var(--navy)}
+.glossary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.term{border:1px solid var(--line);border-radius:14px;padding:13px}.term b{color:var(--navy)}
+.s-card{position:relative;overflow:hidden}.s-card .num{font-size:54px;line-height:1;font-weight:900;color:#D8EDEB;position:absolute;right:12px;top:9px}.s-card strong{display:block;font-size:20px;color:var(--navy);margin-bottom:4px}.s-card em{font-style:normal;font-size:12px;color:var(--teal);text-transform:uppercase;font-weight:800;letter-spacing:.08em}
+.score{display:grid;grid-template-columns:160px 1fr 60px;gap:10px;align-items:center;margin:8px 0;font-size:13px}.bar{height:13px;border-radius:999px;background:#E7EDF1;overflow:hidden}.bar i{height:100%;display:block;background:linear-gradient(90deg,#0B7974,#13A9A2);border-radius:999px}
+.message-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.message-card{position:relative;border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px 58px;background:linear-gradient(135deg,#FFFFFF,#F6FAFB)}.message-card span{position:absolute;left:17px;top:18px;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:white;font-size:11px;font-weight:900}.message-card strong{display:block;color:var(--navy);font-size:16px;line-height:1.35}.message-card p{margin:7px 0 0;color:var(--muted);font-size:14px}
+.author-signoff{margin-top:26px;padding:24px;border-radius:18px;background:linear-gradient(135deg,#071A2B,#0B4F59);color:white}.author-signoff span{display:block;font-size:11px;letter-spacing:.14em;color:#A7F3D0;text-transform:uppercase;font-weight:800}.author-signoff strong{display:block;font-size:24px;margin-top:5px}
+.back-toc{float:right;font-size:11px;text-decoration:none;color:var(--teal);background:#EAF7F5;border-radius:999px;padding:5px 9px;margin-top:-2px}
+.footer{text-align:center;padding:44px 30px 65px;color:#657586;font-size:13px}
+@media(max-width:900px){main{padding:18px}section{padding:28px}.grid2,.grid3,.grid4,.grid5,.glossary,.message-grid{grid-template-columns:1fr}.toc{columns:1}h2{font-size:31px}.hero-inner{padding:58px 24px}.subtitle{font-size:21px}.premium-cover:after{right:20px;top:20px;font-size:64px}.score{grid-template-columns:110px 1fr 45px}}
+@page{size:A4;margin:15mm 14mm 17mm 14mm;@bottom-left{content:"JB Process & Tech • Just-in-Time";font-size:8pt;color:#7A8792}@bottom-right{content:"Página " counter(page);font-size:8pt;color:#7A8792}}
+@page cover{size:A4;margin:0}
+@media print{
+*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+body{background:#fff;font-size:10.2pt;line-height:1.52}
+nav{display:none!important}main{max-width:none;padding:0}
+.hero{page:cover;width:210mm;height:297mm;min-height:297mm;margin:0;break-after:page;overflow:hidden}
+.hero-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:297mm;max-width:none;padding:26mm 18mm 17mm;text-align:center}
+.cover-grid{grid-template-columns:1fr;justify-items:center;margin-top:14mm}.cover-left{max-width:150mm}.cover-left h1{font-size:64pt}.subtitle{font-size:20pt}.hero-note{font-size:10.5pt;max-width:128mm}.cover-strap{font-size:8.5pt}.cover-bottom{position:absolute;left:18mm;right:18mm;bottom:18mm}.premium-cover:after{right:18mm;top:14mm;font-size:52pt}
+section{box-shadow:none;border-radius:0;padding:0;margin:0 0 8mm;background:#fff}
+section.chapter{break-before:page;border-top:0;padding-top:0}#sumario{break-before:page}
+h2{font-size:23pt;margin-top:0}h3{font-size:14.5pt}h4{font-size:11.5pt}h2,h3,h4{break-after:avoid-page}
+p,li{orphans:3;widows:3}.lead{font-size:11.5pt}.grid2,.grid3,.grid4,.grid5,.message-grid{gap:4mm}.visual,.card,table{break-inside:avoid}.back-toc{display:none}
+}
+
+/* 1ª edição — classes adicionais */
+.ph{background:#FFF1B8;color:#5A4300;border:1px dashed #C79A00;border-radius:6px;padding:1px 6px;font-weight:800;font-style:normal}
+.exercise{border:1px solid var(--line);border-left:5px solid var(--purple);border-radius:14px;padding:16px 18px;margin:16px 0;background:#FAF9FE}
+.exercise b.n{color:var(--purple)}
+.answer{border:1px solid var(--line);border-left:5px solid var(--green);border-radius:14px;padding:14px 18px;margin:14px 0;background:#F6FBF8}
+.check td:last-child,.check th:last-child{text-align:center;width:120px}
+.num td:not(:first-child),.num th:not(:first-child){text-align:right}
+.cta{background:linear-gradient(135deg,#071A2B,#0B4F59);color:#fff;border-radius:22px;padding:30px}
+.cta h2,.cta h3{color:#fff}.cta p{color:#D6E6EE}
+.cta .btn{display:inline-block;background:#13A9A2;color:#05131F;font-weight:900;text-decoration:none;padding:12px 18px;border-radius:12px;margin:8px 8px 0 0}
+.lead-form{background:#fff;color:var(--ink);border-radius:16px;padding:20px;margin-top:18px}
+.lead-form label{display:block;font-size:13px;font-weight:800;color:var(--navy);margin:10px 0 4px}
+.lead-form input,.lead-form select{width:100%;padding:10px;border:1px solid #B9C7D2;border-radius:10px;font:inherit}
+.lead-form .consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-top:12px}.lead-form .consent input{width:auto;margin-top:4px}
+.lead-form button{margin-top:14px;background:#9AA8B4;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:900}
+@media print{.lead-form{display:none}.footer{break-before:avoid;page-break-before:avoid;break-inside:avoid;padding:8px 10px;font-size:11px}.cta{padding:22px;break-inside:avoid;page-break-inside:avoid}.cta .btn{border:1px solid #13A9A2}}
+
+
+.case table{background:#fff;color:var(--ink)}.case table a{color:#0B7974}.case .formula{color:var(--ink)}
+@media print{.grid4{grid-template-columns:repeat(4,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}.grid2,.glossary,.message-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* tabelas roláveis no celular (adição desta edição) */
+@media(max-width:900px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-inner premium-cover">
+<div class="brand">JB Process &amp; Tech • Knowledge Series</div>
+<div class="cover-meta">Edição Técnica Premium • 1ª edição • 2026 • Excelência Operacional</div>
+<div class="cover-grid"><div class="cover-left">
+<div class="eyebrow">E-book técnico gratuito • com exemplos numéricos, caso simulado, modelos e exercícios</div>
+<h1>Just-in-Time</h1>
+<div class="subtitle">Fluxo, Produção Puxada e Entrega no Momento Certo</div>
+<p class="cover-strap">Takt Time • Fluxo Contínuo • Produção Puxada • Kanban • Heijunka • SMED • Jidoka • Estoque de Segurança • Lean Six Sigma</p>
+<p class="hero-note">Um guia prático para sincronizar a produção com a demanda do cliente: entender o ritmo, criar fluxo, puxar com kanban, nivelar, estabilizar e decidir, item por item, onde manter estoque de proteção.</p>
+</div></div>
+<div class="cover-bottom">Autor: <strong>Bruno Hipólito</strong> • Master Black Belt em Lean Six Sigma · Engenharia de Produção • Demanda → Takt → Fluxo → Puxada → Nivelamento → Proteção</div>
+</div></header>
+<nav><div class="inner"><a href="#sumario">Sumário</a><a href="#introducao">Introdução</a><a href="#origem">Origem</a><a href="#autores">Autores</a><a href="#desperdicios">Desperdícios</a><a href="#takt">Takt e fluxo</a><a href="#kanban">Kanban</a><a href="#heijunka">Heijunka / SMED</a><a href="#prerequisitos">Pré-requisitos</a><a href="#riscos">Riscos</a><a href="#erros">Erros</a><a href="#caso">Caso</a><a href="#checklists">Checklists</a><a href="#roteiro">Roteiro</a><a href="#mapa">Mapa</a><a href="#mensagens">Mensagens</a><a href="#exercicios">Exercícios</a><a href="#gabarito">Gabarito</a><a href="#glossario">Glossário</a><a href="#referencias">Referências</a><a href="#contato">Contato</a></div></nav>
+<main>
+<section id="ficha">
+<div class="kicker">Ficha técnica</div><h2>Sobre esta edição</h2>
+<table>
+<tr><th>Título</th><td>Just-in-Time — Fluxo, Produção Puxada e Entrega no Momento Certo</td></tr>
+<tr><th>Edição</th><td>1ª edição • publicada em 06/12/2026</td></tr>
+<tr><th>Autor</th><td>Bruno Hipólito — fundador da JB Process &amp; Tech; Master Black Belt em Lean Six Sigma · Engenharia de Produção</td></tr>
+<tr><th>Editora</th><td>JB Process &amp; Tech • Knowledge Series</td></tr>
+<tr><th>Licença de uso</th><td>© 2026 JB Process &amp; Tech. Todos os direitos reservados. Uso pessoal; proibida a reprodução, total ou parcial, sem autorização.</td></tr>
+<tr><th>Como citar</th><td>HIPÓLITO, Bruno. <em>Just-in-Time: fluxo, produção puxada e entrega no momento certo</em>. 1. ed. JB Process &amp; Tech, 2026. Disponível em: https://jbprocesstech.com.br/ebooks/just-in-time/.</td></tr>
+</table>
+</section>
+<section id="nota">
+<div class="kicker">Nota ao leitor</div><h2>JIT não é estoque zero. É sincronização com o cliente.</h2>
+<p class="lead">Este e-book trata o Just-in-Time como um sistema — demanda, ritmo, fluxo, puxada, nivelamento, estabilidade e proteção do risco — e não como uma meta de cortar estoque.</p>
+<p>As ideias vêm da literatura sobre o Sistema Toyota de Produção e o Lean (capítulo 2). Os termos japoneses aparecem com a grafia usual no Brasil (<em>kanban</em>, <em>heijunka</em>, <em>jidoka</em>). As fórmulas seguem as definições mais usuais; como cada empresa tem as suas condições de contorno, a recomendação central é medir o ciclo de reposição, o takt e a variação dos prazos <strong>na sua operação</strong> antes de dimensionar qualquer coisa.</p>
+<div class="callout"><strong>Ponto central:</strong> o valor do JIT não está em ter pouco estoque, e sim em saber <em>por que cada unidade de estoque existe</em>, quem decide o seu tamanho e o que se faz para reduzi-lo sem expor a operação a riscos que ninguém escolheu.</div>
+<div class="callout warn"><strong>Sobre os dados.</strong> Todos os exemplos numéricos, o caso integrado (capítulo 10) e os exercícios usam dados <strong>fictícios ou ilustrativos</strong>, construídos para fins didáticos e conferidos por script, e são identificados como “exemplo ilustrativo”. O único caso real é o do incêndio da Aisin, em 1997 (capítulo 8), descrito com os fatos relatados no artigo de Nishiguchi e Beaudet (1998). Este e-book <strong>não apresenta clientes, empresas reais como casos de resultado nem estatísticas de mercado</strong>. A norma citada (NR-11) foi indicada pelo título; consulte sempre a versão vigente.</div>
+<div class="quote">Produzir só o que o cliente precisa, quando precisa e na quantidade que precisa: o resto é consequência.</div>
+</section>
+<section id="sumario">
+<div class="kicker">Sumário</div><h2>Mapa do e-book</h2>
+<div class="toc"><a href="#introducao"><b>00</b>Just-in-Time como Lógica de Fluxo, não como Estoque Zero</a><a href="#origem"><b>01</b>Origem e Conceito: de Toyoda e Ohno ao Fluxo Puxado</a><a href="#autores"><b>02</b>Autores e Referências Conceituais</a><a href="#desperdicios"><b>03</b>JIT e os Desperdícios</a><a href="#takt"><b>04</b>Takt Time, Fluxo Contínuo e Produção Puxada</a><a href="#kanban"><b>05</b>Kanban e Supermercados</a><a href="#heijunka"><b>06</b>Nivelamento (Heijunka) e SMED</a><a href="#prerequisitos"><b>07</b>Pré-requisitos: 5S, Estabilidade, TPM e Qualidade na Fonte (Jidoka)</a><a href="#riscos"><b>08</b>Riscos do JIT: Cadeia de Suprimentos e Estoque de Segurança como Decisão</a><a href="#erros"><b>09</b>Erros Comuns e Como Evitá-los</a><a href="#caso"><b>10</b>Da Produção Empurrada à Puxada: uma Célula de Montagem Simulada</a><a href="#checklists"><b>11</b>Checklist e Modelos Práticos (para imprimir)</a><a href="#roteiro"><b>12</b>Roteiro de Implantação em 90 Dias numa Área-Piloto</a><a href="#mapa"><b>13</b>Mapa Mental Executivo do Just-in-Time</a><a href="#mensagens"><b>14</b>Mensagens-chave do Autor</a><a href="#exercicios"><b>15</b>Exercícios de Fixação</a><a href="#gabarito"><b>16</b>Gabarito Comentado</a><a href="#glossario"><b>17</b>Glossário</a><a href="#referencias"><b>18</b>Referências</a><a href="#autor"><b>••</b>Sobre o autor e próximos passos</a></div>
+</section>
+<section class="chapter" id="introducao"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Introdução</div><h2>Just-in-Time como Lógica de Fluxo, não como Estoque Zero</h2>
+<p class="lead">Just-in-Time é a disciplina de produzir e entregar apenas o que é necessário, no momento necessário e na quantidade necessária. Reduzir estoque é consequência dessa disciplina, não o ponto de partida.</p>
+<p>Poucos termos da gestão industrial são tão citados e tão mal compreendidos. Em muitas fábricas, “fazer JIT” virou sinônimo de cortar estoque por decreto, exigir entregas de hora em hora do fornecedor ou, no extremo, aceitar a ruptura como preço do enxugamento. O resultado costuma ser o oposto do esperado: linhas paradas por falta de peça, fretes urgentes, retrabalho e uma equipe convencida de que “JIT não funciona aqui”.</p>
+<p>Este e-book trata o Just-in-Time como um <strong>sistema de sincronização</strong>. Ele começa na demanda do cliente (o <em>takt time</em>), organiza o fluxo (células, balanceamento, fluxo contínuo), usa sinais de consumo para puxar a produção (kanban e supermercados), nivela volume e variedade (<em>heijunka</em>), reduz o tamanho dos lotes (SMED) e só então colhe a redução de estoque. Na outra ponta, trata com franqueza aquilo que o JIT <strong>exige</strong> (estabilidade, qualidade na fonte, fornecedores confiáveis) e aquilo que ele <strong>arrisca</strong> (cadeias de suprimento frágeis), incluindo a decisão consciente sobre onde manter estoque de segurança.</p>
+<h3>O que você encontra aqui</h3>
+<div class="grid3">
+<div class="card soft"><span class="badge">Conceito</span><h4>Origem e linguagem comum</h4><p>De onde vem o JIT, o que ele é e o que não é, como se relaciona com o Sistema Toyota de Produção, o Lean e o Kaizen.</p></div>
+<div class="card soft"><span class="badge">Método</span><h4>Do takt ao supermercado</h4><p>Takt time, fluxo contínuo, produção puxada, kanban, cálculo do número de cartões, heijunka e SMED, com exemplos numéricos conferidos.</p></div>
+<div class="card soft"><span class="badge">Prática</span><h4>Indústria no Gemba</h4><p>Pré-requisitos, riscos, estoque de segurança como decisão, erros comuns, caso simulado, checklists, roteiro de 90 dias numa área-piloto e exercícios.</p></div>
+</div>
+<div class="callout"><strong>Para quem é:</strong> supervisores, analistas e engenheiros de produção, logística, qualidade, manutenção e melhoria contínua; estudantes de engenharia e gestão. Nível introdutório a intermediário: não exige conhecimento prévio de Lean, mas pressupõe familiaridade com a rotina de uma fábrica.</div>
+<div class="visual"><div class="visual-title">Figura 1 — A casa do Just-in-Time (representação didática)</div>
+<svg viewBox="0 0 1050 470" role="img" aria-label="A casa do Just-in-Time: metas no telhado, dois pilares (Just-in-Time e Jidoka) e a base de estabilidade"><g font-family="Arial"><polygon points="525,12 1020,92 30,92" fill="#0B7974"/><text x="525" y="72" fill="#FFFFFF" font-size="19" font-weight="700" text-anchor="middle" >Qualidade • Custo • Prazo • Segurança</text><rect x="40" y="104" width="455" height="236" rx="12" fill="#E3EEF4"/><rect x="555" y="104" width="455" height="236" rx="12" fill="#E3EEF4"/><text x="267" y="138" fill="#071A2B" font-size="24" font-weight="700" text-anchor="middle" >JUST-IN-TIME</text><text x="267" y="162" fill="#4B5E70" font-size="15" font-weight="400" text-anchor="middle" >a quantidade certa, no momento certo</text><rect x="70" y="178" width="395" height="40" rx="12" fill="#FFFFFF"/><text x="267" y="204" fill="#071A2B" font-size="16" font-weight="600" text-anchor="middle" >Takt time (ritmo do cliente)</text><rect x="70" y="228" width="395" height="40" rx="12" fill="#FFFFFF"/><text x="267" y="254" fill="#071A2B" font-size="16" font-weight="600" text-anchor="middle" >Fluxo contínuo</text><rect x="70" y="278" width="395" height="40" rx="12" fill="#FFFFFF"/><text x="267" y="304" fill="#071A2B" font-size="16" font-weight="600" text-anchor="middle" >Produção puxada: kanban e supermercado</text><text x="782" y="138" fill="#071A2B" font-size="24" font-weight="700" text-anchor="middle" >JIDOKA</text><text x="782" y="162" fill="#4B5E70" font-size="15" font-weight="400" text-anchor="middle" >qualidade na fonte: parar e corrigir</text><rect x="585" y="178" width="395" height="40" rx="12" fill="#FFFFFF"/><text x="782" y="204" fill="#071A2B" font-size="16" font-weight="600" text-anchor="middle" >Detectar a anormalidade e parar</text><rect x="585" y="228" width="395" height="40" rx="12" fill="#FFFFFF"/><text x="782" y="254" fill="#071A2B" font-size="16" font-weight="600" text-anchor="middle" >Andon: sinalizar e responder</text><rect x="585" y="278" width="395" height="40" rx="12" fill="#FFFFFF"/><text x="782" y="304" fill="#071A2B" font-size="16" font-weight="600" text-anchor="middle" >Poka-yoke: prevenir o erro</text><rect x="40" y="352" width="970" height="46" rx="12" fill="#CDEBE7"/><text x="525" y="382" fill="#071A2B" font-size="18" font-weight="700" text-anchor="middle" >Heijunka (nivelamento) • Trabalho padronizado • Kaizen</text><rect x="40" y="408" width="970" height="50" rx="12" fill="#0B4F59"/><text x="525" y="439" fill="#FFFFFF" font-size="17" font-weight="700" text-anchor="middle" >Estabilidade: 5S • TPM • processos capazes • pessoas treinadas • fornecedores confiáveis</text></g></svg>
+</div>
+<p>A Figura 1 organiza o conteúdo. No telhado estão os resultados que o sistema persegue. Os dois pilares, <strong>Just-in-Time</strong> e <strong>jidoka</strong>, são as duas bases da filosofia do Sistema Toyota de Produção segundo a própria Toyota (s.d.). Sob eles ficam o nivelamento, o trabalho padronizado e o Kaizen e, no alicerce, a estabilidade sem a qual o pilar do fluxo não se sustenta. A figura é uma representação didática desta edição, não um diagrama oficial de empresa alguma.</p>
+</section>
+
+<section class="chapter" id="origem"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 1</div><h2>Origem e Conceito: de Toyoda e Ohno ao Fluxo Puxado</h2>
+<p class="lead">O Just-in-Time nasceu de um problema prático: coordenar dezenas de milhares de peças para montar um produto complexo sem acumular montanhas de material.</p>
+<h3>As raízes na Toyota</h3>
+<p>Segundo a Toyota (s.d.), o Sistema Toyota de Produção (TPS) tem raízes no tear automático inventado por Sakichi Toyoda, fundador do grupo, e evoluiu a partir do conceito de <em>Just-in-Time</em> desenvolvido por Kiichiro Toyoda, fundador da Toyota Motor Corporation. Do tear vem a ideia do <strong>jidoka</strong>: a máquina que detecta a anormalidade e para sozinha, impedindo que se produzam peças defeituosas. De Kiichiro vem a convicção de que um veículo não pode ser concluído se faltar uma única peça, de modo que a coordenação do fluxo de peças é um problema de gestão tão importante quanto o de tecnologia.</p>
+<p>A estruturação do sistema, tal como é conhecido, é associada a <strong>Taiichi Ohno</strong>, engenheiro da Toyota que, com o apoio de Eiji Toyoda, consolidou o TPS e criou o arcabouço básico do método Just-in-Time (TOYOTA, s.d.). Em seu livro, Ohno (1997) descreve o <em>kanban</em>, ferramenta que opera o sistema, como uma ideia que obteve dos supermercados americanos: o cliente leva o que precisa, quando precisa e na quantidade de que precisa, e o supermercado repõe o que foi vendido.</p>
+<p>A literatura associa o desenvolvimento do sistema ao contexto do Japão do pós-guerra, de recursos escassos. Kusunoki, citado por Shook (2009), resume a lição: quando falta caixa, o caminho é acelerar o fluxo de material pelo sistema, o que exige melhorar a forma de trabalhar, e não investir em capital. A primeira descrição do TPS e do sistema kanban em inglês, feita por quatro profissionais da própria Toyota, é o artigo de Sugimori, Kusunoki, Cho e Uchikawa (1977), cujo título já associa o JIT ao “respeito ao humano”.</p>
+<h3>O que o Just-in-Time diz</h3>
+<p>A Toyota (s.d.) resume o pilar em uma frase: produzir apenas o que é necessário, quando é necessário e na quantidade necessária, atendendo aos pedidos o mais rápido possível. Dela decorrem três princípios práticos que usaremos ao longo do e-book:</p>
+<table><thead><tr><th>Princípio</th><th>Pergunta de gestão</th><th>Onde aparece neste e-book</th></tr></thead><tbody>
+<tr><td><strong>1. Produzir só o que o cliente precisa, quando precisa e na quantidade que precisa.</strong></td><td>Qual é a demanda real, e em que ritmo ela chega?</td><td>Takt time (cap. 4), puxada (caps. 4 e 5)</td></tr>
+<tr><td><strong>2. Não deixar material e informação parados no meio do caminho.</strong></td><td>Onde o fluxo para, e por quê?</td><td>Desperdícios (cap. 3), fluxo contínuo (cap. 4), SMED (cap. 6)</td></tr>
+<tr><td><strong>3. Produzir no ritmo em que se vende.</strong></td><td>O ritmo da produção acompanha o do consumo, dia a dia?</td><td>Takt, nivelamento (cap. 6)</td></tr>
+</tbody></table>
+<h3>JIT, TPS, Lean e Kaizen: como se relacionam</h3>
+<ul>
+<li><strong>TPS</strong> é o sistema de produção da Toyota, sustentado por dois pilares: Just-in-Time e jidoka.</li>
+<li><strong>JIT</strong> é o pilar do fluxo sincronizado: o conjunto de práticas (takt, fluxo, puxada, nivelamento) que liga os processos ao consumo.</li>
+<li><strong>Lean</strong> (“mentalidade enxuta”) é a generalização dessas ideias para além da fábrica, organizada por Womack e Jones (2004) em cinco princípios: valor, fluxo de valor, fluxo, produção puxada e perfeição. O JIT é a materialização operacional dos princípios de fluxo e de produção puxada. Veja o e-book <a href="https://jbprocesstech.com.br/ebooks/lean-manufacturing/" target="_blank" rel="noopener">Lean Manufacturing</a>.</li>
+<li><strong>Kaizen</strong> é o motor da melhoria contínua: reduzir o estoque, o tempo de troca ou o número de cartões é uma sequência de pequenos Kaizen. Veja o e-book <a href="https://jbprocesstech.com.br/ebooks/kaizen/" target="_blank" rel="noopener">Kaizen</a>.</li>
+</ul>
+<h3>O que o JIT é e o que não é</h3>
+<table><thead><tr><th>O JIT é…</th><th>O JIT não é…</th></tr></thead><tbody>
+<tr><td>Um sistema de sincronização entre demanda, fluxo e reposição.</td><td>Um corte de estoque por decreto.</td></tr>
+<tr><td>Estoque pequeno, <strong>com tamanho, endereço e dono</strong>, nos pontos em que o fluxo ainda não é contínuo.</td><td>“Estoque zero” em todos os pontos, a qualquer custo.</td></tr>
+<tr><td>Uma exigência de estabilidade: máquina disponível, qualidade na fonte, trabalho padronizado.</td><td>Um método para “expor problemas” sem preparar a equipe para resolvê-los.</td></tr>
+<tr><td>Uma relação de parceria e de previsibilidade com fornecedores.</td><td>Transferir o estoque para o fornecedor ou para o caminhão.</td></tr>
+<tr><td>Uma decisão por item sobre onde e quanto proteger (cap. 8).</td><td>Uma regra única para todos os itens.</td></tr>
+</tbody></table>
+<div class="callout warn"><strong>Cuidado com a tradução apressada:</strong> “just-in-time” não significa “na hora que o fornecedor puder”. Significa “na hora que o processo seguinte precisa”. Quem define o momento é o consumo, e o sistema existe para torná-lo previsível.</div>
+</section>
+
+<section class="chapter" id="autores"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 2</div><h2>Autores e Referências Conceituais</h2>
+<p class="lead">As ideias deste e-book dialogam com a literatura clássica do Sistema Toyota de Produção, do Lean e da gestão de estoques. Abaixo, o que cada referência contribui, em síntese própria e sem citações literais.</p>
+<div class="card author"><div class="contrib">A fonte primária do sistema</div><div class="name">Taiichi Ohno</div>
+<p>Em <em>O Sistema Toyota de Produção: além da produção em larga escala</em> (edição brasileira da Bookman, 1997; original japonês de 1978), Ohno apresenta o sistema como uma busca permanente pela eliminação de perdas e descreve o kanban como instrumento de operação. É dele a classificação das sete perdas (cap. 3), com a superprodução tratada como a mais grave por gerar e esconder as demais (LEAN ENTERPRISE INSTITUTE, s.d.a).</p></div>
+<div class="card author"><div class="contrib">Engenharia de produção e troca rápida</div><div class="name">Shigeo Shingo</div>
+<p>Em <em>O Sistema Toyota de Produção do ponto de vista da engenharia de produção</em> (Bookman, 1996), Shingo trata o sistema como uma rede de processos e operações e discute técnicas que o viabilizam, como a troca rápida de ferramentas, a inspeção na fonte e o kanban. Em <em>Sistema de Troca Rápida de Ferramenta</em> (Bookman, 2000), apresenta o SMED, cuja meta é um tempo de preparação de um dígito de minutos, isto é, inferior a 10 minutos.</p></div>
+<div class="card author"><div class="contrib">Visão integrada do JIT</div><div class="name">Yasuhiro Monden</div>
+<p>Em <em>Toyota Production System: An Integrated Approach to Just-in-Time</em> (4. ed., CRC Press, 2011), Monden organiza o sistema como um conjunto de subsistemas: kanban, produção nivelada, redução de tempos de preparação, 5S como base de melhorias, controle autônomo de defeitos e cálculo do número de kanbans. A edição inclui ainda um apêndice sobre o tsunami de 2011 no Japão e sobre como reforçar o JIT diante de paradas súbitas na cadeia (cap. 8).</p></div>
+<div class="card author"><div class="contrib">O kanban em inglês, em 1977</div><div class="name">Y. Sugimori, K. Kusunoki, F. Cho e S. Uchikawa</div>
+<p>O artigo “Toyota production system and Kanban system: materialization of just-in-time and respect-for-human system” (<em>International Journal of Production Research</em>, 1977) é considerado a primeira descrição do TPS e do kanban em inglês, escrita por quatro profissionais da Toyota. Traz a fórmula do número de kanbans, que inclui uma variável de política (α), isto é, um espaço deliberado para o julgamento de quem gerencia o fluxo (cap. 5).</p></div>
+<div class="card author"><div class="contrib">Do TPS ao pensamento enxuto</div><div class="name">James P. Womack e Daniel T. Jones</div>
+<p>Em <em>A mentalidade enxuta nas empresas</em> (Elsevier, 2004; original <em>Lean Thinking</em>, 1996), propõem cinco princípios: especificar valor, identificar o fluxo de valor, criar fluxo, puxar a produção e buscar a perfeição. Fornecem o enquadramento em que o JIT se encaixa como forma de criar fluxo e puxar.</p></div>
+<div class="card author"><div class="contrib">Enxergar o fluxo</div><div class="name">Mike Rother e John Shook</div>
+<p>O manual <em>Aprendendo a enxergar</em> (Lean Institute Brasil, 2003) ensina a mapear o fluxo de valor, desenhar o estado futuro a partir de perguntas-guia e definir onde usar fluxo contínuo, supermercados e nivelamento. É o ponto de partida recomendado para escolher a área-piloto (cap. 12).</p></div>
+<div class="card author"><div class="contrib">Os princípios do modelo Toyota</div><div class="name">Jeffrey K. Liker</div>
+<p>Em <em>O Modelo Toyota: 14 princípios de gestão do maior fabricante do mundo</em> (Bookman, 2005), Liker organiza a prática da Toyota em princípios. Para este e-book, interessam os que tratam de criar fluxo contínuo, usar sistemas puxados para evitar a superprodução, nivelar a carga de trabalho e construir uma cultura de parar para corrigir os problemas.</p></div>
+<div class="card author"><div class="contrib">Estoque de segurança</div><div class="name">Edward A. Silver, David F. Pyke e Douglas J. Thomas</div>
+<p>Em <em>Inventory and Production Management in Supply Chains</em> (4. ed., CRC Press, 2017), tratam de políticas de estoque, incluindo o dimensionamento do estoque de segurança sob variabilidade de demanda e de prazo de reposição, base do exemplo do capítulo 8.</p></div>
+<div class="card author"><div class="contrib">Um caso real sobre fragilidade e resposta</div><div class="name">Toshihiro Nishiguchi e Alexandre Beaudet</div>
+<p>O artigo “The Toyota Group and the Aisin Fire” (<em>MIT Sloan Management Review</em>, 1998) documenta como o grupo Toyota respondeu ao incêndio de 1997 em um fornecedor de fonte única. É a base do caso real do capítulo 8.</p></div>
+<div class="callout"><strong>Como ler as referências:</strong> este e-book resume e interpreta; não substitui as fontes. Sempre que possível, consulte os livros e artigos originais. Consulte o capítulo Referências para a lista completa e para as datas de acesso dos endereços eletrônicos.</div>
+</section>
+
+<section class="chapter" id="desperdicios"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 3</div><h2>JIT e os Desperdícios</h2>
+<p class="lead">O JIT é uma resposta organizada ao desperdício. Entender as sete perdas de Ohno mostra por que a superprodução é o alvo central e por que o estoque é, quase sempre, um sintoma.</p>
+<h3>As sete perdas e a resposta do JIT</h3>
+<p>Ohno classificou as perdas típicas da produção em massa em sete grupos (LEAN ENTERPRISE INSTITUTE, s.d.a). A Toyota usa o termo japonês <em>muda</em> para desperdício e fala ainda de <em>mura</em> (irregularidade) e <em>muri</em> (sobrecarga) como as três formas de perda a eliminar (TOYOTA, s.d.). O quadro relaciona cada perda a um sintoma de chão de fábrica e à contramedida do JIT.</p>
+<table><thead><tr><th>Perda (<em>muda</em>)</th><th>Sintoma no Gemba</th><th>Contramedida do JIT</th></tr></thead><tbody>
+<tr><td><strong>Superprodução</strong></td><td>Produzir antes, mais ou mais rápido do que o próximo processo precisa; lotes “para aproveitar a máquina”.</td><td>Produção puxada, takt time e limite de estoque (caps. 4 e 5).</td></tr>
+<tr><td><strong>Espera</strong></td><td>Operador ou máquina aguardando material, troca, aprovação ou o posto anterior.</td><td>Balanceamento, SMED, abastecimento sincronizado (caps. 4 e 6).</td></tr>
+<tr><td><strong>Transporte</strong></td><td>Peças movimentadas várias vezes entre áreas e almoxarifados.</td><td>Layout em fluxo, supermercados junto ao posto, rotas de abastecimento (caps. 4 e 5).</td></tr>
+<tr><td><strong>Processamento</strong></td><td>Etapas ou precisão além do que o cliente valoriza.</td><td>Foco no valor para o cliente e padrão de trabalho.</td></tr>
+<tr><td><strong>Estoque</strong></td><td>Material em processo e acabado acima do necessário; prateleiras e corredores cheios.</td><td>Kanban com número calculado, FIFO, estoque com endereço e limite (cap. 5).</td></tr>
+<tr><td><strong>Movimentação</strong></td><td>Operador andando, procurando, alcançando ou se curvando sem necessidade.</td><td>Trabalho padronizado, 5S, posto bem projetado.</td></tr>
+<tr><td><strong>Defeitos</strong></td><td>Retrabalho, refugo, inspeção para “peneirar”.</td><td>Jidoka e qualidade na fonte (cap. 7).</td></tr>
+</tbody></table>
+<p>O Lean Enterprise Institute (s.d.a) resume o motivo de a superprodução ser considerada a pior das perdas: ela é feita antes da necessidade e, por isso, gera estoque, exige transporte, ocupa espaço, esconde defeitos e mascara problemas de fluxo. É por isso que o JIT começa por impedir a produção além da demanda.</p>
+<h3>Estoque: o que ele esconde</h3>
+<p>Estoque não é apenas um custo financeiro. Ele funciona como um amortecedor que torna invisíveis os problemas do processo: a máquina que quebra, a troca demorada, o fornecedor que atrasa, o defeito que só aparece na montagem. Há uma metáfora comum na literatura Lean: o estoque é a água de um lago que cobre as pedras no fundo. Baixar o nível da água mostra as pedras, e é a partir daí que se decide qual retirar primeiro.</p>
+<div class="callout warn"><strong>Exemplo ilustrativo (dados fictícios).</strong> Duas etapas em sequência, com um colchão de 2 dias de produção entre elas. A primeira para por falha 4 horas por semana, sem aviso. Com o colchão, a segunda etapa nunca para e ninguém registra a falha como problema do cliente interno. Se o colchão cai para algumas horas, a mesma falha passa a parar a segunda etapa na mesma semana: o problema aparece e ganha dono. O JIT não “criou” o problema; deixou de escondê-lo. Por isso, a redução de estoque precisa ser acompanhada por uma capacidade de resolver o que ela expõe (cap. 7).</div>
+<h3>Quando o estoque faz sentido</h3>
+<p>Eliminar o estoque desnecessário não significa eliminar todo estoque. O próprio supermercado do kanban é um estoque intencional, dimensionado e controlado. Kusunoki, citado por Shook (2009), relata que na Toyota as decisões sobre <em>buffers</em> não eram vistas como simples cálculo de inventário, e sim como decisões estratégicas, diferentes em cada ponto do fluxo (entre estampagem e soldagem, entre soldagem e pintura, entre pintura e montagem). A pergunta útil não é “quanto estoque podemos cortar?”, mas <strong>“para que serve cada estoque, quem decide o seu tamanho e o que fazemos para reduzi-lo?”</strong>.</p>
+<h3>As três formas de perda: muda, mura, muri</h3>
+<ul>
+<li><strong>Muda</strong> é a atividade que consome recursos e não agrega valor para o cliente.</li>
+<li><strong>Mura</strong> é a irregularidade: picos e vales de demanda, ritmo desigual, lotes desencontrados. Gera muda e muri. É o alvo do nivelamento (cap. 6).</li>
+<li><strong>Muri</strong> é a sobrecarga de pessoas e máquinas, que leva a erros, acidentes e quebras. Um sistema puxado mal calibrado, que “aperta” o posto além do takt, produz muri.</li>
+</ul>
+<p>Para ampliar o estudo das perdas, incluindo a oitava (talento não aproveitado) e o mapeamento do fluxo de valor, consulte o e-book <a href="https://jbprocesstech.com.br/ebooks/lean-manufacturing/" target="_blank" rel="noopener">Lean Manufacturing</a>.</p>
+</section>
+
+<section class="chapter" id="takt"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 4</div><h2>Takt Time, Fluxo Contínuo e Produção Puxada</h2>
+<p class="lead">O takt é o ritmo do cliente. O fluxo contínuo é a forma de acompanhá-lo sem estoque entre os postos. A produção puxada cobre os trechos onde o fluxo contínuo ainda não é possível.</p>
+<h3>Takt time</h3>
+<p><em>Takt</em> é uma palavra alemã que remete a compasso, ritmo. O Lean Enterprise Institute (s.d.b) define o takt time como o tempo de produção disponível dividido pela demanda do cliente.</p>
+<span class="formula">takt = tempo disponível por período ÷ demanda do cliente no mesmo período</span>
+<p>Três tempos costumam ser confundidos e merecem ser separados:</p>
+<table><thead><tr><th>Tempo</th><th>O que mede</th><th>Quem define</th></tr></thead><tbody>
+<tr><td><strong>Takt time</strong></td><td>O intervalo entre unidades que o cliente consome. É o ritmo de que o processo precisa.</td><td>A demanda e o tempo disponível.</td></tr>
+<tr><td><strong>Tempo de ciclo</strong></td><td>O tempo que um posto ou operador leva para completar o seu trabalho em uma unidade.</td><td>O método de trabalho e o equipamento.</td></tr>
+<tr><td><strong>Lead time</strong></td><td>O tempo total desde a entrada do material até a saída do produto (ou do pedido até a entrega).</td><td>O fluxo e o estoque em processo.</td></tr>
+</tbody></table>
+<div class="callout"><strong>Regra de leitura:</strong> o tempo de ciclo de cada posto precisa ficar <em>abaixo</em> do takt, com folga para pequenas variações. Ciclo acima do takt cria fila e atraso; ciclo muito abaixo do takt significa capacidade ociosa, que também é perda.</div>
+<h3>Exemplo ilustrativo: takt e balanceamento de uma célula</h3>
+<div class="callout warn"><strong>Exemplo ilustrativo (dados fictícios, conferidos por script).</strong> Uma célula de montagem fictícia atende três variantes (A, B e C). A demanda do cliente é de <strong>450 unidades por dia</strong>, trabalhando um turno de 480 minutos com 30 min de refeição, duas pausas de 10 min e 10 min de reunião diária e 5S.</div>
+<table><thead><tr><th>Passo</th><th>Conta</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>Tempo disponível</td><td>480 − 30 − 20 − 10 = 420 min = 25.200 s</td><td>25.200 s/dia</td></tr>
+<tr><td>Takt time</td><td>25.200 s ÷ 450 un</td><td><strong>56,0 s/un</strong></td></tr>
+<tr><td>Soma dos tempos de ciclo (4 postos: 48, 52, 61 e 44 s)</td><td>48 + 52 + 61 + 44</td><td>205 s</td></tr>
+<tr><td>Capacidade do posto 3 (61 s)</td><td>25.200 ÷ 61</td><td>413 un/dia (faltam 37 un, 8,2% da demanda)</td></tr>
+<tr><td>Número mínimo de operadores</td><td>205 ÷ 56 = 3,66</td><td>4 operadores</td></tr>
+<tr><td>Eficiência de balanceamento com 4 operadores</td><td>205 ÷ (4 × 56)</td><td>91,5%</td></tr>
+</tbody></table>
+<div class="visual"><div class="visual-title">Figura 2 — Tempos de ciclo por posto antes e depois do rebalanceamento (exemplo ilustrativo)</div>
+<svg viewBox="0 0 1050 400" role="img" aria-label="Tempos de ciclo por posto antes e depois do rebalanceamento, comparados ao takt de 56 segundos"><g font-family="Arial"><line x1="80" y1="330.0" x2="1020" y2="330.0" stroke="#D9E2E9"/><text x="74" y="335.0" fill="#172330" font-size="13" font-weight="400" text-anchor="end" >0</text><line x1="80" y1="258.6" x2="1020" y2="258.6" stroke="#D9E2E9"/><text x="74" y="263.57142857142856" fill="#172330" font-size="13" font-weight="400" text-anchor="end" >20</text><line x1="80" y1="187.1" x2="1020" y2="187.1" stroke="#D9E2E9"/><text x="74" y="192.14285714285714" fill="#172330" font-size="13" font-weight="400" text-anchor="end" >40</text><line x1="80" y1="115.7" x2="1020" y2="115.7" stroke="#D9E2E9"/><text x="74" y="120.7142857142857" fill="#172330" font-size="13" font-weight="400" text-anchor="end" >60</text><text x="60" y="44" fill="#55667A" font-size="13" font-weight="400" text-anchor="start" >segundos por unidade</text><rect x="120" y="158.6" width="80" height="171.4" rx="4" fill="#9DB7C9"/><text x="160" y="316" fill="#071A2B" font-size="17" font-weight="700" text-anchor="middle" >48 s</text><rect x="210" y="158.6" width="80" height="171.4" rx="4" fill="#0B7974"/><text x="250" y="316" fill="#FFFFFF" font-size="17" font-weight="700" text-anchor="middle" >48 s</text><text x="205" y="356" fill="#172330" font-size="15" font-weight="700" text-anchor="middle" >Posto 1</text><rect x="355" y="144.3" width="80" height="185.7" rx="4" fill="#9DB7C9"/><text x="395" y="316" fill="#071A2B" font-size="17" font-weight="700" text-anchor="middle" >52 s</text><rect x="445" y="144.3" width="80" height="185.7" rx="4" fill="#0B7974"/><text x="485" y="316" fill="#FFFFFF" font-size="17" font-weight="700" text-anchor="middle" >52 s</text><text x="440" y="356" fill="#172330" font-size="15" font-weight="700" text-anchor="middle" >Posto 2</text><rect x="590" y="112.1" width="80" height="217.9" rx="4" fill="#B26A0D"/><text x="630" y="316" fill="#FFFFFF" font-size="17" font-weight="700" text-anchor="middle" >61 s</text><rect x="680" y="133.6" width="80" height="196.4" rx="4" fill="#0B7974"/><text x="720" y="316" fill="#FFFFFF" font-size="17" font-weight="700" text-anchor="middle" >55 s</text><text x="675" y="356" fill="#172330" font-size="15" font-weight="700" text-anchor="middle" >Posto 3</text><rect x="825" y="172.9" width="80" height="157.1" rx="4" fill="#9DB7C9"/><text x="865" y="316" fill="#071A2B" font-size="17" font-weight="700" text-anchor="middle" >44 s</text><rect x="915" y="151.4" width="80" height="178.6" rx="4" fill="#0B7974"/><text x="955" y="316" fill="#FFFFFF" font-size="17" font-weight="700" text-anchor="middle" >50 s</text><text x="910" y="356" fill="#172330" font-size="15" font-weight="700" text-anchor="middle" >Posto 4</text><line x1="80" y1="130.0" x2="1020" y2="130.0" stroke="#B63E35" stroke-width="3" stroke-dasharray="9 6"/><text x="1020" y="122.0" fill="#B63E35" font-size="16" font-weight="700" text-anchor="end" >takt = 56 s</text><rect x="120" y="365" width="16" height="16" rx="3" fill="#9DB7C9"/><text x="144" y="378" fill="#172330" font-size="14" font-weight="400" text-anchor="start" >antes (posto 3 acima do takt)</text><rect x="420" y="365" width="16" height="16" rx="3" fill="#0B7974"/><text x="444" y="378" fill="#172330" font-size="14" font-weight="400" text-anchor="start" >depois do rebalanceamento</text></g></svg>
+</div>
+<p>O posto 3 (61 s) é o gargalo: com ele, a célula entrega 413 unidades por dia e não atende o cliente. Em vez de contratar ou estender o turno, o Gemba procura redistribuir trabalho: 6 s de trabalho do posto 3 (por exemplo, o pré-posicionamento de parafusos, antes feito durante a montagem) passam para o posto 4. Os ciclos viram 48, 52, 55 e 50 s; a soma continua 205 s, e todos os postos ficam abaixo do takt de 56 s.</p>
+<h4>E se o cliente mudar o ritmo?</h4>
+<p>Se a demanda subir de 450 para 500 un/dia (+11,1%), o takt cai para 25.200 ÷ 500 = <strong>50,4 s</strong>. O número mínimo de operadores passa a 205 ÷ 50,4 = 4,07, isto é, <strong>5 operadores</strong>, ou seja, trabalho redistribuído em cinco postos e uma nova revisão do balanceamento. O takt não é um número fixo: deve ser recalculado e comunicado sempre que a demanda ou o tempo disponível mudar.</p>
+<h3>Fluxo contínuo</h3>
+<p>No fluxo contínuo, as peças passam de um posto para o outro sem parar entre eles, uma a uma ou em pequenos lotes. As células em U e as linhas sincronizadas são as formas mais comuns. Ele só funciona quando algumas condições são atendidas (ROTHER; SHOOK, 2003; MONDEN, 2011):</p>
+<ul>
+<li>tempos de ciclo próximos entre si e abaixo do takt;</li>
+<li>equipamentos confiáveis e dimensionados para o ritmo (cap. 7);</li>
+<li>tempos de troca curtos, para que a variedade não exija lotes grandes (cap. 6);</li>
+<li>qualidade na fonte: peça ruim parada no posto, não passada adiante;</li>
+<li>operadores multifuncionais e trabalho padronizado.</li>
+</ul>
+<p>Quando algum processo não permite fluxo contínuo (equipamento de ciclo longo e lotes obrigatórios, fornecedor externo, processo compartilhado entre famílias), entra a <strong>produção puxada</strong>.</p>
+<h3>Produção empurrada e produção puxada</h3>
+<div class="visual"><div class="visual-title">Figura 3 — Empurrada × puxada</div>
+<svg viewBox="0 0 1050 400" role="img" aria-label="Produção empurrada versus produção puxada"><g font-family="Arial" text-anchor="middle"><defs><marker id="a" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6z" fill="#0B7974"/></marker><marker id="b" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0 0L7 3L0 6z" fill="#B63E35"/></marker></defs><text x="525" y="40" fill="#B63E35" font-size="18" font-weight="700" text-anchor="middle" >EMPURRADA: o programa manda produzir; o material segue para frente</text><rect x="40" y="56" width="150" height="60" rx="12" fill="#E3EEF4"/><text x="115.0" y="93" fill="#071A2B" font-size="17" font-weight="700" text-anchor="middle" >Processo A</text><rect x="240" y="56" width="150" height="60" rx="12" fill="#F2D9D6"/><text x="315.0" y="93" fill="#071A2B" font-size="17" font-weight="700" text-anchor="middle" >Estoque</text><rect x="440" y="56" width="150" height="60" rx="12" fill="#E3EEF4"/><text x="515.0" y="93" fill="#071A2B" font-size="17" font-weight="700" text-anchor="middle" >Processo B</text><rect x="640" y="56" width="150" height="60" rx="12" fill="#F2D9D6"/><text x="715.0" y="93" fill="#071A2B" font-size="17" font-weight="700" text-anchor="middle" >Estoque</text><rect x="840" y="56" width="150" height="60" rx="12" fill="#CDEBE7"/><text x="915.0" y="93" fill="#071A2B" font-size="17" font-weight="700" text-anchor="middle" >Cliente</text><path d="M196 86H234" stroke="#B63E35" stroke-width="3" marker-end="url(#b)"/><path d="M396 86H434" stroke="#B63E35" stroke-width="3" marker-end="url(#b)"/><path d="M596 86H634" stroke="#B63E35" stroke-width="3" marker-end="url(#b)"/><path d="M796 86H834" stroke="#B63E35" stroke-width="3" marker-end="url(#b)"/><text x="525" y="152" fill="#55667A" font-size="15" font-weight="400" text-anchor="middle" >Cada processo produz conforme a previsão e o programa; o estoque cresce onde o fluxo não acompanha.</text><text x="525" y="200" fill="#0B7974" font-size="18" font-weight="700" text-anchor="middle" >PUXADA: o consumo manda produzir; o sinal segue para trás</text><rect x="40" y="216" width="150" height="60" rx="12" fill="#E3EEF4"/><text x="115.0" y="253" fill="#071A2B" font-size="17" font-weight="700" text-anchor="middle" >Processo A</text><rect x="240" y="216" width="150" height="60" rx="12" fill="#FFF1CF"/><text x="315.0" y="253" fill="#071A2B" font-size="17" font-weight="700" text-anchor="middle" >Estoque</text><rect x="440" y="216" width="150" height="60" rx="12" fill="#E3EEF4"/><text x="515.0" y="253" fill="#071A2B" font-size="17" font-weight="700" text-anchor="middle" >Processo B</text><rect x="640" y="216" width="150" height="60" rx="12" fill="#FFF1CF"/><text x="715.0" y="253" fill="#071A2B" font-size="17" font-weight="700" text-anchor="middle" >Estoque</text><rect x="840" y="216" width="150" height="60" rx="12" fill="#CDEBE7"/><text x="915.0" y="253" fill="#071A2B" font-size="17" font-weight="700" text-anchor="middle" >Cliente</text><path d="M234 246H196" stroke="#0B7974" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#a)"/><path d="M434 246H396" stroke="#0B7974" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#a)"/><path d="M634 246H596" stroke="#0B7974" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#a)"/><path d="M834 246H796" stroke="#0B7974" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#a)"/><text x="525" y="312" fill="#55667A" font-size="15" font-weight="400" text-anchor="middle" >O processo anterior só produz o que o posterior consumiu; o estoque tem limite definido.</text><text x="525" y="365" fill="#55667A" font-size="14" font-weight="400" text-anchor="middle" >Linhas cheias: fluxo de material (sentido do cliente)   •   Linhas tracejadas: sinal de reposição (sentido contrário)</text></g></svg>
+</div>
+<p>Na produção <strong>empurrada</strong>, cada processo produz de acordo com um programa baseado em previsão e “empurra” o material ao seguinte; o estoque entre processos mede, na prática, o erro entre programa e consumo. Na produção <strong>puxada</strong>, o processo posterior sinaliza o que consumiu e só então o anterior repõe. A quantidade de material no sistema passa a ter limite, definido pelo número de sinais em circulação.</p>
+<table><thead><tr><th>Característica</th><th>Empurrada</th><th>Puxada</th></tr></thead><tbody>
+<tr><td>Gatilho da produção</td><td>Programa e previsão.</td><td>Consumo do processo posterior.</td></tr>
+<tr><td>Estoque entre processos</td><td>Cresce quando o programa erra.</td><td>Limitado pelo número de cartões ou espaços.</td></tr>
+<tr><td>Visibilidade do problema</td><td>Escondida pelo estoque.</td><td>Aparece quando o ciclo de reposição não fecha.</td></tr>
+<tr><td>Adequada a</td><td>Itens de baixa recorrência ou sob projeto, em geral.</td><td>Itens recorrentes, com demanda razoavelmente estável.</td></tr>
+</tbody></table>
+<h3>Lead time, estoque em processo e a Lei de Little</h3>
+<p>A relação de Little (1961) liga o estoque em processo (WIP), a taxa de saída e o tempo de atravessamento. Em regime estável:</p>
+<span class="formula">lead time = WIP ÷ taxa de saída (throughput)</span>
+<div class="callout warn"><strong>Exemplo ilustrativo.</strong> Um fluxo fictício tem 1.200 unidades em processo e entrega 400 un/dia: lead time = 1.200 ÷ 400 = <strong>3 dias</strong>. Se o WIP cair para 600 unidades com a mesma taxa de saída, o lead time cai para 1,5 dia. É por isso que o limite de estoque da produção puxada é, ao mesmo tempo, uma alavanca de prazo de entrega.</div>
+<p>Para acompanhar lead time, WIP e aderência ao takt como indicadores, consulte o e-book <a href="https://jbprocesstech.com.br/ebooks/kpis/" target="_blank" rel="noopener">KPIs</a>.</p>
+<h3>Pitch: o compasso de conferência</h3>
+<p>O <em>pitch</em> é o intervalo de conferência do ritmo: o takt multiplicado pela quantidade de uma embalagem ou lote de movimentação. Com takt de 56 s e embalagem de 10 unidades, o pitch é de 560 s (9 min 20 s). A cada pitch, o líder confere se a quantidade prevista foi produzida e, se não foi, reage naquele momento, em vez de descobrir o desvio ao fim do turno.</p>
+</section>
+
+<section class="chapter" id="kanban"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 5</div><h2>Kanban e Supermercados</h2>
+<p class="lead">O kanban é o sinal que liga o consumo à reposição. O supermercado é o lugar onde o estoque padrão espera esse sinal. Juntos, formam o circuito de produção puxada mais usado nas fábricas.</p>
+<h3>Como o circuito funciona</h3>
+<p><em>Kanban</em> significa, em japonês, algo como “cartão” ou “sinal visível”. Segundo Sugimori et al. (1977), há dois tipos básicos de cartão, sempre associados aos recipientes que contêm as peças: o <strong>kanban de retirada</strong>, que autoriza o processo posterior a retirar peças do anterior, e o <strong>kanban de produção</strong>, que autoriza o processo anterior a produzir a quantidade retirada. A Toyota (s.d.) descreve a mesma lógica: o processo anterior mantém um estoque de peças acabadas de onde o posterior retira, e dispõe do mínimo de material necessário para repor imediatamente o que foi levado.</p>
+<div class="visual"><div class="visual-title">Figura 4 — Circuito de kanban com supermercado</div>
+<svg viewBox="0 0 1050 400" role="img" aria-label="Circuito de kanban entre processo fornecedor, supermercado e processo cliente"><g font-family="Arial" text-anchor="middle"><defs><marker id="k1" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#174A73"/></marker><marker id="k2" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6z" fill="#B26A0D"/></marker></defs><rect x="30" y="130" width="230" height="120" rx="12" fill="#E3EEF4"/><text x="145" y="175" fill="#071A2B" font-size="20" font-weight="700" text-anchor="middle" >Processo fornecedor</text><text x="145" y="203" fill="#4B5E70" font-size="15" font-weight="400" text-anchor="middle" >produz só o que foi retirado</text><rect x="410" y="130" width="230" height="120" rx="12" fill="#FFF1CF" stroke="#B26A0D" stroke-width="2"/><text x="525" y="175" fill="#071A2B" font-size="20" font-weight="700" text-anchor="middle" >Supermercado</text><text x="525" y="203" fill="#4B5E70" font-size="15" font-weight="400" text-anchor="middle" >estoque padrão, com endereço</text><rect x="790" y="130" width="230" height="120" rx="12" fill="#CDEBE7"/><text x="905" y="175" fill="#071A2B" font-size="20" font-weight="700" text-anchor="middle" >Processo cliente</text><text x="905" y="203" fill="#4B5E70" font-size="15" font-weight="400" text-anchor="middle" >consome e retira</text><path d="M264 190H404" stroke="#174A73" stroke-width="4" marker-end="url(#k1)"/><text x="334" y="176" fill="#174A73" font-size="14" font-weight="700" text-anchor="middle" >peças com kanban</text><path d="M644 190H784" stroke="#174A73" stroke-width="4" marker-end="url(#k1)"/><text x="714" y="176" fill="#174A73" font-size="14" font-weight="700" text-anchor="middle" >peças com kanban</text><path d="M905 260V320H525V262" stroke="#B26A0D" stroke-width="3" fill="none" stroke-dasharray="8 5" marker-end="url(#k2)"/><text x="715" y="345" fill="#B26A0D" font-size="15" font-weight="700" text-anchor="middle" >1) kanban de retirada: cartão volta ao supermercado</text><path d="M525 120V70H145V122" stroke="#B26A0D" stroke-width="3" fill="none" stroke-dasharray="8 5" marker-end="url(#k2)"/><text x="335" y="56" fill="#B26A0D" font-size="15" font-weight="700" text-anchor="middle" >2) kanban de produção: autoriza repor o que saiu</text><text x="525" y="382" fill="#55667A" font-size="15" font-weight="400" text-anchor="middle" >Sem cartão, não há produção nem movimentação. O número de cartões limita o estoque do circuito.</text></g></svg>
+</div>
+<ol>
+<li>O processo cliente consome as peças de um recipiente. O cartão de retirada que estava nele é liberado.</li>
+<li>O cartão vai ao supermercado, onde um recipiente cheio é retirado e levado ao processo cliente, já com o cartão de retirada.</li>
+<li>O cartão de produção que estava no recipiente retirado volta ao processo fornecedor e <strong>autoriza</strong> a produção de um novo recipiente.</li>
+<li>O recipiente produzido volta ao supermercado, com o seu cartão, e o ciclo se fecha.</li>
+</ol>
+<h3>Regras de funcionamento</h3>
+<p>Na linha da literatura clássica (MONDEN, 2011), o sistema só funciona se algumas regras forem respeitadas pela equipe e cobradas pela liderança:</p>
+<ul>
+<li>o processo posterior só retira o que o cartão indica, na quantidade e no momento indicados;</li>
+<li>o processo anterior só produz o que foi retirado, na sequência dos cartões;</li>
+<li>nenhum material é produzido ou movimentado sem cartão, e todo recipiente carrega o seu cartão;</li>
+<li>peça defeituosa nunca segue para o processo seguinte;</li>
+<li>quanto menos cartões, maior a sensibilidade do sistema aos problemas: reduzir cartões é uma decisão de melhoria, não um corte cego;</li>
+<li>o sistema acomoda pequenas variações de demanda; variações grandes pedem revisão do número de cartões e do plano.</li>
+</ul>
+<h3>Supermercado: estoque com endereço, limite e dono</h3>
+<p>O Lean Enterprise Institute (s.d.c) define o supermercado como o local onde se mantém um estoque padrão predeterminado para abastecer processos posteriores. Boas práticas de projeto:</p>
+<ul>
+<li><strong>Perto do processo fornecedor</strong>, para que ele veja o consumo real e a necessidade do cliente.</li>
+<li><strong>Um endereço fixo por item</strong>, identificado, com o cartão correspondente.</li>
+<li><strong>Mínimo e máximo visíveis</strong>, com faixas de cor (por exemplo, verde, amarelo e vermelho) que indicam quando produzir e quando acionar o líder.</li>
+<li><strong>FIFO</strong>: o primeiro recipiente que entra é o primeiro que sai, para evitar envelhecimento do material.</li>
+<li><strong>Abastecimento em rota padrão</strong>, com horários e quantidades definidos (às vezes chamado de “trem logístico” ou <em>milk run</em>).</li>
+<li><strong>Segurança na movimentação:</strong> rotas, empilhadeiras, carrinhos e armazenagem devem seguir a NR-11 (Transporte, Movimentação, Armazenagem e Manuseio de Materiais) e as regras internas da planta.</li>
+</ul>
+<div class="callout"><strong>Kanban eletrônico:</strong> o cartão pode ser digital (leitura de código, aviso por sistema). A lógica é a mesma: sinal de consumo, limite de estoque, reposição autorizada. Monden (2011) dedica capítulos específicos ao e-kanban. Ferramenta nova não corrige circuito mal dimensionado.</div>
+<h3>Quantos cartões? A fórmula do número de kanbans</h3>
+<p>Sugimori et al. (1977) propõem calcular o número de kanbans em circulação por processo com a fórmula abaixo, em que <em>D</em> é a demanda por unidade de tempo, <em>T<sub>w</sub></em> o tempo de espera do cartão, <em>T<sub>p</sub></em> o tempo de processamento, <em>a</em> a quantidade de peças por recipiente e <em>α</em> a variável de política:</p>
+<span class="formula">y = D × (T<sub>w</sub> + T<sub>p</sub>) × (1 + α) ÷ a</span>
+<p>Shook (2009) destaca o papel da variável α: segundo o relato de Kusunoki, Ohno insistiu em mantê-la porque, sem ela, a fórmula seria um cálculo que qualquer funcionário administrativo poderia fazer. O α representa o julgamento de quem gerencia o fluxo sobre quanta folga manter, e deve ser revisto continuamente para ser reduzido por meio de Kaizen.</p>
+<h4>Exemplo ilustrativo: dimensionamento de um supermercado</h4>
+<div class="callout warn"><strong>Exemplo ilustrativo (dados fictícios, conferidos por script).</strong> A célula do capítulo 4 consome uma carcaça fornecida por um processo anterior. Dados: demanda <em>D</em> = 450 un/dia, em 420 min de trabalho; ciclo de reposição <em>T<sub>w</sub></em> + <em>T<sub>p</sub></em> = 90 min (30 min de espera do cartão, 45 min de produção do lote de reposição e 15 min de transporte); recipiente <em>a</em> = 20 un; política <em>α</em> = 0,10, definida pela liderança por haver pequena variação de demanda.</div>
+<table><thead><tr><th>Passo</th><th>Conta</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>Consumo durante o ciclo de reposição</td><td>450 × (90 ÷ 420)</td><td>96,4 un</td></tr>
+<tr><td>Com folga de política (α = 0,10)</td><td>96,4 × 1,10</td><td>106,1 un</td></tr>
+<tr><td>Número de cartões</td><td>106,1 ÷ 20 = 5,30</td><td><strong>6 cartões</strong> (arredondado para cima)</td></tr>
+<tr><td>Estoque máximo do circuito</td><td>6 × 20</td><td>120 un (cerca de 112 min de consumo)</td></tr>
+</tbody></table>
+<h4>Sensibilidade: o que muda o número de cartões</h4>
+<table><thead><tr><th>Cenário</th><th>Cálculo</th><th>Cartões</th></tr></thead><tbody>
+<tr><td>Base (ciclo de 90 min, α = 0,10)</td><td>5,30</td><td>6</td></tr>
+<tr><td>Sem folga de política (α = 0)</td><td>4,82</td><td>5</td></tr>
+<tr><td>Mais folga (α = 0,20)</td><td>5,79</td><td>6</td></tr>
+<tr><td>Ciclo de reposição dobra (180 min)</td><td>10,61</td><td>11</td></tr>
+<tr><td>Ciclo reduzido para 60 min (por SMED e transporte mais curto)</td><td>3,54</td><td>4</td></tr>
+</tbody></table>
+<p>A tabela mostra a mensagem central do dimensionamento: <strong>o estoque do circuito é proporcional ao tempo de reposição</strong>. Quem quer menos estoque deve reduzir esse tempo (troca, espera, transporte), e não apenas retirar cartões. Retirar cartões sem encurtar o ciclo é a receita mais rápida para a ruptura.</p>
+<h3>Quando o kanban é adequado</h3>
+<table><thead><tr><th>Favorece o kanban</th><th>Pede outra solução</th></tr></thead><tbody>
+<tr><td>Itens recorrentes, com consumo regular.</td><td>Itens esporádicos ou sob projeto: programação por pedido.</td></tr>
+<tr><td>Ciclo de reposição curto e estável.</td><td>Lead time longo e instável: estoque de segurança planejado e revisão periódica (cap. 8).</td></tr>
+<tr><td>Recipiente padronizado e peça de fácil manuseio.</td><td>Itens volumosos, perigosos ou de alto valor: regras específicas de armazenagem e controle.</td></tr>
+<tr><td>Qualidade estável na origem.</td><td>Qualidade instável: resolver a causa antes de puxar.</td></tr>
+</tbody></table>
+</section>
+
+<section class="chapter" id="heijunka"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 6</div><h2>Nivelamento (Heijunka) e SMED</h2>
+<p class="lead">Um sistema puxado só é estável se a demanda que chega à fábrica for suavizada, e só é flexível se trocar de produto for rápido. Heijunka e SMED são as duas faces dessa condição.</p>
+<h3>Heijunka: nivelar volume e variedade</h3>
+<p><em>Heijunka</em> é a produção nivelada: distribuir o volume e o mix ao longo do tempo, em vez de acompanhar os picos dos pedidos. Monden (2011) descreve a produção suavizada como o que permite à Toyota adaptar-se às variações de demanda e reduzir estoque. Liker (2005) a trata como um dos princípios do modelo: nivelar a carga de trabalho. Sem nivelamento, um pico de pedidos de uma variante provoca um pico de consumo de peças específicas, sobrecarrega os fornecedores internos (<em>muri</em>) e deixa os mesmos recursos ociosos depois (<em>mura</em>).</p>
+<div class="callout warn"><strong>Exemplo ilustrativo (dados fictícios).</strong> A célula faz três variantes: A (225 un/dia), B (135) e C (90), em um total de 450 un/dia, com takt de 56 s. A proporção é 5 : 3 : 2. Produzir por lotes significa montar A por 3,5 h seguidas, depois B por 2,1 h e depois C por 1,4 h. O nivelamento repete um ciclo de 10 unidades (por exemplo, A B A C A B A B A C), 45 vezes por dia.</div>
+<div class="visual"><div class="visual-title">Figura 5 — Sequência por lotes × sequência nivelada (exemplo ilustrativo)</div>
+<svg viewBox="0 0 1050 330" role="img" aria-label="Sequência por lotes versus sequência nivelada de três variantes"><g font-family="Arial"><text x="40" y="34" fill="#B63E35" font-size="17" font-weight="700" text-anchor="start" >Por lotes: um dia inteiro em blocos (A, depois B, depois C)</text><rect x="40" y="50" width="482.0" height="50" rx="6" fill="#174A73"/><text x="282.5" y="82" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle" >A: 225 un • 3,5 h seguidas</text><rect x="525.0" y="50" width="288.0" height="50" rx="6" fill="#13A9A2"/><text x="670.5" y="82" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle" >B: 135 un • 2,1 h seguidas</text><rect x="816.0" y="50" width="191.0" height="50" rx="6" fill="#B26A0D"/><text x="913.0" y="82" fill="#FFFFFF" font-size="15" font-weight="700" text-anchor="middle" >C: 90 un • 1,4 h seguidas</text><text x="40" y="150" fill="#0B7974" font-size="17" font-weight="700" text-anchor="start" >Nivelada: o mesmo mix repetido em ciclos de 10 unidades (5 A, 3 B e 2 C), 45 vezes por dia</text><rect x="40" y="166" width="40" height="48" rx="6" fill="#174A73"/><text x="60" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >A</text><rect x="84" y="166" width="40" height="48" rx="6" fill="#13A9A2"/><text x="104" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >B</text><rect x="128" y="166" width="40" height="48" rx="6" fill="#174A73"/><text x="148" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >A</text><rect x="172" y="166" width="40" height="48" rx="6" fill="#B26A0D"/><text x="192" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >C</text><rect x="216" y="166" width="40" height="48" rx="6" fill="#174A73"/><text x="236" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >A</text><rect x="260" y="166" width="40" height="48" rx="6" fill="#13A9A2"/><text x="280" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >B</text><rect x="304" y="166" width="40" height="48" rx="6" fill="#174A73"/><text x="324" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >A</text><rect x="348" y="166" width="40" height="48" rx="6" fill="#13A9A2"/><text x="368" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >B</text><rect x="392" y="166" width="40" height="48" rx="6" fill="#174A73"/><text x="412" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >A</text><rect x="436" y="166" width="40" height="48" rx="6" fill="#B26A0D"/><text x="456" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >C</text><rect x="506" y="166" width="40" height="48" rx="6" fill="#174A73"/><text x="526" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >A</text><rect x="550" y="166" width="40" height="48" rx="6" fill="#13A9A2"/><text x="570" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >B</text><rect x="594" y="166" width="40" height="48" rx="6" fill="#174A73"/><text x="614" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >A</text><rect x="638" y="166" width="40" height="48" rx="6" fill="#B26A0D"/><text x="658" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >C</text><rect x="682" y="166" width="40" height="48" rx="6" fill="#174A73"/><text x="702" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >A</text><rect x="726" y="166" width="40" height="48" rx="6" fill="#13A9A2"/><text x="746" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >B</text><rect x="770" y="166" width="40" height="48" rx="6" fill="#174A73"/><text x="790" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >A</text><rect x="814" y="166" width="40" height="48" rx="6" fill="#13A9A2"/><text x="834" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >B</text><rect x="858" y="166" width="40" height="48" rx="6" fill="#174A73"/><text x="878" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >A</text><rect x="902" y="166" width="40" height="48" rx="6" fill="#B26A0D"/><text x="922" y="198" fill="#FFFFFF" font-size="20" font-weight="700" text-anchor="middle" >C</text><text x="978" y="198" fill="#55667A" font-size="28" font-weight="700" text-anchor="start" >…</text><text x="40" y="244" fill="#55667A" font-size="15" font-weight="400" text-anchor="start" >Ciclo de 10 un × takt de 56 s = pitch de 560 s (9 min 20 s): a cada pitch, o ritmo é conferido.</text><text x="40" y="290" fill="#174A73" font-size="14" font-weight="700" text-anchor="start" >A (225 un/dia)</text><text x="190" y="290" fill="#13A9A2" font-size="14" font-weight="700" text-anchor="start" >B (135 un/dia)</text><text x="340" y="290" fill="#B26A0D" font-size="14" font-weight="700" text-anchor="start" >C (90 un/dia)</text><text x="40" y="314" fill="#55667A" font-size="15" font-weight="400" text-anchor="start" >Quem fornece à célula vê uma demanda quase constante, em vez de picos por variante.</text></g></svg>
+</div>
+<p>Com a sequência nivelada, o consumo de cada componente fica quase constante ao longo do dia, o supermercado repõe em quantidades pequenas e frequentes, e o fornecedor interno enxerga uma demanda estável. Para viabilizar essa sequência, é preciso que a troca entre variantes seja curta. É aí que entra o SMED.</p>
+<h3>SMED: trocas em minutos de um dígito</h3>
+<p>Shingo (2000) desenvolveu o SMED (<em>Single-Minute Exchange of Die</em>, ou Troca Rápida de Ferramentas), cuja meta é completar a preparação em menos de 10 minutos. A ideia central é separar o que só pode ser feito com a máquina parada (<strong>preparação interna</strong>) do que pode ser feito com a máquina rodando (<strong>preparação externa</strong>), e então reduzir os dois. A sequência clássica tem três etapas:</p>
+<ol>
+<li><strong>Separar</strong> as atividades internas e externas e levar para fora da parada tudo o que for externo (buscar ferramentas e material, aquecer e preparar).</li>
+<li><strong>Converter</strong> atividades internas em externas (pré-ajuste, pré-aquecimento, padronização de alturas e dimensões).</li>
+<li><strong>Melhorar</strong> o que sobrou: fixações rápidas, eliminação de ajustes, operações em paralelo e padrão de execução.</li>
+</ol>
+<h4>Exemplo ilustrativo: troca de uma ferramenta</h4>
+<div class="callout warn"><strong>Exemplo ilustrativo (dados fictícios, conferidos por script).</strong> O processo fornecedor da carcaça troca de variante 3 vezes por dia e leva 40 min por troca, com a máquina parada o tempo todo.</div>
+<table><thead><tr><th>Atividade</th><th>Antes (min)</th><th>Natureza</th><th>Depois (min)</th></tr></thead><tbody>
+<tr><td>Buscar ferramenta, material e conferir a ordem</td><td>8</td><td>Externa (era feita com a máquina parada)</td><td>0 (feita antes da parada)</td></tr>
+<tr><td>Pré-aquecer e preparar a ferramenta nova</td><td>4</td><td>Externa</td><td>0 (feita antes da parada)</td></tr>
+<tr><td>Retirar a ferramenta anterior</td><td>9</td><td>Interna</td><td>5 (fixação rápida)</td></tr>
+<tr><td>Posicionar e fixar a nova</td><td>11</td><td>Interna</td><td>6 (batentes e padrão de posição)</td></tr>
+<tr><td>Ajustar parâmetros e regular</td><td>8</td><td>Interna</td><td>4 (pré-ajuste e parâmetros padronizados)</td></tr>
+<tr><td><strong>Total com a máquina parada</strong></td><td><strong>40</strong></td><td></td><td><strong>15</strong></td></tr>
+</tbody></table>
+<div class="visual"><div class="visual-title">Figura 6 — Tempo de parada por troca em cada etapa do SMED (exemplo ilustrativo)</div>
+<svg viewBox="0 0 1050 390" role="img" aria-label="Redução do tempo de troca de 40 para 15 minutos em três etapas"><g font-family="Arial"><line x1="120" y1="310.0" x2="1020" y2="310.0" stroke="#D9E2E9"/><text x="112" y="315.0" fill="#172330" font-size="13" font-weight="400" text-anchor="end" >0</text><line x1="120" y1="256.7" x2="1020" y2="256.7" stroke="#D9E2E9"/><text x="112" y="261.6666666666667" fill="#172330" font-size="13" font-weight="400" text-anchor="end" >10</text><line x1="120" y1="203.3" x2="1020" y2="203.3" stroke="#D9E2E9"/><text x="112" y="208.33333333333334" fill="#172330" font-size="13" font-weight="400" text-anchor="end" >20</text><line x1="120" y1="150.0" x2="1020" y2="150.0" stroke="#D9E2E9"/><text x="112" y="155.0" fill="#172330" font-size="13" font-weight="400" text-anchor="end" >30</text><line x1="120" y1="96.7" x2="1020" y2="96.7" stroke="#D9E2E9"/><text x="112" y="101.66666666666669" fill="#172330" font-size="13" font-weight="400" text-anchor="end" >40</text><text x="60" y="36" fill="#55667A" font-size="13" font-weight="400" text-anchor="start" >min (máquina parada)</text><rect x="150" y="96.7" width="150" height="213.3" rx="4" fill="#B63E35"/><text x="225" y="87.66666666666669" fill="#172330" font-size="18" font-weight="700" text-anchor="middle" >40 min</text><text x="225" y="334" fill="#172330" font-size="15" font-weight="700" text-anchor="middle" >Inicial</text><text x="225" y="354" fill="#55667A" font-size="13" font-weight="400" text-anchor="middle" >tudo com a máquina parada</text><rect x="375" y="160.7" width="150" height="149.3" rx="4" fill="#B26A0D"/><text x="450" y="151.66666666666669" fill="#172330" font-size="18" font-weight="700" text-anchor="middle" >28 min</text><text x="450" y="334" fill="#172330" font-size="15" font-weight="700" text-anchor="middle" >1. Externalizar</text><text x="450" y="354" fill="#55667A" font-size="13" font-weight="400" text-anchor="middle" >−12 min feitos antes da parada</text><rect x="600" y="182.0" width="150" height="128.0" rx="4" fill="#174A73"/><text x="675" y="173.0" fill="#172330" font-size="18" font-weight="700" text-anchor="middle" >24 min</text><text x="675" y="334" fill="#172330" font-size="15" font-weight="700" text-anchor="middle" >2. Converter</text><text x="675" y="354" fill="#55667A" font-size="13" font-weight="400" text-anchor="middle" >−4 min com pré-ajuste</text><rect x="825" y="230.0" width="150" height="80.0" rx="4" fill="#0B7974"/><text x="900" y="221.0" fill="#172330" font-size="18" font-weight="700" text-anchor="middle" >15 min</text><text x="900" y="334" fill="#172330" font-size="15" font-weight="700" text-anchor="middle" >3. Melhorar</text><text x="900" y="354" fill="#55667A" font-size="13" font-weight="400" text-anchor="middle" >−9 min com fixação rápida</text><line x1="120" y1="256.7" x2="1020" y2="256.7" stroke="#237A4A" stroke-width="2.5" stroke-dasharray="8 6"/><line x1="700" y1="28" x2="740" y2="28" stroke="#237A4A" stroke-width="2.5" stroke-dasharray="8 6"/><text x="748" y="33" fill="#237A4A" font-size="14" font-weight="700" text-anchor="start" >meta SMED: menos de 10 min</text></g></svg>
+</div>
+<p>A parada por troca cai de 40 para 15 min (−62,5%): a etapa 1 retira 12 min da parada, a etapa 2 retira 4 min com pré-ajuste e a etapa 3 retira 9 min com fixação rápida. Com 3 trocas por dia, a máquina deixa de ficar parada 120 min para ficar 45 min, <strong>ganhando 75 min por dia</strong>. Repare que 15 min ainda está acima da meta de 10 min do SMED: a próxima rodada de Kaizen continua o trabalho, e isso é normal.</p>
+<div class="callout"><strong>Para que serve o tempo ganho:</strong> a primeira tentação é usá-lo para produzir mais do mesmo. O JIT sugere outro uso: <em>lotes menores e mais trocas</em>, para acompanhar o nivelamento e reduzir o estoque do circuito (cap. 5).</div>
+</section>
+
+<section class="chapter" id="prerequisitos"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 7</div><h2>Pré-requisitos: 5S, Estabilidade, TPM e Qualidade na Fonte (Jidoka)</h2>
+<p class="lead">O JIT retira os colchões que protegem o processo. Antes de tirá-los, é preciso garantir que o processo se sustenta sozinho.</p>
+<h3>Por que a estabilidade vem primeiro</h3>
+<p>Cada unidade de estoque retirada é uma proteção a menos contra falha de máquina, defeito, falta de material e variação de método. Se essas fontes de variação seguem altas, o sistema puxado passa a parar com frequência: o resultado é frustração, horas extras e a volta do estoque, desta vez sem controle. Por isso, a ordem de trabalho é <strong>reduzir a variabilidade primeiro e o estoque na mesma velocidade</strong>, nunca na frente dela. Na metáfora do lago, a água só baixa quando as pedras mais altas já foram retiradas.</p>
+<table><thead><tr><th>Pré-requisito</th><th>Por que o JIT depende dele</th><th>Sinal de prontidão (exemplos)</th></tr></thead><tbody>
+<tr><td><strong>5S e organização do posto</strong></td><td>Sem ordem, material e ferramenta são procurados; endereços de supermercado não se sustentam. Monden (2011) trata o 5S como fundamento das melhorias.</td><td>Postos com endereço e identificação; auditorias 5S regulares.</td></tr>
+<tr><td><strong>Trabalho padronizado</strong></td><td>O takt só é cumprido se o método for o mesmo em todos os turnos.</td><td>Folha de trabalho padronizado visível; ciclos medidos e estáveis.</td></tr>
+<tr><td><strong>Disponibilidade dos equipamentos (TPM)</strong></td><td>Sem estoque intermediário, a parada de uma máquina para a seguinte quase imediatamente.</td><td>OEE e disponibilidade do gargalo medidos; plano de manutenção autônoma e preventiva em dia.</td></tr>
+<tr><td><strong>Qualidade na fonte</strong></td><td>Peça defeituosa não pode seguir adiante: sem estoque para “peneirar”, o defeito para o cliente seguinte.</td><td>Detecção e parada na estação; dispositivos à prova de erro (poka-yoke); reação a defeito padronizada.</td></tr>
+<tr><td><strong>Tempos de troca curtos</strong></td><td>Para trabalhar com lotes pequenos e variedade.</td><td>SMED aplicado nos gargalos da área-piloto (cap. 6).</td></tr>
+<tr><td><strong>Fornecedores previsíveis</strong></td><td>O supermercado depende de reposição no prazo e na qualidade.</td><td>Prazo e qualidade medidos por fornecedor; acordos de reposição.</td></tr>
+<tr><td><strong>Pessoas</strong></td><td>Multifuncionalidade, autonomia para parar e propor melhorias. Sugimori et al. (1977) ligam o JIT ao respeito ao humano.</td><td>Matriz de habilidades; participação das equipes no Kaizen.</td></tr>
+</tbody></table>
+<h3>Jidoka: parar, sinalizar, corrigir</h3>
+<p>Segundo a Toyota (s.d.), jidoka é a “automação com um toque humano”: quando uma anormalidade é detectada, a máquina para automaticamente ou o operador para a linha, evitando que o defeito siga adiante e permitindo corrigir a causa. O <strong>andon</strong> (quadro ou sinal) avisa que há um problema e chama quem deve atuar. Na mesma descrição, a Toyota lembra que o jidoka é construído sobre o Kaizen do trabalho manual: primeiro se faz bem à mão, elimina-se muda, mura e muri, e só depois se transfere a detecção da anormalidade para a máquina.</p>
+<ul>
+<li><strong>Detectar:</strong> inspeção na fonte e dispositivos à prova de erro (SHINGO, 1996).</li>
+<li><strong>Parar:</strong> o posto, o equipamento ou a linha para quando algo foge do padrão. É um sinal de que o sistema funciona, e não uma falha.</li>
+<li><strong>Sinalizar:</strong> andon visível e acionamento claro.</li>
+<li><strong>Corrigir:</strong> contenção imediata e análise da causa (PDCA, A3, DMAIC), para não repetir.</li>
+</ul>
+<div class="callout"><strong>Conexões úteis:</strong> o e-book <a href="https://jbprocesstech.com.br/ebooks/5s/" target="_blank" rel="noopener">5S</a> trata da base de organização e disciplina; o e-book <a href="https://jbprocesstech.com.br/ebooks/kpis/" target="_blank" rel="noopener">KPIs</a> traz OEE, FPY e MTBF/MTTR; o e-book <a href="https://jbprocesstech.com.br/ebooks/kaizen/" target="_blank" rel="noopener">Kaizen</a> trata do método de melhoria contínua.</div>
+<div class="callout warn"><strong>Regra de ouro:</strong> se o sistema pede “mais estoque” a cada falha, o problema não é o kanban. É a falta de estabilidade, e a resposta é tratar a causa, não somar cartões.</div>
+</section>
+
+<section class="chapter" id="riscos"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 8</div><h2>Riscos do JIT: Cadeia de Suprimentos e Estoque de Segurança como Decisão</h2>
+<p class="lead">O JIT reduz o desperdício, mas também reduz a folga. Quanto menor o estoque, mais rápido uma interrupção chega à linha. Por isso, o estoque de segurança deve ser uma decisão consciente, item por item, e não uma proibição nem um hábito.</p>
+<h3>Caso real documentado: o incêndio da Aisin, em 1997</h3>
+<p>Nishiguchi e Beaudet (1998) descrevem o episódio. Em 1º de fevereiro de 1997, um incêndio atingiu uma fábrica da Aisin Seiki, fornecedora da Toyota e fonte única das válvulas proporcionadoras (P-valves), peça pequena e crucial do sistema de freios, usada em todos os veículos da Toyota. Em razão da dedicação da Toyota e da Aisin ao JIT, havia em estoque apenas dois ou três dias dessa peça, e uma parada das fábricas do grupo, incluindo centenas de fornecedores, parecia inevitável.</p>
+<p>A parada, porém, durou cerca de dois dias: segundo os autores, a recuperação veio de um esforço amplamente autoorganizado de mais de 200 empresas, das quais cerca de 62 assumiram diretamente a produção das válvulas, para montá-las e inspecioná-las na própria Aisin. Os autores destacam que a resposta se apoiou em relações de longo prazo entre as empresas do grupo, e não em estoque.</p>
+<div class="callout"><strong>O que o caso ensina (leitura desta edição):</strong> (1) fonte única de uma peça crítica somada a estoque muito baixo cria uma vulnerabilidade concentrada; (2) a resposta descrita pelos autores se apoiou em relações e em capacidade de resposta construídas muito antes da crise, o que não se cria por decreto; (3) a pergunta “quantos dias de peça temos?” deve ser feita antes do incêndio, e não depois. O artigo não deve ser lido como prova de que o JIT “funciona” ou “não funciona”: ele documenta uma crise e uma resposta específica.</div>
+<h3>Onde o JIT fica mais frágil</h3>
+<table><thead><tr><th>Fonte de fragilidade</th><th>Por que importa</th><th>Pergunta de gestão</th></tr></thead><tbody>
+<tr><td>Fonte única para peça crítica</td><td>Uma falha no fornecedor para toda a linha.</td><td>Existe segunda fonte, ou alternativa técnica aprovada?</td></tr>
+<tr><td>Lead time longo ou instável</td><td>A reposição não chega a tempo; a variação do prazo pesa mais que a da demanda (ver exemplo abaixo).</td><td>Qual é o desvio do prazo real, e não apenas o prazo médio?</td></tr>
+<tr><td>Dependência de um modal ou de uma rota</td><td>Greves, bloqueios, clima e acidentes interrompem o abastecimento.</td><td>Há rota ou modal alternativo?</td></tr>
+<tr><td>Pouca visibilidade da cadeia</td><td>O problema do fornecedor do fornecedor só aparece quando já é tarde.</td><td>Conhecemos os sub-fornecedores críticos?</td></tr>
+<tr><td>Demanda muito volátil</td><td>O estoque calculado para o cenário normal não protege no pico.</td><td>O nivelamento é viável? Qual é a faixa de variação aceita?</td></tr>
+<tr><td>Itens de projeto único ou de longa homologação</td><td>Substituir um componente leva meses.</td><td>Qual é o tempo para qualificar uma alternativa?</td></tr>
+</tbody></table>
+<p>Monden (2011) inclui um apêndice sobre o tsunami de 2011 no Japão e sobre como reforçar o JIT para garantir o fluxo da cadeia diante de paradas súbitas em pontos individuais. A mensagem de fundo é a de que a robustez da cadeia é parte do projeto do JIT, e não uma exceção.</p>
+<h3>Estoque de segurança como decisão</h3>
+<p>O debate “JIT contra estoque” é falso. Todo sistema tem estoque; a questão é <strong>onde, quanto, por quê e quem decide</strong>. Kusunoki, citado por Shook (2009), mostra que na Toyota o tamanho dos <em>buffers</em> era tratado como decisão estratégica, e a variável de política α da fórmula do kanban existe exatamente para registrar o julgamento humano (cap. 5).</p>
+<h4>Critérios para decidir item por item</h4>
+<table><thead><tr><th>Critério</th><th>Inclina a decisão para…</th></tr></thead><tbody>
+<tr><td>Criticidade (para a linha, para o cliente ou para a segurança)</td><td>Proteger mais: estoque de segurança, segunda fonte, estoque estratégico.</td></tr>
+<tr><td>Lead time de reposição e sua variabilidade</td><td>Proteger mais quando o prazo é longo ou incerto.</td></tr>
+<tr><td>Variabilidade da demanda</td><td>Proteger mais, ou nivelar para reduzir.</td></tr>
+<tr><td>Disponibilidade de fonte alternativa</td><td>Com alternativa pronta, a proteção pode ser menor.</td></tr>
+<tr><td>Custo de ruptura (parada de linha, multa, perda do cliente)</td><td>Quanto maior, maior a proteção justificável.</td></tr>
+<tr><td>Custo de manter (capital, espaço, obsolescência, validade)</td><td>Quanto maior, maior a pressão por reduzir e por buscar alternativas.</td></tr>
+<tr><td>Itens de baixo valor e alta criticidade</td><td>Em geral, vale proteger bem: o custo de manter é baixo frente ao risco.</td></tr>
+</tbody></table>
+<h4>Exemplo ilustrativo: dimensionando o estoque de segurança</h4>
+<div class="callout warn"><strong>Exemplo ilustrativo (dados fictícios, conferidos por script).</strong> Um componente importado, usado na célula do capítulo 4. Dados: demanda média de 450 un/dia, com desvio padrão diário de 40 un; lead time de reposição de 20 dias; custo unitário de R$ 12,00; custo de manter estoque de 24% ao ano. Premissas: demanda diária independente e normal; lead time constante, em um primeiro momento (Silver; Pyke; Thomas, 2017).</div>
+<span class="formula">SS = z × σ<sub>d</sub> × √L</span>
+<table><thead><tr><th>Cenário</th><th>Conta</th><th>Estoque de segurança</th><th>Custo anual de manter</th></tr></thead><tbody>
+<tr><td>Nível de serviço de 95% (z = 1,645)</td><td>1,645 × 40 × √20 = 294,3</td><td><strong>295 un</strong> (0,66 dia)</td><td>R$ 849,60</td></tr>
+<tr><td>Nível de serviço de 99% (z = 2,326)</td><td>2,326 × 40 × √20 = 416,1</td><td><strong>417 un</strong> (0,93 dia)</td><td>R$ 1.200,96</td></tr>
+</tbody></table>
+<p>Passar de 95% para 99% custa R$ 351,36 por ano a mais em manutenção de estoque. A decisão fica clara quando se compara esse valor ao custo de uma hora de linha parada, que cada empresa conhece (ou deveria conhecer). Mas há uma segunda lição, mais importante: o que acontece quando o <strong>lead time também varia</strong>.</p>
+<span class="formula">SS = z × √( L × σ<sub>d</sub>² + d² × σ<sub>L</sub>² )</span>
+<p>Com a mesma demanda média <em>d</em> = 450 un/dia e um desvio do lead time de σ<sub>L</sub> = 4 dias, o estoque de segurança para 95% passa a z × √(20 × 40² + 450² × 4²) = 1,645 × 1.808,9 = 2.975,6, ou seja, <strong>2.976 un (6,6 dias de demanda)</strong>, com custo anual de manter de R$ 8.570,88. A variabilidade do prazo domina o resultado.</p>
+<div class="visual"><div class="visual-title">Figura 7 — O mesmo item sob três premissas (exemplo ilustrativo)</div>
+<svg viewBox="0 0 1050 380" role="img" aria-label="Estoque de segurança para o mesmo item em três premissas: 295, 417 e 2.976 unidades"><g font-family="Arial"><line x1="130" y1="300.0" x2="1020" y2="300.0" stroke="#D9E2E9"/><text x="124" y="305.0" fill="#172330" font-size="13" font-weight="400" text-anchor="end" >0</text><line x1="130" y1="223.3" x2="1020" y2="223.3" stroke="#D9E2E9"/><text x="124" y="228.33333333333334" fill="#172330" font-size="13" font-weight="400" text-anchor="end" >1.000</text><line x1="130" y1="146.7" x2="1020" y2="146.7" stroke="#D9E2E9"/><text x="124" y="151.66666666666669" fill="#172330" font-size="13" font-weight="400" text-anchor="end" >2.000</text><line x1="130" y1="70.0" x2="1020" y2="70.0" stroke="#D9E2E9"/><text x="124" y="75.00000000000003" fill="#172330" font-size="13" font-weight="400" text-anchor="end" >3.000</text><text x="60" y="32" fill="#55667A" font-size="13" font-weight="400" text-anchor="start" >unidades</text><rect x="200" y="277.4" width="170" height="22.6" rx="4" fill="#9DB7C9"/><text x="285" y="251.38333333333333" fill="#172330" font-size="18" font-weight="700" text-anchor="middle" >295 un</text><text x="285" y="269.3833333333333" fill="#55667A" font-size="13" font-weight="400" text-anchor="middle" >≈ 0,66 dia de demanda</text><text x="285" y="324" fill="#172330" font-size="14" font-weight="700" text-anchor="middle" >Demanda variável,</text><text x="285" y="343" fill="#172330" font-size="14" font-weight="700" text-anchor="middle" >lead time fixo (95%)</text><rect x="470" y="268.0" width="170" height="32.0" rx="4" fill="#9DB7C9"/><text x="555" y="242.02999999999997" fill="#172330" font-size="18" font-weight="700" text-anchor="middle" >417 un</text><text x="555" y="260.03" fill="#55667A" font-size="13" font-weight="400" text-anchor="middle" >≈ 0,93 dia de demanda</text><text x="555" y="324" fill="#172330" font-size="14" font-weight="700" text-anchor="middle" >Mesmo caso,</text><text x="555" y="343" fill="#172330" font-size="14" font-weight="700" text-anchor="middle" >nível de serviço de 99%</text><rect x="740" y="71.8" width="170" height="228.2" rx="4" fill="#B63E35"/><text x="825" y="45.84000000000003" fill="#172330" font-size="18" font-weight="700" text-anchor="middle" >2.976 un</text><text x="825" y="63.84000000000003" fill="#55667A" font-size="13" font-weight="400" text-anchor="middle" >≈ 6,6 dia de demanda</text><text x="825" y="324" fill="#172330" font-size="14" font-weight="700" text-anchor="middle" >Com lead time variável</text><text x="825" y="343" fill="#172330" font-size="14" font-weight="700" text-anchor="middle" >(desvio de 4 dias, 95%)</text></g></svg>
+</div>
+<p>Duas conclusões práticas. Primeira: antes de discutir “quantos dias de estoque”, <strong>reduza e meça a variação do lead time</strong> (negociação, transporte, programação). Segunda: as fórmulas são modelos; as premissas (independência, normalidade, estabilidade) precisam ser verificadas com dados reais antes de virar política, e os valores acima não representam nenhum item real.</p>
+<h3>Opções além do estoque de segurança</h3>
+<ul>
+<li><strong>Segunda fonte ou fonte alternativa</strong> qualificada para itens críticos.</li>
+<li><strong>Estoque estratégico</strong> de itens de risco muito alto e baixo giro, com dono e prazo de revisão.</li>
+<li><strong>Estoque no fornecedor ou consignado</strong>, com visibilidade compartilhada (e custo contratual explícito).</li>
+<li><strong>Redução da variabilidade na origem:</strong> programação nivelada e compartilhada, previsão colaborativa, janelas de entrega.</li>
+<li><strong>Padronização de componentes</strong> no projeto, que reduz o número de itens críticos.</li>
+<li><strong>Plano de contingência</strong> por item crítico: gatilhos, responsáveis, alternativas e comunicação com o cliente.</li>
+</ul>
+<div class="callout danger"><strong>Alerta:</strong> reduzir o estoque de segurança sem reduzir a variabilidade apenas transfere o risco para a linha. Todo estoque de segurança deve ter <strong>tamanho calculado, dono, gatilho de reposição e data de revisão</strong>. Estoque sem justificativa é desperdício; estoque justificado é uma apólice de seguro.</div>
+</section>
+
+<section class="chapter" id="erros"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 9</div><h2>Erros Comuns e Como Evitá-los</h2>
+<p class="lead">A maioria das implantações de JIT falha por razões de gestão e de disciplina, não de técnica.</p>
+<table><thead><tr><th>Erro</th><th>Consequência</th><th>Contramedida</th></tr></thead><tbody>
+<tr><td>Cortar estoque antes de reduzir a variabilidade</td><td>Paradas frequentes; o estoque volta sem controle.</td><td>Estabilizar primeiro e reduzir o estoque na mesma velocidade (cap. 7).</td></tr>
+<tr><td>Confundir JIT com estoque zero</td><td>Rupturas, fretes urgentes, perda de confiança.</td><td>Estoque com tamanho, dono e justificativa (caps. 5 e 8).</td></tr>
+<tr><td>Calcular cartões sem medir o ciclo de reposição real</td><td>Cartões a menos (ruptura) ou a mais (estoque escondido).</td><td>Medir espera, produção e transporte; recalcular após cada melhoria.</td></tr>
+<tr><td>Usar kanban em itens inadequados</td><td>Cartões parados, burocracia.</td><td>Aplicar o critério de adequação (cap. 5).</td></tr>
+<tr><td>Ignorar o nivelamento</td><td>Picos de demanda desorganizam o supermercado.</td><td>Sequência nivelada e pitch (cap. 6).</td></tr>
+<tr><td>Takt calculado uma vez e esquecido</td><td>Postos desbalanceados com o ritmo real.</td><td>Recalcular o takt a cada mudança de demanda ou de tempo disponível (cap. 4).</td></tr>
+<tr><td>Transferir o estoque para o fornecedor ou para o caminhão</td><td>Custo escondido no preço; risco de ruptura.</td><td>Acordos de reposição e visibilidade; olhar o custo total.</td></tr>
+<tr><td>Pressionar o fornecedor sem preparar a relação</td><td>Entregas fracionadas, frete urgente, perda de qualidade.</td><td>Programação compartilhada, previsibilidade e melhoria conjunta.</td></tr>
+<tr><td>Cartão “perdido” ou ignorado</td><td>O limite de estoque deixa de valer.</td><td>Gestão visual e auditoria do circuito; o líder cobra a regra.</td></tr>
+<tr><td>Medir só estoque</td><td>Corta-se estoque em detrimento do serviço.</td><td>Conjunto equilibrado: lead time, WIP, aderência ao takt, OTIF e segurança.</td></tr>
+<tr><td>Replicar o desenho do supermercado, não o método</td><td>Soluções que não se adaptam a outra área.</td><td>Replicar o método (mapear, calcular, testar), e não o layout.</td></tr>
+<tr><td>Esquecer as pessoas</td><td>Resistência, perda de conhecimento, adesão fraca.</td><td>Treinar, envolver a equipe no desenho e respeitar o conhecimento do Gemba.</td></tr>
+</tbody></table>
+<div class="callout danger"><strong>Teste de realidade:</strong> pergunte ao supervisor da área-piloto quantos dias de cada peça crítica existem na fábrica, quem decidiu esse número e o que acontece quando ele chega à metade. Se as respostas forem diferentes ou vazias, o problema vem antes do kanban.</div>
+</section>
+
+<section class="chapter case" id="caso"><a class="back-toc" href="#sumario">↑ Sumário</a><div class="kicker" style="color:#8FE5D6">Capítulo 10 • Caso Integrado</div><h2>Da Produção Empurrada à Puxada: uma Célula de Montagem Simulada</h2>
+<p class="lead"><strong>Dados simulados</strong> para mostrar como os conceitos dos capítulos anteriores se combinam em uma célula fictícia. Os números foram conferidos por script e não representam uma empresa real.</p>
+<h3>Cenário</h3>
+<p>Uma indústria fictícia monta, em uma célula, três variantes de um mesmo conjunto (A, B e C). O cliente consome <strong>450 unidades por dia</strong> (225 de A, 135 de B e 90 de C), em um turno com 420 min disponíveis. A célula tem quatro postos; as carcaças vêm de um processo anterior, que troca de variante três vezes por dia, em 40 min cada. A programação é empurrada: o planejamento emite ordens semanais por variante, os lotes são grandes e há estoque entre os processos, na célula e no acabado. A sensação geral é de “muito estoque e, mesmo assim, atrasos”.</p>
+<h3>Diagnóstico (linha de base simulada)</h3>
+<div class="grid4"><div class="card"><div class="kpi">56 s</div><div class="kpi-label">takt (25.200 s ÷ 450 un)</div></div><div class="card"><div class="kpi">61 s</div><div class="kpi-label">ciclo do posto gargalo (capacidade de 413 un/dia)</div></div><div class="card"><div class="kpi">1.350 un</div><div class="kpi-label">estoque total no fluxo (700 + 250 + 400)</div></div><div class="card"><div class="kpi">3,0 dias</div><div class="kpi-label">lead time (1.350 ÷ 450)</div></div></div>
+<p>A composição do estoque da linha de base é: 700 unidades de carcaças e componentes entre o processo anterior e a célula, 250 unidades em processo na célula e 400 unidades de produto acabado. O lead time vem da relação de Little (cap. 4): 1.350 ÷ 450 = 3,0 dias. Há atraso porque o posto 3 não acompanha o takt (413 contra 450 un/dia) e porque os lotes grandes por variante deixam a variante pedida pelo cliente esperando a sua vez.</p>
+<h3>Intervenções, na ordem aplicada</h3>
+<table><thead><tr><th>#</th><th>Intervenção</th><th>Capítulo</th><th>Resultado (simulado)</th></tr></thead><tbody>
+<tr><td>1</td><td>Calcular o takt e rebalancear os postos.</td><td>4</td><td>Ciclos de 48, 52, 55 e 50 s: todos abaixo de 56 s.</td></tr>
+<tr><td>2</td><td>Nivelar a sequência (A B A C A B A B A C) e usar o pitch de 560 s.</td><td>6</td><td>Consumo de componentes quase constante ao longo do dia.</td></tr>
+<tr><td>3</td><td>Criar o supermercado da carcaça com kanban: 6 cartões de 20 un.</td><td>5</td><td>Estoque máximo do circuito de 120 un.</td></tr>
+<tr><td>4</td><td>Aplicar SMED no processo da carcaça: troca de 40 para 15 min.</td><td>6</td><td>Ciclo de reposição cai de 90 para 60 min (menos espera do cartão).</td></tr>
+<tr><td>5</td><td>Recalcular o circuito e reduzir os cartões de 6 para 4.</td><td>5</td><td>Estoque máximo do circuito de 80 un.</td></tr>
+<tr><td>6</td><td>Manter, por decisão, um estoque de produto acabado de 400 un, por risco de transporte.</td><td>8</td><td>Estoque de segurança com dono e revisão trimestral.</td></tr>
+</tbody></table>
+<h3>Resultado ao fim do piloto (simulado)</h3>
+<table><thead><tr><th>Indicador</th><th>Antes</th><th>Depois</th><th>Variação</th></tr></thead><tbody>
+<tr><td>Capacidade do posto mais lento</td><td>413 un/dia</td><td>≥ 450 un/dia (ciclo de 55 s)</td><td>Atende o takt</td></tr>
+<tr><td>Estoque total no fluxo</td><td>1.350 un</td><td>540 un (80 + 60 + 400)</td><td>−60%</td></tr>
+<tr><td>Lead time (Little)</td><td>3,0 dias</td><td>1,2 dia (540 ÷ 450)</td><td>−1,8 dia</td></tr>
+<tr><td>Tempo de troca no processo da carcaça</td><td>40 min</td><td>15 min</td><td>−62,5%</td></tr>
+<tr><td>Cartões do circuito da carcaça</td><td>não existia</td><td>4 cartões de 20 un</td><td>Estoque máximo do circuito de 80 un</td></tr>
+</tbody></table>
+<p>O estoque total depois do piloto compõe-se de 80 unidades no supermercado (4 cartões × 20), 60 unidades em processo na célula (seis ciclos de 10 unidades) e as mesmas 400 unidades de produto acabado. Note o que <strong>não mudou</strong>: o estoque de produto acabado foi mantido de propósito, por uma decisão de risco, e não por esquecimento.</p>
+<div class="callout" style="background:#ffffff14;border-left-color:#13A9A2"><strong>O que este caso não mostra.</strong> Não há ganho financeiro calculado: para isso, seria preciso validar custos com a Controladoria. Também não há problemas de fornecedor externo, de qualidade ou de absenteísmo, que existem em toda planta real. O caso é uma simulação para ensinar a lógica; não é uma promessa de resultado.</div>
+<h3>Rotina que sustenta</h3>
+<table><thead><tr><th>Item</th><th>Controle</th><th>Frequência</th><th>Reação</th></tr></thead><tbody>
+<tr><td>Aderência à sequência e ao pitch</td><td>Quadro de pitch na célula</td><td>A cada pitch (560 s)</td><td>Registro imediato do motivo; contenção no turno.</td></tr>
+<tr><td>Nível do supermercado</td><td>Faixas verde, amarela e vermelha</td><td>Por turno</td><td>Vermelho aciona o líder; análise da causa.</td></tr>
+<tr><td>Ciclo de reposição real</td><td>Medição de espera, produção e transporte</td><td>Semanal</td><td>Recalcular cartões antes de reduzir.</td></tr>
+<tr><td>Takt e balanceamento</td><td>Revisão com a demanda atual</td><td>Mensal ou a cada mudança</td><td>Redistribuir trabalho; revisar o número de operadores.</td></tr>
+<tr><td>Estoque de segurança</td><td>Revisão por item crítico</td><td>Trimestral</td><td>Manter, ajustar ou eliminar, com justificativa.</td></tr>
+</tbody></table>
+</section>
+
+<section class="chapter" id="checklists"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 11</div><h2>Checklist e Modelos Práticos (para imprimir)</h2>
+<p class="lead">Use a autoavaliação para localizar as lacunas da sua área e os modelos para estruturar o piloto.</p>
+<h3>Autoavaliação de prontidão para o JIT</h3>
+<p>Pontue cada item: <strong>0</strong> = não existe; <strong>1</strong> = existe em parte ou sem rotina; <strong>2</strong> = existe, é usado e é revisado. Total máximo: 32 pontos.</p>
+<table class="check"><thead><tr><th>#</th><th>Item</th><th>0 / 1 / 2</th></tr></thead><tbody>
+<tr><td>1</td><td>O takt da área é calculado a partir da demanda real e é conhecido pela equipe.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>2</td><td>Os tempos de ciclo dos postos são medidos e comparados ao takt.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>3</td><td>Existe trabalho padronizado, seguido nos diferentes turnos.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>4</td><td>O fluxo de valor da família-piloto foi mapeado (estado atual e futuro).</td><td>☐ ☐ ☐</td></tr>
+<tr><td>5</td><td>Há 5S implantado e auditado nos postos e no supermercado.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>6</td><td>A disponibilidade dos equipamentos do gargalo é medida e há plano de manutenção em dia.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>7</td><td>Defeitos são detectados no posto onde ocorrem, com regra clara de parada e sinalização.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>8</td><td>Os tempos de troca estão medidos, com atividades internas e externas separadas.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>9</td><td>A demanda é nivelada, em volume e em mix, para a área-piloto.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>10</td><td>Os estoques entre processos têm endereço, limite máximo e dono.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>11</td><td>O ciclo de reposição de cada item do circuito foi medido (espera, produção, transporte).</td><td>☐ ☐ ☐</td></tr>
+<tr><td>12</td><td>O número de cartões é calculado e recalculado quando o ciclo ou a demanda mudam.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>13</td><td>Os itens críticos foram classificados e têm estoque de segurança decidido, com dono e revisão.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>14</td><td>Fornecedores críticos têm prazo e qualidade medidos e acordos de reposição.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>15</td><td>Há gestão à vista do circuito: faixas do supermercado, quadro de pitch e andon.</td><td>☐ ☐ ☐</td></tr>
+<tr><td>16</td><td>A equipe é multifuncional, treinada e participa dos Kaizen de redução de cartões e de trocas.</td><td>☐ ☐ ☐</td></tr>
+</tbody></table>
+<table><thead><tr><th>Pontuação</th><th>Nível</th><th>Leitura</th></tr></thead><tbody>
+<tr><td>0–10</td><td>1 — Inicial</td><td>Não comece pelo kanban. Priorize 5S, trabalho padronizado, medição do takt e dos ciclos.</td></tr>
+<tr><td>11–20</td><td>2 — Em estruturação</td><td>Há partes funcionando. Priorize estabilidade do gargalo, SMED e mapeamento do fluxo de valor.</td></tr>
+<tr><td>21–27</td><td>3 — Pronto para o piloto</td><td>Avance para o supermercado e o kanban em uma família de itens.</td></tr>
+<tr><td>28–32</td><td>4 — Sistema vivo</td><td>Foque em reduzir cartões e trocas, em nivelar e em replicar o método.</td></tr>
+</tbody></table>
+<h3>Modelo 1 — Ficha do cartão kanban</h3>
+<table><tr><th style="width:30%">Campo</th><th>Preenchimento</th></tr>
+<tr><td>Item (código e descrição)</td><td></td></tr>
+<tr><td>Tipo de cartão (retirada ou produção)</td><td></td></tr>
+<tr><td>Processo fornecedor e endereço de origem</td><td></td></tr>
+<tr><td>Processo cliente e endereço de destino</td><td></td></tr>
+<tr><td>Quantidade por recipiente</td><td></td></tr>
+<tr><td>Tipo e identificação do recipiente</td><td></td></tr>
+<tr><td>Número do cartão (n de N)</td><td></td></tr>
+<tr><td>Regra de reação (se o cartão não retornar)</td><td></td></tr>
+</table>
+<h3>Modelo 2 — Ficha de dimensionamento do circuito</h3>
+<table><tr><th style="width:30%">Campo</th><th>Preenchimento</th></tr>
+<tr><td>Item e família</td><td></td></tr>
+<tr><td>Demanda diária (D) e minutos de trabalho por dia</td><td></td></tr>
+<tr><td>Espera do cartão (T<sub>w</sub>), em minutos</td><td></td></tr>
+<tr><td>Tempo de processamento do lote de reposição (T<sub>p</sub>), em minutos</td><td></td></tr>
+<tr><td>Tempo de transporte, em minutos</td><td></td></tr>
+<tr><td>Quantidade por recipiente (a)</td><td></td></tr>
+<tr><td>Variável de política (α) e justificativa</td><td></td></tr>
+<tr><td>Número de cartões: y = D × (T<sub>w</sub> + T<sub>p</sub>) × (1 + α) ÷ a, arredondado para cima</td><td></td></tr>
+<tr><td>Estoque máximo do circuito (cartões × a)</td><td></td></tr>
+<tr><td>Data do cálculo e de revisão</td><td></td></tr>
+</table>
+<h3>Modelo 3 — Ficha de risco de abastecimento por item crítico</h3>
+<table><tr><th style="width:30%">Campo</th><th>Preenchimento</th></tr>
+<tr><td>Item, fornecedor e origem</td><td></td></tr>
+<tr><td>Criticidade (linha, cliente, segurança)</td><td></td></tr>
+<tr><td>Fonte única? Existe alternativa aprovada?</td><td></td></tr>
+<tr><td>Lead time médio e desvio observado</td><td></td></tr>
+<tr><td>Variabilidade da demanda (desvio padrão diário)</td><td></td></tr>
+<tr><td>Custo de ruptura (por hora de linha parada ou por dia)</td><td></td></tr>
+<tr><td>Custo de manter (capital, espaço, obsolescência)</td><td></td></tr>
+<tr><td>Decisão (estoque de segurança, segunda fonte, estratégico, outro) e dono</td><td></td></tr>
+<tr><td>Gatilho de reposição e data de revisão</td><td></td></tr>
+</table>
+<h3>Modelo 4 — Quadro de takt e balanceamento</h3>
+<table><thead><tr><th>Posto</th><th>Tempo de ciclo (s)</th><th>Takt (s)</th><th>Folga ou excesso (s)</th><th>Ação</th></tr></thead><tbody>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table>
+</section>
+
+<section class="chapter" id="roteiro"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 12</div><h2>Roteiro de Implantação em 90 Dias numa Área-Piloto</h2>
+<p class="lead">Um roteiro de referência para uma área-piloto. Os prazos são indicativos e dependem do tamanho da área, da estabilidade do processo e do tempo disponível da equipe.</p>
+<table><thead><tr><th>Semanas</th><th>Etapa</th><th>Atividades principais</th><th>Entregável</th></tr></thead><tbody>
+<tr><td>1–2</td><td>Diagnóstico</td><td>Escolher a família-piloto; mapear o fluxo de valor atual (ROTHER; SHOOK, 2003); calcular o takt; aplicar a autoavaliação do capítulo 11; medir estoque e lead time (linha de base).</td><td>Mapa do estado atual e linha de base.</td></tr>
+<tr><td>3–4</td><td>Estabilizar</td><td>5S nos postos e no futuro supermercado; trabalho padronizado; plano para as causas de paradas do gargalo; regra de parada e andon.</td><td>Postos estáveis e padrão documentado.</td></tr>
+<tr><td>5–6</td><td>Desenhar o estado futuro</td><td>Balancear postos pelo takt; definir onde há fluxo contínuo e onde há supermercado; classificar os itens críticos e decidir estoques de segurança (cap. 8).</td><td>Mapa do estado futuro e plano de ação.</td></tr>
+<tr><td>7–8</td><td>SMED e nivelamento</td><td>Medir e reduzir tempos de troca dos processos que alimentam o circuito; definir a sequência nivelada e o pitch.</td><td>Troca reduzida; sequência e quadro de pitch.</td></tr>
+<tr><td>9–10</td><td>Kanban piloto</td><td>Dimensionar cartões; montar o supermercado com endereços e faixas; treinar a equipe; iniciar o circuito.</td><td>Circuito funcionando em uma família.</td></tr>
+<tr><td>11</td><td>Ajustar</td><td>Medir o ciclo de reposição real; recalcular cartões; tratar rupturas e cartões parados; revisar o takt.</td><td>Circuito ajustado e causas tratadas.</td></tr>
+<tr><td>12</td><td>Avaliar e replicar</td><td>Reautoavaliação; comparar antes e depois (lead time, estoque, aderência, rupturas); registrar lições; plano de expansão por ondas.</td><td>Relatório e plano de replicação.</td></tr>
+</tbody></table>
+<div class="callout ok"><strong>Replicação:</strong> replique o <em>método</em> (mapear, calcular, testar, medir), e não o desenho do supermercado. Cada área tem seus ciclos de reposição, seus fornecedores e seus riscos.</div>
+<h3>Onde entra o Lean Six Sigma</h3>
+<p>O Lean Six Sigma ajuda a conduzir o piloto com método e com dados. Uma forma simples de organizar o trabalho é seguir o DMAIC:</p>
+<table><thead><tr><th>Fase</th><th>Aplicação ao piloto</th></tr></thead><tbody>
+<tr><td><strong>Definir</strong></td><td>Escolher a família, o problema (por exemplo, lead time e atrasos) e a meta; mapear o fluxo de valor.</td></tr>
+<tr><td><strong>Medir</strong></td><td>Linha de base de lead time, WIP, aderência ao takt, rupturas e tempos de troca; validar o sistema de medição.</td></tr>
+<tr><td><strong>Analisar</strong></td><td>Gargalos, variação dos tempos de ciclo, causas de paradas (Pareto), variação do lead time de fornecedores.</td></tr>
+<tr><td><strong>Melhorar</strong></td><td>Balanceamento, puxada, SMED, nivelamento e estoques de segurança decididos.</td></tr>
+<tr><td><strong>Controlar</strong></td><td>Padrão, gestão visual, reunião curta, gráfico de processo dos indicadores principais e plano de reação.</td></tr>
+</tbody></table>
+<p>Para aprofundar o rigor estatístico, consulte o e-book <a href="https://jbprocesstech.com.br/ebooks/six-sigma/" target="_blank" rel="noopener">Six Sigma</a>; para integrar o JIT com qualidade total e manutenção, o e-book <a href="https://jbprocesstech.com.br/ebooks/excelencia-operacional-integrada/" target="_blank" rel="noopener">Excelência Operacional Integrada</a>.</p>
+</section>
+
+<section class="chapter" id="mapa"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 13 • Síntese Visual</div><h2>Mapa Mental Executivo do Just-in-Time</h2>
+<p class="lead">Uma visão única para revisar o sistema: da demanda à proteção do risco.</p>
+<div class="visual"><div class="visual-title">Figura 8 — Mapa Mental Executivo</div>
+<svg viewBox="0 0 1200 720" role="img" aria-label="Mapa mental do Just-in-Time"><g font-family="Arial" text-anchor="middle"><g stroke="#9BB7C6" stroke-width="3" fill="none"><path d="M600 285C600 200 600 170 600 128"/><path d="M715 310C830 250 890 225 960 200"/><path d="M725 410C840 470 900 505 970 540"/><path d="M600 440C600 520 600 560 600 600"/><path d="M475 410C360 470 300 505 230 540"/><path d="M485 310C370 250 310 225 240 200"/></g><ellipse cx="600" cy="360" rx="145" ry="85" fill="#0B7974"/><text x="600" y="355" fill="#FFFFFF" font-size="32" font-weight="700" text-anchor="middle" >JUST-IN-TIME</text><text x="600" y="388" fill="#D7F4F0" font-size="16" font-weight="400" text-anchor="middle" >só o necessário • quando • quanto</text><rect x="455" y="30" width="290" height="100" rx="20" fill="#E8F7F5"/><text x="600.0" y="66" fill="#071A2B" font-size="21" font-weight="700" text-anchor="middle" >DEMANDA</text><text x="600.0" y="92" fill="#55667A" font-size="15" font-weight="400" text-anchor="middle" >takt time • mix</text><text x="600.0" y="114" fill="#55667A" font-size="15" font-weight="400" text-anchor="middle" >pitch</text><rect x="850" y="150" width="300" height="100" rx="20" fill="#EEF4F8"/><text x="1000.0" y="186" fill="#071A2B" font-size="21" font-weight="700" text-anchor="middle" >FLUXO</text><text x="1000.0" y="212" fill="#55667A" font-size="15" font-weight="400" text-anchor="middle" >contínuo • células</text><text x="1000.0" y="234" fill="#55667A" font-size="15" font-weight="400" text-anchor="middle" >balanceamento</text><rect x="850" y="500" width="300" height="100" rx="20" fill="#EEF4F8"/><text x="1000.0" y="536" fill="#071A2B" font-size="21" font-weight="700" text-anchor="middle" >PUXADA</text><text x="1000.0" y="562" fill="#55667A" font-size="15" font-weight="400" text-anchor="middle" >kanban • supermercado</text><text x="1000.0" y="584" fill="#55667A" font-size="15" font-weight="400" text-anchor="middle" >retirada e produção</text><rect x="455" y="590" width="290" height="100" rx="20" fill="#E8F7F5"/><text x="600.0" y="626" fill="#071A2B" font-size="21" font-weight="700" text-anchor="middle" >NIVELAMENTO</text><text x="600.0" y="652" fill="#55667A" font-size="15" font-weight="400" text-anchor="middle" >heijunka • SMED</text><text x="600.0" y="674" fill="#55667A" font-size="15" font-weight="400" text-anchor="middle" >lotes pequenos</text><rect x="50" y="500" width="300" height="100" rx="20" fill="#EEF4F8"/><text x="200.0" y="536" fill="#071A2B" font-size="21" font-weight="700" text-anchor="middle" >BASE</text><text x="200.0" y="562" fill="#55667A" font-size="15" font-weight="400" text-anchor="middle" >5S • TPM • padrão</text><text x="200.0" y="584" fill="#55667A" font-size="15" font-weight="400" text-anchor="middle" >jidoka • pessoas</text><rect x="50" y="150" width="300" height="100" rx="20" fill="#FFF1CF"/><text x="200.0" y="186" fill="#071A2B" font-size="21" font-weight="700" text-anchor="middle" >RISCO</text><text x="200.0" y="212" fill="#55667A" font-size="15" font-weight="400" text-anchor="middle" >fonte única • lead time</text><text x="200.0" y="234" fill="#55667A" font-size="15" font-weight="400" text-anchor="middle" >estoque de segurança</text></g></svg>
+</div>
+<p>Leia o mapa no sentido do relógio, a partir de <strong>Demanda</strong>: o takt e o mix definem o ritmo; o <strong>fluxo</strong> (células e balanceamento) o acompanha; a <strong>puxada</strong> (kanban e supermercado) cobre onde o fluxo é interrompido; o <strong>nivelamento</strong> (heijunka e SMED) suaviza e viabiliza lotes pequenos; a <strong>base</strong> (5S, TPM, trabalho padronizado, jidoka e pessoas) sustenta tudo; e o <strong>risco</strong> (fonte única, lead time, estoque de segurança) lembra que cada redução de folga é uma decisão.</p>
+</section>
+
+<section class="chapter" id="mensagens"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Capítulo 14</div><h2>Mensagens-chave do Autor</h2>
+<p class="lead">Sínteses editoriais da JB Process &amp; Tech para aplicação prática. Não são citações atribuídas aos autores clássicos.</p>
+<div class="message-grid">
+<div class="message-card"><span>01</span><strong>O ritmo é do cliente.</strong><p>Calcule o takt, comunique-o e recalcule quando a demanda mudar.</p></div>
+<div class="message-card"><span>02</span><strong>Estoque é sintoma.</strong><p>Antes de cortá-lo, descubra o que ele esconde e o que protege.</p></div>
+<div class="message-card"><span>03</span><strong>Estabilize antes de enxugar.</strong><p>Sem 5S, padrão, manutenção e qualidade na fonte, o sistema puxado para.</p></div>
+<div class="message-card"><span>04</span><strong>Puxar é limitar.</strong><p>O valor do kanban está no limite de estoque e no sinal de consumo.</p></div>
+<div class="message-card"><span>05</span><strong>Calcule e recalcule os cartões.</strong><p>O número muda com o ciclo de reposição e com a demanda.</p></div>
+<div class="message-card"><span>06</span><strong>O ciclo de reposição manda no estoque.</strong><p>Para reduzir estoque, reduza espera, troca e transporte.</p></div>
+<div class="message-card"><span>07</span><strong>Nivele para poder puxar.</strong><p>Picos de demanda desorganizam supermercados e fornecedores.</p></div>
+<div class="message-card"><span>08</span><strong>Troca rápida é liberdade.</strong><p>Quem troca rápido pode fazer lotes pequenos e atender a variedade.</p></div>
+<div class="message-card"><span>09</span><strong>Estoque de segurança é decisão.</strong><p>Com tamanho calculado, dono, gatilho e revisão, e não por hábito nem por proibição.</p></div>
+<div class="message-card"><span>10</span><strong>O desvio do prazo pesa mais que a média.</strong><p>Meça a variação do lead time antes de discutir dias de estoque.</p></div>
+</div>
+</section>
+
+<section class="chapter" id="exercicios"><a class="back-toc" href="#sumario">↑ Sumário</a><div class="kicker">Capítulo 15</div><h2>Exercícios de Fixação</h2><p class="lead">Os exercícios cobrem takt, balanceamento, kanban, SMED, Lei de Little, nivelamento e estoque de segurança. Resolva antes de consultar o gabarito do capítulo seguinte. Todos os dados são fictícios.</p>
+<div class="exercise"><b class="n">Exercício 1 — Takt.</b> Uma linha trabalha em dois turnos, com 450 min líquidos de produção por turno. O cliente demanda 600 unidades por dia. Calcule o takt time em segundos.</div>
+<div class="exercise"><b class="n">Exercício 2 — Balanceamento.</b> Com o takt do exercício 1, uma célula tem quatro postos com ciclos de 85, 92, 78 e 75 s. (a) Algum posto está acima do takt? (b) Qual é o número mínimo de operadores? (c) Qual é a eficiência de balanceamento com esse número?</div>
+<div class="exercise"><b class="n">Exercício 3 — Kanban.</b> Um item tem demanda de 300 un/h; o ciclo de reposição (espera mais processamento mais transporte) é de 45 min; o recipiente comporta 25 un; a política é α = 0,20. Calcule o número de cartões e o estoque máximo do circuito. Qual seria o número de cartões se o ciclo caísse para 30 min?</div>
+<div class="exercise"><b class="n">Exercício 4 — SMED.</b> Uma troca leva 55 min, todos com a máquina parada. Estima-se que 20 min são atividades externas. Depois de externalizá-las, melhorias reduzem em 40% o tempo interno restante. Qual é o novo tempo de parada e a redução percentual? Está dentro da meta do SMED?</div>
+<div class="exercise"><b class="n">Exercício 5 — Lei de Little.</b> Um fluxo tem 1.200 unidades em processo e entrega 400 un/dia. Calcule o lead time. Se o WIP cair para 600 unidades, com a mesma taxa de saída, qual será o novo lead time?</div>
+<div class="exercise"><b class="n">Exercício 6 — Heijunka.</b> A demanda diária é de 60 unidades da variante A, 30 da B e 10 da C. Proponha uma sequência nivelada de 10 unidades e diga quantas vezes ela se repete por dia.</div>
+<div class="exercise"><b class="n">Exercício 7 — Estoque de segurança.</b> Um item tem demanda média de 100 un/dia, com desvio padrão diário de 25 un, e lead time de 9 dias. Para um nível de serviço de 95% (z = 1,645): (a) calcule o estoque de segurança com lead time constante; (b) recalcule supondo que o lead time varie, com desvio de 2 dias.</div>
+<div class="exercise"><b class="n">Exercício 8 — Decisão de gestão.</b> A diretoria determina reduzir os estoques da fábrica em 50% em 60 dias, sem outras instruções. Liste, em tópicos, as perguntas que você faria antes de executar e as salvaguardas que proporia.</div></section>
+
+<section class="chapter" id="gabarito"><a class="back-toc" href="#sumario">↑ Sumário</a><div class="kicker">Capítulo 16</div><h2>Gabarito Comentado</h2><p class="lead">Respostas conferidas por script quando há cálculo.</p>
+<div class="answer"><b>1. Takt.</b> Tempo disponível = 2 × 450 = 900 min = 54.000 s. Takt = 54.000 ÷ 600 = <strong>90 s</strong>.</div>
+<div class="answer"><b>2. Balanceamento.</b> (a) Sim: o posto de 92 s passa do takt de 90 s e limita a célula; é preciso redistribuir pelo menos 2 s para outro posto. (b) Soma = 85 + 92 + 78 + 75 = 330 s; 330 ÷ 90 = 3,67, ou seja, <strong>4 operadores</strong>. (c) Eficiência = 330 ÷ (4 × 90) = <strong>91,7%</strong>.</div>
+<div class="answer"><b>3. Kanban.</b> Demanda durante o ciclo = 300 × (45 ÷ 60) = 225 un. Com folga: 225 × 1,20 = 270 un. Cartões = 270 ÷ 25 = 10,8, ou seja, <strong>11 cartões</strong>; estoque máximo = 11 × 25 = <strong>275 un</strong>. Com ciclo de 30 min: 150 × 1,20 = 180; 180 ÷ 25 = 7,2, ou seja, <strong>8 cartões</strong> (200 un). Reduzir o ciclo diminui o estoque do circuito sem mexer na política.</div>
+<div class="answer"><b>4. SMED.</b> Tempo interno após externalizar = 55 − 20 = 35 min. Com a melhoria de 40%: 35 × 0,60 = <strong>21 min</strong>. Redução = (55 − 21) ÷ 55 = <strong>61,8%</strong>. Ainda está acima da meta de menos de 10 min; é a base para a próxima rodada de melhoria.</div>
+<div class="answer"><b>5. Lei de Little.</b> Lead time = 1.200 ÷ 400 = <strong>3 dias</strong>. Com WIP de 600: 600 ÷ 400 = <strong>1,5 dia</strong>. A redução de WIP, com a mesma taxa de saída, reduz o lead time proporcionalmente.</div>
+<div class="answer"><b>6. Heijunka.</b> A proporção é 6 : 3 : 1. Uma sequência possível: A B A A B A C A B A (6 A, 3 B e 1 C). Com 100 unidades por dia, ela se repete <strong>10 vezes</strong>. Outras sequências também são válidas, desde que respeitem a proporção e evitem blocos longos de uma variante.</div>
+<div class="answer"><b>7. Estoque de segurança.</b> (a) SS = 1,645 × 25 × √9 = 1,645 × 25 × 3 = 123,4, ou seja, <strong>124 un</strong>. (b) SS = 1,645 × √(9 × 25² + 100² × 2²) = 1,645 × √(5.625 + 40.000) = 1,645 × 213,6 = 351,4, ou seja, <strong>352 un</strong>. A variação do lead time multiplica o estoque necessário por cerca de 2,8; reduzi-la costuma valer mais que discutir dias de estoque.</div>
+<div class="answer"><b>8. Decisão de gestão.</b> Perguntas úteis: quais estoques (matéria-prima, em processo, acabado) e quais itens; quais são críticos e de fonte única; qual é o lead time e o desvio de cada fornecedor; quais problemas o estoque está escondendo hoje; quem é o dono de cada estoque; qual é o custo de uma parada de linha. Salvaguardas: reduzir por família-piloto, e não na planta inteira; estabilizar antes de reduzir; manter estoque de segurança decidido para itens críticos; medir lead time, rupturas e OTIF junto com o estoque; revisar a meta de 60 dias se as rupturas aumentarem. Meta de redução sem método tende a produzir ruptura.</div></section>
+
+<section id="glossario">
+<div class="kicker">Glossário</div><h2>Termos Essenciais</h2>
+<div class="glossary">
+<div class="term"><b>Just-in-Time (JIT)</b><br>Produzir e entregar apenas o que é necessário, quando é necessário e na quantidade necessária.</div>
+<div class="term"><b>TPS</b><br>Sistema Toyota de Produção, sustentado pelos pilares Just-in-Time e jidoka.</div>
+<div class="term"><b>Jidoka</b><br>Automação com toque humano: detectar a anormalidade e parar para impedir que o defeito siga adiante.</div>
+<div class="term"><b>Andon</b><br>Quadro ou sinal que avisa a anormalidade e chama a resposta.</div>
+<div class="term"><b>Poka-yoke</b><br>Dispositivo ou método que previne ou detecta o erro no ponto em que ele ocorre.</div>
+<div class="term"><b>Takt time</b><br>Tempo de produção disponível dividido pela demanda do cliente; o ritmo de que o processo precisa.</div>
+<div class="term"><b>Tempo de ciclo</b><br>Tempo que um posto leva para completar o seu trabalho em uma unidade.</div>
+<div class="term"><b>Lead time</b><br>Tempo total de atravessamento do material ou do pedido pelo processo.</div>
+<div class="term"><b>WIP</b><br>Work in Process: estoque em processo.</div>
+<div class="term"><b>Lei de Little</b><br>Em regime estável, WIP = taxa de saída × tempo de atravessamento.</div>
+<div class="term"><b>Fluxo contínuo</b><br>Peças que avançam de posto em posto sem parar entre eles, uma a uma ou em pequenos lotes.</div>
+<div class="term"><b>Produção puxada</b><br>Produção autorizada pelo consumo do processo posterior, e não por um programa.</div>
+<div class="term"><b>Produção empurrada</b><br>Produção realizada conforme um programa, empurrando o material ao processo seguinte.</div>
+<div class="term"><b>Kanban</b><br>Sinal (cartão físico ou eletrônico) que autoriza a retirada ou a produção de uma quantidade definida.</div>
+<div class="term"><b>Supermercado</b><br>Local de estoque padrão, com endereço e limite, que abastece o processo posterior.</div>
+<div class="term"><b>FIFO</b><br>Primeiro a entrar, primeiro a sair; também designa uma fila com limite entre dois processos.</div>
+<div class="term"><b>Pitch</b><br>Intervalo de conferência do ritmo: takt multiplicado pela quantidade da embalagem ou lote de movimentação.</div>
+<div class="term"><b>Heijunka</b><br>Nivelamento da produção em volume e em variedade ao longo do tempo.</div>
+<div class="term"><b>Muda, mura e muri</b><br>Desperdício, irregularidade e sobrecarga, as três formas de perda.</div>
+<div class="term"><b>SMED</b><br>Single-Minute Exchange of Die: troca rápida de ferramentas, com meta de menos de 10 minutos.</div>
+<div class="term"><b>Preparação interna e externa</b><br>Atividades de troca feitas com a máquina parada e com a máquina em operação, respectivamente.</div>
+<div class="term"><b>Estoque de segurança</b><br>Estoque mantido para absorver variações de demanda e de prazo de reposição.</div>
+<div class="term"><b>Nível de serviço</b><br>Probabilidade de atender a demanda sem ruptura durante o ciclo de reposição.</div>
+<div class="term"><b>Variável de política (α)</b><br>Folga deliberada na fórmula do kanban, definida pelo julgamento da liderança.</div>
+<div class="term"><b>Milk run</b><br>Rota padrão de abastecimento, com horários e quantidades definidos.</div>
+<div class="term"><b>Gemba</b><br>O local onde o trabalho acontece.</div>
+<div class="term"><b>Kaizen</b><br>Melhoria contínua, feita por todos, em pequenos passos.</div>
+<div class="term"><b>Balanceamento</b><br>Distribuição do trabalho entre os postos de modo que os ciclos fiquem abaixo do takt.</div>
+<div class="term"><b>VSM</b><br>Mapeamento do fluxo de valor: desenho do fluxo de material e de informação do pedido à entrega.</div>
+<div class="term"><b>OEE</b><br>Overall Equipment Effectiveness: disponibilidade × performance × qualidade.</div>
+<div class="term"><b>TPM</b><br>Manutenção produtiva total: manutenção feita com a participação de operação e manutenção.</div>
+<div class="term"><b>DMAIC</b><br>Definir, Medir, Analisar, Melhorar e Controlar: o ciclo de melhoria do Lean Six Sigma.</div>
+<div class="term"><b>Fonte única</b><br>Item fornecido por um só fornecedor, sem alternativa aprovada.</div>
+</div>
+</section>
+
+<section id="referencias">
+<div class="kicker">Referências</div><h2>Bibliografia e Fontes de Aprofundamento</h2>
+<p class="lead">Páginas on-line sem data de publicação aparecem como “s.d.”; os endereços foram acessados em 6 dez. 2026.</p>
+<h3>Obras fundamentais</h3><ol class="refs">
+<li><b>OHNO, Taiichi.</b> <em>O Sistema Toyota de Produção: além da produção em larga escala.</em> Tradução de Cristina Schumacher. Porto Alegre: Bookman, 1997. (Original: <em>Toyota seisan hoshiki</em>. Tóquio: Diamond, 1978.)</li>
+<li><b>SHINGO, Shigeo.</b> <em>O Sistema Toyota de Produção do ponto de vista da engenharia de produção.</em> Porto Alegre: Bookman, 1996.</li>
+<li><b>SHINGO, Shigeo.</b> <em>Sistema de Troca Rápida de Ferramenta: uma revolução nos sistemas produtivos.</em> Porto Alegre: Bookman, 2000.</li>
+<li><b>MONDEN, Yasuhiro.</b> <em>Toyota Production System: An Integrated Approach to Just-In-Time.</em> 4. ed. Boca Raton: CRC Press, 2011.</li>
+<li><b>SUGIMORI, Y.; KUSUNOKI, K.; CHO, F.; UCHIKAWA, S.</b> Toyota production system and Kanban system: materialization of just-in-time and respect-for-human system. <em>International Journal of Production Research</em>, v. 15, n. 6, p. 553–564, 1977. <a href="https://doi.org/10.1080/00207547708943149" target="_blank" rel="noopener">DOI</a>.</li>
+<li><b>WOMACK, James P.; JONES, Daniel T.</b> <em>A mentalidade enxuta nas empresas: elimine o desperdício e crie riqueza.</em> Rio de Janeiro: Elsevier, 2004. (Original: <em>Lean Thinking: Banish Waste and Create Wealth in Your Corporation</em>. Nova York: Simon &amp; Schuster, 1996.)</li>
+<li><b>ROTHER, Mike; SHOOK, John.</b> <em>Aprendendo a enxergar: mapeando o fluxo de valor para agregar valor e eliminar o desperdício.</em> São Paulo: Lean Institute Brasil, 2003.</li>
+<li><b>LIKER, Jeffrey K.</b> <em>O Modelo Toyota: 14 princípios de gestão do maior fabricante do mundo.</em> Porto Alegre: Bookman, 2005.</li>
+<li><b>LITTLE, John D. C.</b> A Proof for the Queuing Formula: L = λW. <em>Operations Research</em>, v. 9, n. 3, p. 383–387, 1961.</li>
+<li><b>SILVER, Edward A.; PYKE, David F.; THOMAS, Douglas J.</b> <em>Inventory and Production Management in Supply Chains.</em> 4. ed. Boca Raton: CRC Press, 2017.</li>
+<li><b>NISHIGUCHI, Toshihiro; BEAUDET, Alexandre.</b> The Toyota Group and the Aisin Fire. <em>MIT Sloan Management Review</em>, v. 40, n. 1, p. 49–59, 1998. <a href="https://sloanreview.mit.edu/article/the-toyota-group-and-the-aisin-fire/" target="_blank" rel="noopener">Fonte</a>.</li>
+</ol>
+<h3>Fontes institucionais e documentação</h3><ol class="refs">
+<li><b>TOYOTA MOTOR CORPORATION.</b> <em>Toyota Production System.</em> Toyota Global, s.d. <a href="https://www.toyota-global.com/company/vision_philosophy/toyota_production_system/" target="_blank" rel="noopener">Fonte</a>.</li>
+<li><b>LEAN ENTERPRISE INSTITUTE.</b> Lean Lexicon: Seven Wastes. s.d.a. <a href="https://www.lean.org/lexicon-terms/seven-wastes/" target="_blank" rel="noopener">Fonte</a>.</li>
+<li><b>LEAN ENTERPRISE INSTITUTE.</b> Lean Lexicon: Takt Time. s.d.b. <a href="https://www.lean.org/lexicon-terms/takt-time/" target="_blank" rel="noopener">Fonte</a>.</li>
+<li><b>LEAN ENTERPRISE INSTITUTE.</b> Lean Lexicon: Supermarket. s.d.c. <a href="https://www.lean.org/lexicon-terms/supermarket/" target="_blank" rel="noopener">Fonte</a>.</li>
+<li><b>SHOOK, John.</b> Thinking About Buffers and Production Systems (Birth of Lean, Chapter IV: “The Evolution of Buffers at Toyota”, Kaneyoshi Kusunoki). Lean Enterprise Institute, 14 abr. 2009. <a href="https://www.lean.org/the-lean-post/articles/thinking-about-buffers-and-production-systems-birth-of-lean-chapter-iv-the-evolution-of-buffers-at-toyota-kaneyoshi-kusunoki/" target="_blank" rel="noopener">Fonte</a>.</li>
+</ol>
+<h3>Legislação</h3><ol class="refs">
+<li><b>BRASIL. Ministério do Trabalho e Emprego.</b> <em>Norma Regulamentadora nº 11 (NR-11): Transporte, Movimentação, Armazenagem e Manuseio de Materiais.</em> Consulte a versão vigente. <a href="https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-11-nr-11" target="_blank" rel="noopener">Fonte</a>.</li>
+</ol>
+<div class="reference-note"><b>Nota de integridade:</b> este e-book usa síntese e interpretação próprias. O único caso real citado é o incêndio da Aisin em 1997 (capítulo 8), documentado em artigo publicado e descrito apenas com os fatos ali relatados. Os dados do caso integrado, dos exemplos numéricos e dos exercícios são identificados como <strong>fictícios ou ilustrativos</strong> e foram conferidos por script; não representam empresa, cliente ou item real e não são estatísticas de mercado. As fórmulas de estoque de segurança são modelos que dependem de premissas; verifique-as com dados reais antes de adotá-las. A norma foi indicada pelo título; consulte sempre o texto integral na versão vigente.</div>
+</section>
+
+
+<section class="chapter" id="autor"><a class="back-toc" href="#sumario">↑ Sumário</a>
+<div class="kicker">Sobre o autor</div><h2>Quem escreveu este e-book</h2>
+<div class="grid2">
+<div class="card soft"><p style="font-size:22px;font-weight:900;color:var(--navy);margin-bottom:4px">Bruno Hipólito</p><p class="small" style="margin-top:0">Fundador da JB Process &amp; Tech • Master Black Belt em Lean Six Sigma</p><p><strong>Bruno Hipólito</strong> é fundador da JB Process &amp; Tech, consultoria em Lean Six Sigma, melhoria contínua, treinamentos, engenharia de processos e soluções digitais com dados e inteligência artificial.</p><p>Atua como Coordenador de Engenharia de Processo na indústria e soma mais de vinte anos de trajetória na indústria, da operação de produção ao controle de qualidade, P&amp;D e engenharia de processos.</p><p>É Master Black Belt em Lean Six Sigma e concluiu a Formação de Líderes Kaizen (Grupo Voitto, 2021). É bacharel em Química (FAI) e em Engenharia de Produção (UniCesumar), especialista em Biotecnologia (UEM) e pós-graduado em Ciência de Dados e Big Data Analytics (FAMEESP).</p><p>É autor do livro <em>Gestão de Indicadores — Da teoria à prática: KPIs, metas e desempenho</em>.</p></div>
+<div class="card"><h4>JB Process &amp; Tech</h4><p>Engenharia de Processos • Excelência Operacional • Lean Six Sigma • Dados &amp; BI • Tecnologia &amp; IA.</p><p>Outros e-books da coleção Knowledge Series: <a href="https://jbprocesstech.com.br/ebooks/5s/" target="_blank" rel="noopener">5S</a>, <a href="https://jbprocesstech.com.br/ebooks/lean-manufacturing/" target="_blank" rel="noopener">Lean Manufacturing</a>, <a href="https://jbprocesstech.com.br/ebooks/six-sigma/" target="_blank" rel="noopener">Six Sigma</a>, <a href="https://jbprocesstech.com.br/ebooks/kaizen/" target="_blank" rel="noopener">Kaizen</a>, <a href="https://jbprocesstech.com.br/ebooks/kpis/" target="_blank" rel="noopener">KPIs</a> e <a href="https://jbprocesstech.com.br/ebooks/excelencia-operacional-integrada/" target="_blank" rel="noopener">Excelência Operacional Integrada</a>.</p><p><a href="https://jbprocesstech.com.br/" target="_blank" rel="noopener">jbprocesstech.com.br</a></p></div>
+</div>
+</section>
+<section id="contato">
+<div class="cta">
+<div class="kicker" style="color:#9FE3DE">Próximo passo</div>
+<h2>Sincronize a sua operação com a demanda, sem expô-la a riscos desnecessários</h2>
+<p>A JB Process &amp; Tech apoia indústrias com <strong>diagnóstico e consultoria</strong>: mapeamento do fluxo de valor, cálculo de takt e balanceamento, desenho de supermercados e kanban, SMED, nivelamento da produção, estabilização com 5S e TPM, análise de risco de abastecimento e roteiro de implantação em áreas-piloto, com método Lean Six Sigma. Também oferece <strong>treinamentos</strong> in company em Lean Manufacturing, Just-in-Time, Kaizen e gestão de indicadores, aplicados às áreas da sua empresa.</p>
+<a class="btn" href="https://wa.me/5518996328579?text=Ol%C3%A1%21%20Li%20o%20e-book%20Just-in-Time%20da%20JB%20Process%20%26%20Tech%20e%20gostaria%20de%20solicitar%20um%20diagn%C3%B3stico." target="_blank" rel="noopener">Solicitar diagnóstico pelo WhatsApp</a>
+<a class="btn" href="https://wa.me/5518996328579?text=Ol%C3%A1%21%20Li%20o%20e-book%20Just-in-Time%20da%20JB%20Process%20%26%20Tech%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20treinamentos." target="_blank" rel="noopener">Treinamentos para minha equipe</a>
+<a class="btn" href="https://jbprocesstech.com.br/#contato" target="_blank" rel="noopener">Contato pelo site</a>
+<p class="small" style="color:#D6E6EE;margin-top:14px">WhatsApp e telefone: (18) 99632-8579 • jbprocesstech.com.br</p>
+</div>
+</section>
+</main>
+<footer class="footer">
+<strong>JB Process &amp; Tech</strong><br>
+Excelência Operacional • Lean Six Sigma • Engenharia • Data Analytics • Transformação Digital<br><br>
+E-book técnico • Knowledge Series • 1ª edição • 06/12/2026 • Autor: Bruno Hipólito<br>© 2026 JB Process &amp; Tech. Todos os direitos reservados. Uso pessoal; proibida a reprodução, total ou parcial, sem autorização.
+<br><a href="https://jbprocesstech.com.br/politica-de-privacidade/">Política de Privacidade</a>
+</footer>
+</body>
+</html>
