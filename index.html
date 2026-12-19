@@ -265,11 +265,16 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,15,.8
 .content-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
 .ebook-grid{grid-template-columns:repeat(3,1fr)}
 @media(min-width:901px){.ebook-grid>.content-card:last-child:nth-child(3n+1){grid-column:2}}
-.book-feature{display:grid;grid-template-columns:minmax(280px,.82fr) 1.18fr;gap:2.2rem;align-items:center;background:linear-gradient(135deg,rgba(0,229,160,.07),rgba(0,196,255,.035) 48%,rgba(91,110,245,.06));border:1px solid rgba(0,229,160,.22);border-radius:22px;padding:clamp(1.2rem,3vw,2.2rem);margin-bottom:2.4rem;overflow:hidden;position:relative}
+.books-stack{display:grid;gap:1.5rem;margin-bottom:2.4rem}
+.book-feature{display:grid;grid-template-columns:minmax(240px,.78fr) 1.22fr;gap:2.2rem;align-items:center;background:linear-gradient(135deg,rgba(0,229,160,.07),rgba(0,196,255,.035) 48%,rgba(91,110,245,.06));border:1px solid rgba(0,229,160,.22);border-radius:22px;padding:clamp(1.2rem,3vw,2.2rem);overflow:hidden;position:relative}
 .book-feature::before{content:'';position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--accent1),var(--accent4),var(--accent2))}
-.book-cover{background:#070b12;border:1px solid rgba(0,229,160,.18);border-radius:18px;overflow:hidden;box-shadow:0 28px 65px rgba(0,0,0,.42),0 0 44px rgba(0,229,160,.07);width:min(100%,360px);max-width:none;margin:0 auto;position:relative;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.book-feature-soon{background:linear-gradient(135deg,rgba(0,196,255,.08),rgba(0,229,160,.03) 48%,rgba(91,110,245,.06));border-color:rgba(0,196,255,.28)}
+.book-feature-soon::before{background:linear-gradient(180deg,var(--accent4),var(--accent1),var(--accent2))}
+.book-cover{background:#070b12;border:1px solid rgba(0,229,160,.18);border-radius:18px;overflow:hidden;box-shadow:0 28px 65px rgba(0,0,0,.42),0 0 44px rgba(0,229,160,.07);width:min(100%,340px);max-width:none;margin:0 auto;position:relative;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.book-feature-soon .book-cover{border-color:rgba(0,196,255,.24);box-shadow:0 28px 65px rgba(0,0,0,.42),0 0 44px rgba(0,196,255,.08)}
 .book-cover img{display:block;width:100%;height:auto;object-fit:contain;image-rendering:auto;backface-visibility:hidden}
 .book-cover:hover{transform:translateY(-4px);border-color:rgba(0,229,160,.32);box-shadow:0 34px 78px rgba(0,0,0,.5),0 0 52px rgba(0,229,160,.10)}
+.book-feature-soon .book-cover:hover{border-color:rgba(0,196,255,.4);box-shadow:0 34px 78px rgba(0,0,0,.5),0 0 52px rgba(0,196,255,.12)}
 .book-cover-inner{aspect-ratio:5/7;padding:1.55rem 1.35rem;display:flex;flex-direction:column;position:relative;overflow:hidden;background:
 linear-gradient(180deg,rgba(0,196,255,.08),transparent 28%),
 radial-gradient(circle at 85% 14%,rgba(0,229,160,.16),transparent 26%),
@@ -285,19 +290,29 @@ linear-gradient(145deg,#07111c,#0a1726 56%,#07101a)}
 .book-chart i{position:absolute;left:3%;right:2%;bottom:18%;height:2px;background:linear-gradient(90deg,var(--text),var(--accent1));transform:rotate(-25deg);transform-origin:left center;box-shadow:0 0 9px rgba(0,229,160,.45)}
 .book-chart i::after{content:'↗';position:absolute;right:-8px;top:-14px;color:var(--accent1);font-style:normal;font-size:1.2rem;transform:rotate(25deg)}
 .book-cover-author{position:absolute;left:1.35rem;bottom:1.45rem;z-index:2;font-family:'Syne',sans-serif;font-size:.8rem;color:var(--text)}
-.book-kicker{display:inline-flex;align-items:center;gap:.45rem;color:var(--accent1);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:.7rem}
-.book-kicker::before{content:'';width:18px;height:1px;background:var(--accent1)}
-.book-copy h3{font-family:'Syne',sans-serif;font-size:clamp(1.65rem,3vw,2.5rem);line-height:1.05;letter-spacing:-.035em;margin-bottom:.45rem}
-.book-subtitle{color:var(--accent4);font-weight:600;font-size:1.03rem;margin-bottom:1rem}
+.book-kicker{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.45rem;color:var(--accent1);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:.7rem;line-height:1.45}
+.book-kicker::before{content:'';width:18px;height:1px;background:var(--accent1);flex:0 0 auto}
+.book-feature-soon .book-kicker{color:var(--accent4)}
+.book-feature-soon .book-kicker::before{background:var(--accent4)}
+.book-status{display:inline-flex;align-items:center;gap:.4rem;margin:0 0 .85rem;padding:.32rem .7rem;border-radius:999px;border:1px solid rgba(0,196,255,.38);background:rgba(0,196,255,.1);color:#9aeeff;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.4}
+.book-copy h3{font-family:'Syne',sans-serif;font-size:clamp(1.45rem,2.6vw,2.25rem);line-height:1.08;letter-spacing:-.035em;margin-bottom:.45rem;overflow-wrap:break-word}
+.book-subtitle{color:var(--accent4);font-weight:600;font-size:1.03rem;margin-bottom:1rem;line-height:1.4}
 .book-copy>p{color:var(--muted);font-size:.92rem;line-height:1.78;max-width:660px}
+.book-copy>p+p{margin-top:.75rem}
+.book-diff{color:var(--muted);font-size:.86rem;line-height:1.7;max-width:660px}
+.book-diff a{color:var(--accent1);text-decoration:underline;text-underline-offset:2px}
 .book-benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin:1.25rem 0 1.45rem}
-.book-benefit{background:rgba(18,18,26,.72);border:1px solid var(--border);border-radius:11px;padding:.85rem .95rem;font-size:.78rem;color:var(--muted)}
+.book-benefit{background:rgba(18,18,26,.72);border:1px solid var(--border);border-radius:11px;padding:.85rem .95rem;font-size:.78rem;color:var(--muted);line-height:1.5}
 .book-benefit strong{display:block;color:var(--text);font-family:'Syne',sans-serif;font-size:.8rem;margin-bottom:.15rem}
 .book-actions{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
-.book-note{font-size:.72rem;color:var(--muted2);margin-top:.8rem}
+.book-actions .btn{min-height:46px}
+.btn-soon,.btn:disabled{border:1px dashed rgba(0,196,255,.5);background:rgba(18,18,26,.88);color:#d7f7ff;cursor:not-allowed;opacity:1;pointer-events:none;box-shadow:none;transform:none}
+.btn-soon:hover,.btn:disabled:hover{transform:none;box-shadow:none;border-color:rgba(0,196,255,.5);background:rgba(18,18,26,.88)}
+.book-note{font-size:.78rem;color:#b7b7d0;margin-top:.8rem;line-height:1.55;max-width:660px}
 .ebook-subhead{text-align:center;margin:2.5rem 0 1.25rem}
 .ebook-subhead h3{font-family:'Syne',sans-serif;font-size:1.15rem;margin-bottom:.35rem}
 .ebook-subhead p{font-size:.8rem;color:var(--muted)}
+.ebook-subhead a{color:var(--accent1);text-decoration:underline;text-underline-offset:2px}
 
 .content-card{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:1.35rem;text-decoration:none;transition:.2s}
 .content-card:hover{border-color:var(--accent1);transform:translateY(-3px)}
@@ -382,7 +397,7 @@ footer{background:#08080d;border-top:1px solid var(--border)}
 }
 @media(max-width:900px){
   .book-feature{grid-template-columns:1fr;gap:1.5rem}
-  .book-cover{width:min(100%,320px);max-width:none}
+  .book-cover{width:min(100%,300px);max-width:none}
 
   section{padding:4.5rem 0}
   .menu-toggle{display:block}
@@ -404,7 +419,9 @@ footer{background:#08080d;border-top:1px solid var(--border)}
 }
 @media(max-width:650px){
   .book-benefits{grid-template-columns:1fr}
-  .book-actions .btn{width:100%}
+  .book-actions .btn,.book-actions .btn-soon{width:100%}
+  .book-kicker{letter-spacing:.06em;font-size:.64rem}
+  .book-status{letter-spacing:.04em;font-size:.64rem}
 
   .nav-logo{font-size:.78rem;min-width:0} .nav-logo img{width:44px;height:44px}
   .hero{padding-top:6.5rem}
@@ -726,12 +743,13 @@ footer{background:#08080d;border-top:1px solid var(--border)}
       <p class="section-desc">Conteúdo desenvolvido para transformar conceitos de engenharia, gestão e melhoria contínua em aplicação prática, decisões melhores e resultados sustentáveis.</p>
     </div>
 
+    <div class="books-stack">
     <article class="book-feature" aria-label="Livro Gestão de Indicadores">
       <div class="book-cover">
         <img src="livro-gestao-indicadores-premium.webp" width="800" height="1281" decoding="async" alt="Capa real do livro Gestão de Indicadores — Da teoria à prática: KPIs, metas e desempenho, de Bruno Hipólito" loading="lazy">
       </div>
       <div class="book-copy">
-        <div class="book-kicker">Livro impresso • Venda pelo WhatsApp</div>
+        <div class="book-kicker">Livro impresso • UICLAP, Amazon e WhatsApp</div>
         <h3>Gestão de Indicadores</h3>
         <div class="book-subtitle">Da teoria à prática: KPIs, metas e desempenho</div>
         <p>Um guia prático para transformar dados em decisões, alinhar estratégia e impulsionar resultados sustentáveis. O conteúdo conecta gestão, indicadores e execução para profissionais que precisam sair da medição isolada e construir uma rotina de performance.</p>
@@ -744,12 +762,42 @@ footer{background:#08080d;border-top:1px solid var(--border)}
         </div>
 
         <div class="book-actions">
-          <a class="btn btn-primary" href="https://wa.me/5518996328579?text=Olá%21%20Gostaria%20de%20adquirir%20o%20livro%20Gestão%20de%20Indicadores%20—%20Da%20teoria%20à%20prática%3A%20KPIs%2C%20metas%20e%20desempenho%2C%20de%20Bruno%20Hipólito.%20Poderia%20me%20informar%20valor%2C%20disponibilidade%2C%20frete%20e%20forma%20de%20pagamento%3F" target="_blank" rel="noopener">Comprar pelo WhatsApp →</a>
-          <a class="btn btn-secondary" href="#ebooks-gratuitos">Conhecer os e-books</a>
+          <a class="btn btn-primary" href="https://loja.uiclap.com/titulo/ua200218" target="_blank" rel="noopener noreferrer">Comprar na UICLAP</a>
+          <a class="btn btn-secondary" href="https://www.amazon.com.br/dp/6502286321" target="_blank" rel="noopener noreferrer">Comprar na Amazon</a>
+          <a class="btn btn-secondary" href="https://wa.me/5518996328579?text=Olá%21%20Gostaria%20de%20adquirir%20o%20livro%20Gestão%20de%20Indicadores%20—%20Da%20teoria%20à%20prática%3A%20KPIs%2C%20metas%20e%20desempenho%2C%20de%20Bruno%20Hipólito.%20Poderia%20me%20informar%20valor%2C%20disponibilidade%2C%20frete%20e%20forma%20de%20pagamento%3F" target="_blank" rel="noopener">Comprar pelo WhatsApp →</a>
         </div>
-        <div class="book-note">Venda assistida pelo WhatsApp nesta etapa. Valor, disponibilidade, frete e forma de pagamento são confirmados no atendimento.</div>
+        <div class="book-note">O livro impresso já está disponível na UICLAP, na Amazon e por atendimento direto no WhatsApp.</div>
       </div>
     </article>
+
+    <article class="book-feature book-feature-soon" aria-label="Livro 5S – A Base da Excelência Operacional">
+      <div class="book-cover">
+        <img src="livro-5s-excelencia-operacional-capa.webp" width="800" height="1200" decoding="async" alt="Capa do livro 5S – A Base da Excelência Operacional, de Bruno Hipólito" loading="lazy">
+      </div>
+      <div class="book-copy">
+        <div class="book-kicker">Novo livro • Em breve na UICLAP e Amazon</div>
+        <div class="book-status">Em breve • ISBN 978-65-02-58797-3</div>
+        <h3>5S – A Base da Excelência Operacional</h3>
+        <div class="book-subtitle">Transformando ambientes, pessoas e processos por meio da melhoria contínua</div>
+        <p>Este livro trata o 5S como gestão da condição básica do trabalho: o ambiente que torna visível o normal e perceptível o anormal. Combina a literatura, casos publicados apresentados com as suas limitações e a experiência de campo do autor, identificada como tal. É um guia para gestores, líderes e facilitadores que querem um 5S que se sustente sem campanhas, integrado à segurança, à qualidade e à manutenção.</p>
+        <p class="book-diff">Esta é a obra completa. O e-book gratuito <a href="/ebooks/5s/" target="_blank" rel="noopener">5S — A Base da Disciplina Operacional</a> permanece disponível na coleção abaixo.</p>
+
+        <div class="book-benefits">
+          <div class="book-benefit"><strong>5S como sistema</strong>Por que tantos programas perdem força e como desenhar o 5S como sistema, e não como evento.</div>
+          <div class="book-benefit"><strong>Critérios por senso</strong>Critérios práticos para cada senso, da etiqueta vermelha ao padrão visual.</div>
+          <div class="book-benefit"><strong>Diagnóstico e ação</strong>Como diagnosticar, implantar em ondas e auditar para gerar ação.</div>
+          <div class="book-benefit"><strong>Roteiro e modelos</strong>Um roteiro de 90 dias, uma auditoria de 50 pontos e modelos prontos para aplicar.</div>
+        </div>
+
+        <div class="book-actions">
+          <button type="button" class="btn btn-soon" disabled aria-disabled="true">UICLAP (Em breve)</button>
+          <button type="button" class="btn btn-soon" disabled aria-disabled="true">Amazon (Em breve)</button>
+          <a class="btn btn-primary" href="https://wa.me/5518996328579?text=Ol%C3%A1%21%20Gostaria%20de%20ser%20avisado%28a%29%20assim%20que%20o%20livro%205S%20%E2%80%93%20A%20Base%20da%20Excel%C3%AAncia%20Operacional%2C%20de%20Bruno%20Hip%C3%B3lito%2C%20for%20liberado%20na%20UICLAP%20e%20na%20Amazon.%20Obrigado%21" target="_blank" rel="noopener noreferrer">Avise-me pelo WhatsApp →</a>
+        </div>
+        <div class="book-note">A obra está na etapa final de aprovação para publicação na UICLAP e na Amazon. Você pode receber o aviso de lançamento pelo WhatsApp.</div>
+      </div>
+    </article>
+    </div>
 
     <div class="ebook-subhead" id="ebooks-gratuitos">
       <h3>E-books Premium</h3>
