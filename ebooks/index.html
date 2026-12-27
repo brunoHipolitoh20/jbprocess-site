@@ -24,7 +24,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site-pages.css">
 </head>
-<body>
+<body class="page-ebooks">
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 <nav>
   <div class="nav-inner">
@@ -32,7 +32,13 @@
       <picture><source srcset="/logo.webp" type="image/webp"><img src="/logo.png" alt="Logotipo da JB Process &amp; Tech" width="128" height="115"></picture>
       <span><span class="jb">JB</span> Process <span class="amp">&amp;</span> Tech</span>
     </a>
-    <a class="nav-cta" href="/#contato">Solicitar diagnóstico</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Início</a></li>
+      <li><a href="/calculadora-oee/">Calculadora OEE</a></li>
+      <li><a href="/ebooks/" aria-current="page">E-books</a></li>
+      <li><a href="/#contato" class="nav-cta">Solicitar diagnóstico</a></li>
+    </ul>
   </div>
 </nav>
 <main id="conteudo">
@@ -114,6 +120,21 @@
   addEventListener('scroll', update, {passive:true});
   addEventListener('resize', update);
   update();
+})();
+(function(){
+  const toggle=document.getElementById('menuToggle');
+  const links=document.getElementById('navLinks');
+  if(!toggle||!links) return;
+  toggle.addEventListener('click',()=>{
+    const open=links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.textContent=open?'✕':'☰';
+  });
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.textContent='☰';
+  }));
 })();
 </script>
 </body>

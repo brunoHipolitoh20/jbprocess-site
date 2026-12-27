@@ -54,6 +54,16 @@ const htmlChecks = [
       'href="/calculadora-oee/"',
       'Calculadora OEE'
     ]
+  },
+  {
+    file: 'ebooks/index.html',
+    required: [
+      'href="/"',
+      'href="/calculadora-oee/"',
+      'href="/ebooks/"',
+      'Solicitar diagnóstico',
+      'aria-current="page"'
+    ]
   }
 ];
 
@@ -78,6 +88,36 @@ if (calculatorHtml.includes('whatsapp-float') || calculatorJs.includes('whatsapp
 if (!fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes('whatsapp-float')) {
   failed = true;
   process.stderr.write('a home deveria manter o botão flutuante do WhatsApp\n');
+}
+
+const calculatorRequired = [
+  '/livro-gestao-indicadores-premium.webp',
+  '/livro-5s-excelencia-operacional-capa.webp',
+  'Gestão de Indicadores',
+  '5S – A Base da Excelência Operacional',
+  'https://loja.uiclap.com/titulo/ua200218',
+  'https://www.amazon.com.br/dp/6502286321',
+  'https://loja.uiclap.com/titulo/ua236398',
+  'https://www.amazon.com/dp/6502587976',
+  'https://planner.ind.br',
+  'https://lean.ind.br',
+  'Lean Analysis Platform'
+];
+for (const snippet of calculatorRequired) {
+  if (!calculatorHtml.includes(snippet)) {
+    failed = true;
+    process.stderr.write(`faltando em calculadora-oee/index.html: ${snippet}\n`);
+  }
+}
+if (calculatorHtml.includes('Diagnóstico de Processos') || calculatorHtml.includes('livro-gestao-indicadores-capa.webp')) {
+  failed = true;
+  process.stderr.write('a calculadora ainda referencia o card de consultoria ou a capa WebP truncada\n');
+}
+
+const ebooksCss = fs.readFileSync(path.join(root, 'site-pages.css'), 'utf8');
+if (!ebooksCss.includes('object-fit:contain') && !ebooksCss.includes('object-fit: contain')) {
+  failed = true;
+  process.stderr.write('site-pages.css precisa exibir as capas dos e-books sem recorte\n');
 }
 
 if (failed) {
