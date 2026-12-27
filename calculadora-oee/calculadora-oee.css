@@ -100,6 +100,7 @@ h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);line-height:
 .loss-table th{color:var(--muted);font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
 .loss-table td.num,.loss-table th.num{text-align:right;font-variant-numeric:tabular-nums}
 .loss-table tr.bottleneck td{background:rgba(0,229,160,.06)}
+.loss-table caption{caption-side:top;text-align:left;margin-bottom:.4rem}
 .bottleneck-box{border:1px solid rgba(0,229,160,.28);background:rgba(0,229,160,.06);border-radius:14px;padding:1rem;margin-bottom:1rem}
 .bottleneck-box h3{font-family:'Syne',sans-serif;font-size:1rem;margin-bottom:.35rem}
 .bottleneck-box p,.recs li{color:var(--muted2);font-size:.84rem}
@@ -145,7 +146,10 @@ footer{border-top:1px solid var(--border);background:#08080d}
   .actions,.share-actions,.hero-notes{width:100%}
   .loss-table,.loss-table thead,.loss-table tbody,.loss-table th,.loss-table td,.loss-table tr{display:block;width:100%}
   .loss-table thead{display:none}
+  .loss-table caption{display:block;width:100%;max-width:100%}
   .loss-table tr{border:1px solid var(--border);border-radius:12px;padding:.7rem .8rem;margin-bottom:.55rem;background:rgba(10,10,15,.35)}
+  .loss-table tr.bottleneck{border-color:rgba(0,229,160,.35);background:rgba(0,229,160,.08)}
+  .loss-table tr.bottleneck td{background:transparent}
   .loss-table td{border:0;padding:.18rem 0;text-align:left}
   .loss-table td.num{text-align:left}
   .loss-table td:first-child{font-weight:700;margin-bottom:.2rem}
