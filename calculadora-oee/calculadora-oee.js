@@ -120,6 +120,8 @@
     results.hidden = true;
     emptyState.hidden = false;
     copyStatus.textContent = '';
+    var lossShiftHead = document.getElementById('lossShiftHead');
+    if (lossShiftHead) lossShiftHead.textContent = 'R$/turno';
   }
 
   function renderResult(result) {
@@ -157,6 +159,7 @@
     document.getElementById('costShiftLabel').textContent = result.mode === 'consolidated'
       ? 'Perda do período importado'
       : 'Perda estimada / turno';
+    document.getElementById('lossShiftHead').textContent = result.mode === 'consolidated' ? 'R$ período' : 'R$/turno';
     document.getElementById('costShift').textContent = engine.formatBRL(result.totalCostShift);
     document.getElementById('costMonth').textContent = engine.formatBRL(result.totalCostMonth);
 

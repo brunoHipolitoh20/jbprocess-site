@@ -64,6 +64,7 @@ h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);line-height:
 
 .actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.15rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;text-decoration:none;border-radius:9px;padding:.78rem 1.1rem;font-size:.88rem;font-weight:700;transition:.2s;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit}
+.btn[hidden],[hidden]{display:none!important}
 .btn-primary{background:var(--accent1);color:#07110d;border-color:transparent}
 .btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(0,229,160,.22)}
 .btn-secondary:hover,.btn:hover{border-color:var(--muted)}
@@ -162,7 +163,7 @@ footer{border-top:1px solid var(--border);background:#08080d}
   .loss-table td.num{text-align:left}
   .loss-table td:first-child{font-weight:700;margin-bottom:.2rem}
   .loss-table td[data-col="minutes"]::before{content:'Tempo equivalente: ';color:var(--muted)}
-  .loss-table td[data-col="shift"]::before{content:'Por turno: ';color:var(--muted)}
+  .loss-table td[data-col="shift"]::before{content:'Custo: ';color:var(--muted)}
   .loss-table td[data-col="month"]::before{content:'Por mês: ';color:var(--muted)}
   .shift-table td[data-col="oee"]::before{content:'OEE: ';color:var(--muted)}
   .shift-table td[data-col="availability"]::before{content:'Disponibilidade: ';color:var(--muted)}
