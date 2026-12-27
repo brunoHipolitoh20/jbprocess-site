@@ -129,7 +129,9 @@
   function formatPercent(ratio, digits) {
     if (!isFiniteNumber(ratio)) return '—';
     var places = digits == null ? 1 : digits;
-    return (ratio * 100).toLocaleString('pt-BR', {
+    var factor = Math.pow(10, places);
+    var pct = Math.round((ratio * 100 + Number.EPSILON) * factor) / factor;
+    return pct.toLocaleString('pt-BR', {
       minimumFractionDigits: places,
       maximumFractionDigits: places
     }) + '%';
@@ -253,7 +255,7 @@
       }
     }
 
-    if (hasGood && hasScrap && isFiniteNumber(values.totalUnits) && !errors.goodUnits && !errors.scrapUnits) {
+    if (hasGood && hasScrap && isFiniteNumber(values.totalUnits) && !errors.goodUnits && !errors.scrapUnits && !errors.totalUnits) {
       if (!nearlyEqual(values.goodUnits + values.scrapUnits, values.totalUnits, 1e-9)) {
         errors.goodUnits = 'Unidades boas e refugo precisam somar a produção total.';
         errors.scrapUnits = 'Unidades boas e refugo precisam somar a produção total.';
@@ -336,7 +338,9 @@
     var availability = operatingMinutes / v.plannedMinutes;
     var performance = idealSecondsForTotal / operatingSeconds;
     var quality = v.goodUnits / v.totalUnits;
-    var oee = availability * performance * quality;
+    var oeeProduct = availability * performance * quality;
+    var oee = (v.idealCycleSeconds * v.goodUnits) / (v.plannedMinutes * 60);
+    if (!isFiniteNumber(oee)) oee = oeeProduct;
 
     var performanceAboveIdeal = performance > 1 + 1e-12;
     var performanceWarning = performanceAboveIdeal

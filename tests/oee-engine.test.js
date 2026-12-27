@@ -37,6 +37,8 @@ describe('exemplo industrial', () => {
     almostEqual(result.quality, 1710 / 1800);
     almostEqual(result.oee, result.availability * result.performance * result.quality);
     almostEqual(result.oee, result.identityOee);
+    almostEqual(result.oee, 0.7125);
+    assert.equal(engine.formatPercent(result.oee), '71,3%');
     almostEqual(result.piecesPerMinute, 5);
   });
 
@@ -153,6 +155,13 @@ describe('validação', () => {
     const result = engine.calculateOee({ ...base, goodUnits: 1900, scrapUnits: 0 });
     assert.equal(result.ok, false);
     assert.match(result.errors.goodUnits, /maiores que a produção total/);
+  });
+
+  it('não exige soma quando as unidades boas já ultrapassam o total', () => {
+    const result = engine.calculateOee({ ...base, goodUnits: 2000, scrapUnits: 90 });
+    assert.equal(result.ok, false);
+    assert.match(result.errors.goodUnits, /maiores que a produção total/);
+    assert.equal(result.errors.scrapUnits, '');
   });
 
   it('impede paradas maiores que o tempo planejado', () => {

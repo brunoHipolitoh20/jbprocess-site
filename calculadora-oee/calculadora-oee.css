@@ -16,7 +16,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:92px}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:400;line-height:1.6;min-height:100vh}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:400;line-height:1.6;min-height:100vh;overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.35}
 a{color:inherit}
 img{max-width:100%;display:block}
@@ -46,8 +46,8 @@ h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);line-height:
 .hero-notes{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
 .chip{border:1px solid var(--border);border-radius:999px;padding:.28rem .7rem;font-size:.74rem;color:var(--muted2);background:rgba(18,18,26,.7)}
 
-.layout{display:grid;grid-template-columns:minmax(280px,.92fr) minmax(320px,1.08fr);gap:1.2rem;padding:1.2rem 0 2.4rem;align-items:start}
-.panel{background:linear-gradient(160deg,var(--surface),var(--surface2));border:1px solid var(--border);border-radius:20px;padding:1.35rem 1.3rem 1.45rem}
+.layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:1.2rem;padding:1.2rem 0 2.4rem;align-items:start}
+.panel{background:linear-gradient(160deg,var(--surface),var(--surface2));border:1px solid var(--border);border-radius:20px;padding:1.35rem 1.3rem 1.45rem;min-width:0}
 .panel h2{font-family:'Syne',sans-serif;font-size:1.15rem;margin-bottom:.35rem}
 .panel-desc{color:var(--muted);font-size:.86rem;margin-bottom:1.1rem}
 
@@ -94,7 +94,8 @@ h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);line-height:
 .money-card{background:rgba(10,10,15,.45);border:1px solid var(--border);border-radius:14px;padding:.9rem}
 .money-card small{display:block;color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em}
 .money-card strong{display:block;font-family:'Syne',sans-serif;font-size:1.15rem;margin-top:.2rem}
-.loss-table{width:100%;border-collapse:collapse;font-size:.8rem;margin:.4rem 0 1rem}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:.4rem 0 1rem}
+.loss-table{width:100%;border-collapse:collapse;font-size:.8rem;min-width:0}
 .loss-table th,.loss-table td{padding:.55rem .4rem;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
 .loss-table th{color:var(--muted);font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
 .loss-table td.num,.loss-table th.num{text-align:right;font-variant-numeric:tabular-nums}
@@ -129,7 +130,7 @@ footer{border-top:1px solid var(--border);background:#08080d}
 .print-only{display:none}
 
 @media(max-width:900px){
-  .layout,.cta-grid,.finance,.form-grid{grid-template-columns:1fr}
+  .layout,.cta-grid,.finance,.form-grid{grid-template-columns:minmax(0,1fr)}
   .menu-toggle{display:block}
   .nav-links{position:absolute;top:74px;left:0;right:0;background:rgba(10,10,15,.98);border-bottom:1px solid var(--border);padding:1rem 5% 1.3rem;display:none;flex-direction:column;align-items:stretch;gap:.2rem}
   .nav-links.open{display:flex}
@@ -139,8 +140,19 @@ footer{border-top:1px solid var(--border);background:#08080d}
 }
 @media(max-width:640px){
   .nav-logo{font-size:.78rem}
+  .nav-logo span{white-space:normal}
   .btn{width:100%}
   .actions,.share-actions,.hero-notes{width:100%}
+  .loss-table,.loss-table thead,.loss-table tbody,.loss-table th,.loss-table td,.loss-table tr{display:block;width:100%}
+  .loss-table thead{display:none}
+  .loss-table tr{border:1px solid var(--border);border-radius:12px;padding:.7rem .8rem;margin-bottom:.55rem;background:rgba(10,10,15,.35)}
+  .loss-table td{border:0;padding:.18rem 0;text-align:left}
+  .loss-table td.num{text-align:left}
+  .loss-table td:first-child{font-weight:700;margin-bottom:.2rem}
+  .loss-table td[data-col="minutes"]::before{content:'Tempo equivalente: ';color:var(--muted)}
+  .loss-table td[data-col="shift"]::before{content:'Por turno: ';color:var(--muted)}
+  .loss-table td[data-col="month"]::before{content:'Por mês: ';color:var(--muted)}
+  .meter-head{flex-wrap:wrap}
 }
 
 @media print{

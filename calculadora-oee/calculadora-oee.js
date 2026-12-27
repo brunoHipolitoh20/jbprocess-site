@@ -87,13 +87,17 @@
       var good = engine.parseLocaleNumber(fields.goodUnits.value);
       if (isFinite(good)) {
         var scrap = engine.complementUnits(total, good);
-        fields.scrapUnits.value = isFinite(scrap) ? String(scrap) : '';
+        if (isFinite(scrap) && scrap >= 0 && scrap <= total) {
+          fields.scrapUnits.value = String(scrap);
+        }
       }
     } else if (source === 'scrap' || (source === 'total' && lastEditedUnits === 'scrap')) {
       var scrapUnits = engine.parseLocaleNumber(fields.scrapUnits.value);
       if (isFinite(scrapUnits)) {
         var goodUnits = engine.complementUnits(total, scrapUnits);
-        fields.goodUnits.value = isFinite(goodUnits) ? String(goodUnits) : '';
+        if (isFinite(goodUnits) && goodUnits >= 0 && goodUnits <= total) {
+          fields.goodUnits.value = String(goodUnits);
+        }
       }
     }
     syncing = false;
