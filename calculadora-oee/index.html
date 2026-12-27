@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de OEE + Custo das Perdas | JB Process &amp; Tech</title>
+<meta name="description" content="Calcule OEE, disponibilidade, performance, qualidade e o custo financeiro das perdas por turno e por mês. Ferramenta gratuita, 100% no navegador, da JB Process &amp; Tech.">
+<meta name="author" content="JB Process &amp; Tech">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0a0a0f">
+<link rel="canonical" href="https://jbprocesstech.com.br/calculadora-oee/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="JB Process &amp; Tech">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora de OEE + Custo das Perdas | JB Process &amp; Tech">
+<meta property="og:description" content="Diagnóstico gratuito de OEE com decomposição das perdas em disponibilidade, performance e qualidade, em reais por turno e por mês.">
+<meta property="og:url" content="https://jbprocesstech.com.br/calculadora-oee/">
+<meta property="og:image" content="https://jbprocesstech.com.br/calculadora-oee/og-calculadora-oee.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Calculadora de OEE e custo das perdas da JB Process &amp; Tech">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calculadora de OEE + Custo das Perdas | JB Process &amp; Tech">
+<meta name="twitter:description" content="Calcule OEE e o custo financeiro das perdas industriais, direto no navegador.">
+<meta name="twitter:image" content="https://jbprocesstech.com.br/calculadora-oee/og-calculadora-oee.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/calculadora-oee/calculadora-oee.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculadora de OEE + Custo das Perdas",
+  "url": "https://jbprocesstech.com.br/calculadora-oee/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "pt-BR",
+  "isAccessibleForFree": true,
+  "description": "Ferramenta gratuita para calcular OEE e estimar o custo financeiro das perdas de disponibilidade, performance e qualidade.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "JB Process & Tech",
+    "url": "https://jbprocesstech.com.br/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="/">
+      <picture><source srcset="/logo.webp" type="image/webp"><img src="/logo.png" alt="Logotipo da JB Process &amp; Tech" width="128" height="115"></picture>
+      <span><span class="jb">JB</span> Process <span class="amp">&amp;</span> Tech</span>
+    </a>
+    <button class="menu-toggle no-print" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Início</a></li>
+      <li><a href="/calculadora-oee/" aria-current="page">Calculadora OEE</a></li>
+      <li><a href="/ebooks/">E-books</a></li>
+      <li><a href="/#contato" class="nav-cta">Solicitar diagnóstico</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="conteudo" class="wrap">
+  <header class="hero">
+    <p class="print-only">JB Process &amp; Tech · Calculadora de OEE + Custo das Perdas · jbprocesstech.com.br/calculadora-oee/</p>
+    <p class="kicker">Ferramenta gratuita</p>
+    <h1>Calculadora de OEE + Custo Financeiro das Perdas</h1>
+    <p class="lead">Informe os dados do turno e veja Disponibilidade, Performance, Qualidade, OEE e uma estimativa em reais do que a linha perde. O cálculo acontece só no seu navegador: nada é enviado a servidor.</p>
+    <div class="hero-notes">
+      <span class="chip">100% client-side</span>
+      <span class="chip">Sem cadastro</span>
+      <span class="chip">Referência Lean/TPM</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="panel" aria-labelledby="formTitle">
+      <h2 id="formTitle">Dados do turno</h2>
+      <p class="panel-desc">Use números do mesmo turno. Unidades boas e refugo se completam automaticamente. Valores impossíveis, como boas acima do total ou paradas acima do tempo planejado, são bloqueados.</p>
+      <form id="oeeForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="plannedMinutes">Tempo planejado de produção (min)</label>
+            <input id="plannedMinutes" name="plannedMinutes" inputmode="decimal" autocomplete="off" placeholder="Ex.: 480">
+            <span class="hint">Tempo em que a linha deveria estar disponível para produzir.</span>
+            <span class="error" id="err-plannedMinutes" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="downtimeMinutes">Paradas não planejadas (min)</label>
+            <input id="downtimeMinutes" name="downtimeMinutes" inputmode="decimal" autocomplete="off" placeholder="Ex.: 47">
+            <span class="hint">Quebras, falta de material, esperas e outras paradas não previstas.</span>
+            <span class="error" id="err-downtimeMinutes" role="alert"></span>
+          </div>
+          <div class="field full">
+            <label for="idealCycleSeconds">Tempo de ciclo ideal (segundos por unidade)</label>
+            <input id="idealCycleSeconds" name="idealCycleSeconds" inputmode="decimal" autocomplete="off" placeholder="Ex.: 12">
+            <p class="cycle-readout" id="cycleReadout">Informe o ciclo em segundos por unidade para ver a conversão em peças/minuto.</p>
+            <span class="error" id="err-idealCycleSeconds" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="totalUnits">Produção total no turno (unidades)</label>
+            <input id="totalUnits" name="totalUnits" inputmode="numeric" autocomplete="off" placeholder="Ex.: 1800">
+            <span class="error" id="err-totalUnits" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="goodUnits">Unidades boas</label>
+            <input id="goodUnits" name="goodUnits" inputmode="numeric" autocomplete="off" placeholder="Ex.: 1710">
+            <span class="error" id="err-goodUnits" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="scrapUnits">Refugo / unidades defeituosas</label>
+            <input id="scrapUnits" name="scrapUnits" inputmode="numeric" autocomplete="off" placeholder="Ex.: 90">
+            <span class="hint">Se preencher um dos dois, o outro é calculado.</span>
+            <span class="error" id="err-scrapUnits" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="costPerHour">Custo da linha parada (R$/h)</label>
+            <input id="costPerHour" name="costPerHour" inputmode="decimal" autocomplete="off" placeholder="Ex.: 850">
+            <span class="hint">Use 0 se quiser apenas o OEE, sem impacto financeiro.</span>
+            <span class="error" id="err-costPerHour" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="shiftsPerMonth">Turnos por mês</label>
+            <input id="shiftsPerMonth" name="shiftsPerMonth" inputmode="decimal" autocomplete="off" placeholder="Ex.: 44">
+            <span class="hint">Para projetar o custo mensal. Ex.: 2 turnos × 22 dias = 44.</span>
+            <span class="error" id="err-shiftsPerMonth" role="alert"></span>
+          </div>
+        </div>
+        <div class="actions no-print">
+          <button class="btn btn-primary" type="submit">Calcular OEE</button>
+          <button class="btn" type="button" id="loadExample">Carregar exemplo industrial</button>
+          <button class="btn" type="button" id="clearForm">Limpar</button>
+        </div>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="resultTitle">
+      <h2 id="resultTitle">Painel do diagnóstico</h2>
+      <p class="panel-desc">OEE = Disponibilidade × Performance × Qualidade. O custo das perdas usa o tempo equivalente de cada pilar multiplicado pelo custo horário da linha.</p>
+
+      <div class="empty-state" id="emptyState">
+        <strong>Aguardando os dados do turno</strong>
+        Preencha o formulário ou carregue o exemplo industrial para ver o OEE, as barras dos três pilares e o custo estimado das perdas.
+      </div>
+
+      <div class="results" id="results" hidden aria-live="polite">
+        <div class="oee-hero">
+          <div>
+            <div class="oee-score" id="oeeValue">—</div>
+            <div class="band" id="oeeBand">—</div>
+          </div>
+          <div>
+            <p id="oeeBandDesc"></p>
+            <p class="band-note" id="bandNote"></p>
+            <p class="method-note">Tempo em operação: <strong id="operatingValue">—</strong></p>
+          </div>
+        </div>
+
+        <div class="meters">
+          <div>
+            <div class="meter-head"><span>OEE geral</span><strong id="oeeMeterLabel"></strong></div>
+            <div class="bar" id="barOee" role="meter" aria-label="OEE geral" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+          </div>
+          <div>
+            <div class="meter-head"><span>Disponibilidade</span><strong id="availabilityValue">—</strong></div>
+            <div class="bar" id="barAvailability" role="meter" aria-label="Disponibilidade" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+          </div>
+          <div>
+            <div class="meter-head"><span>Performance</span><strong id="performanceValue">—</strong></div>
+            <div class="bar" id="barPerformance" role="meter" aria-label="Performance" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+          </div>
+          <div>
+            <div class="meter-head"><span>Qualidade</span><strong id="qualityValue">—</strong></div>
+            <div class="bar" id="barQuality" role="meter" aria-label="Qualidade" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+          </div>
+        </div>
+
+        <p class="warn" id="performanceWarn" hidden></p>
+
+        <div class="finance">
+          <div class="money-card"><small>Perda estimada / turno</small><strong id="costShift">—</strong></div>
+          <div class="money-card"><small>Projeção mensal</small><strong id="costMonth">—</strong></div>
+        </div>
+
+        <table class="loss-table">
+          <caption class="method-note" style="text-align:left;margin-bottom:.4rem">Decomposição do custo das perdas</caption>
+          <thead>
+            <tr>
+              <th>Pilar</th>
+              <th class="num">Tempo equivalente</th>
+              <th class="num">R$/turno</th>
+              <th class="num">R$/mês</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="loss-disponibilidade">
+              <td>Disponibilidade</td>
+              <td class="num" data-col="minutes">—</td>
+              <td class="num" data-col="shift">—</td>
+              <td class="num" data-col="month">—</td>
+            </tr>
+            <tr id="loss-performance">
+              <td>Performance</td>
+              <td class="num" data-col="minutes">—</td>
+              <td class="num" data-col="shift">—</td>
+              <td class="num" data-col="month">—</td>
+            </tr>
+            <tr id="loss-qualidade">
+              <td>Qualidade</td>
+              <td class="num" data-col="minutes">—</td>
+              <td class="num" data-col="shift">—</td>
+              <td class="num" data-col="month">—</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="bottleneck-box">
+          <h3 id="bottleneckTitle">Maior gargalo</h3>
+          <p id="bottleneckText"></p>
+          <ol class="recs" id="recs"></ol>
+        </div>
+
+        <div class="share-actions no-print">
+          <button class="btn btn-primary" type="button" id="copySummary">Copiar resumo do diagnóstico</button>
+          <button class="btn" type="button" id="printReport">Imprimir / Salvar PDF</button>
+          <a class="btn" id="ctaWhatsappResult" href="https://wa.me/5518996328579?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20um%20diagn%C3%B3stico%20de%20processos%20com%20a%20JB%20Process%20%26%20Tech." target="_blank" rel="noopener">Falar sobre este diagnóstico</a>
+        </div>
+        <p class="copy-status no-print" id="copyStatus" role="status"></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="cta-grid" aria-label="Próximos passos">
+    <article class="cta-card">
+      <p class="kicker">Consultoria</p>
+      <h2>Diagnóstico de Processos</h2>
+      <p>Leve o resultado para uma conversa técnica sobre perdas, gargalos e o próximo passo de melhoria na operação.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/#contato">Solicitar diagnóstico</a>
+        <a class="btn" href="https://wa.me/5518996328579?text=Ol%C3%A1%2C%20gostaria%20de%20conversar%20sobre%20um%20diagn%C3%B3stico%20de%20processos%20com%20a%20JB%20Process%20%26%20Tech." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </article>
+    <article class="cta-card">
+      <p class="kicker">Livro</p>
+      <h2>Gestão de Indicadores</h2>
+      <div class="book-mini">
+        <img src="/livro-gestao-indicadores-capa.webp" width="80" height="128" alt="Capa do livro Gestão de Indicadores, de Bruno Hipólito">
+        <p>Da teoria à prática: KPIs, metas e desempenho. Aprofunde a leitura de indicadores como o OEE na rotina de gestão.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://loja.uiclap.com/titulo/ua200218" target="_blank" rel="noopener noreferrer">Comprar na UICLAP</a>
+        <a class="btn" href="https://www.amazon.com.br/dp/6502286321" target="_blank" rel="noopener noreferrer">Comprar na Amazon</a>
+      </div>
+    </article>
+    <article class="cta-card">
+      <p class="kicker">Planner</p>
+      <h2>Do diagnóstico ao plano de ação</h2>
+      <p>Transforme o gargalo encontrado em ações com responsáveis e prazos no Planner.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://planner.ind.br" target="_blank" rel="noopener">Abrir o Planner</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="method">
+    <h2>Como o cálculo é feito</h2>
+    <p>As fórmulas seguem a definição clássica de OEE usada em Lean e TPM:</p>
+    <ul>
+      <li>Tempo em operação = tempo planejado − paradas não planejadas</li>
+      <li>Disponibilidade = tempo em operação / tempo planejado</li>
+      <li>Performance = (ciclo ideal × produção total) / tempo em operação</li>
+      <li>Qualidade = unidades boas / produção total</li>
+      <li>OEE = Disponibilidade × Performance × Qualidade</li>
+    </ul>
+    <p style="margin-top:.8rem">O custo estimado trata cada perda como tempo equivalente da linha: paradas para Disponibilidade, ritmo abaixo do ciclo ideal para Performance e tempo de ciclo das unidades defeituosas para Qualidade. A faixa de OEE é uma referência didática geral, não um laudo do seu processo.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 JB Process &amp; Tech</span>
+    <span><a href="/">Início</a> · <a href="/#contato">Contato</a> · <a href="/politica-de-privacidade/">Política de Privacidade</a></span>
+  </div>
+</footer>
+<a class="whatsapp-float no-print" href="https://wa.me/5518996328579?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20JB%20Process%20%26%20Tech." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">💬</a>
+<script src="/calculadora-oee/oee-engine.js"></script>
+<script src="/calculadora-oee/calculadora-oee.js"></script>
+</body>
+</html>

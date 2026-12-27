@@ -26,9 +26,11 @@ Site institucional desenvolvido em **HTML, CSS e JavaScript puro**, hospedado vi
 
 ```
 jbprocess-site/
-├── index.html       # Página principal do site
-├── .nojekyll        # Desabilita o processamento Jekyll do GitHub Pages
-└── README.md        # Este arquivo
+├── index.html                 # Página principal do site
+├── calculadora-oee/           # Calculadora gratuita de OEE + custo das perdas
+├── tests/                     # Testes unitários do motor de OEE
+├── .nojekyll                  # Desabilita o processamento Jekyll do GitHub Pages
+└── README.md                  # Este arquivo
 ```
 
 ---
@@ -44,6 +46,7 @@ jbprocess-site/
 | **Por que a JB** | Diferenciais e dashboard de KPIs |
 | **Conteúdo** | Artigos e guias sobre metodologias Lean |
 | **Contato** | E-mail, telefone e WhatsApp |
+| **Calculadora OEE** | Ferramenta gratuita em `/calculadora-oee/` para OEE e custo das perdas |
 
 ---
 
@@ -65,6 +68,16 @@ jbprocess-site/
 | 💬 WhatsApp | [wa.me/5518998189206](https://wa.me/5518998189206) |
 
 ---
+
+## 🧮 Calculadora de OEE
+
+A página [`/calculadora-oee/`](https://jbprocesstech.com.br/calculadora-oee/) calcula Disponibilidade, Performance, Qualidade, OEE e o custo estimado das perdas. O motor fica em `calculadora-oee/oee-engine.js`.
+
+```bash
+npm test
+npm run lint
+npm run build
+```
 
 ## 🔧 Como Atualizar o Site
 
