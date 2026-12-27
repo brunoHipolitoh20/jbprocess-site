@@ -1,0 +1,10 @@
+{
+  "name": "jbprocess-site",
+  "private": true,
+  "description": "Site institucional estático da JB Process & Tech",
+  "scripts": {
+    "test": "node --test tests/oee-engine.test.js tests/oee-import.test.js",
+    "lint": "node scripts/lint.js",
+    "build": "node scripts/build.js"
+  }
+}

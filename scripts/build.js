@@ -1,0 +1,58 @@
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+const required = [
+  'index.html',
+  'calculadora-oee/index.html',
+  'calculadora-oee/oee-engine.js',
+  'calculadora-oee/oee-import.js',
+  'calculadora-oee/calculadora-oee.js',
+  'calculadora-oee/calculadora-oee.css',
+  'calculadora-oee/og-calculadora-oee.png',
+  'sitemap.xml',
+  'robots.txt',
+  'CNAME'
+];
+
+let failed = false;
+
+for (const relative of required) {
+  const file = path.join(root, relative);
+  if (!fs.existsSync(file)) {
+    failed = true;
+    process.stderr.write(`arquivo ausente: ${relative}\n`);
+    continue;
+  }
+  const stat = fs.statSync(file);
+  if (!stat.size) {
+    failed = true;
+    process.stderr.write(`arquivo vazio: ${relative}\n`);
+  } else {
+    process.stdout.write(`ok  ${relative}\n`);
+  }
+}
+
+const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+if (!sitemap.includes('https://jbprocesstech.com.br/calculadora-oee/')) {
+  failed = true;
+  process.stderr.write('sitemap.xml não inclui /calculadora-oee/\n');
+}
+
+const page = fs.readFileSync(path.join(root, 'calculadora-oee/index.html'), 'utf8');
+if (!page.includes('oee-engine.js') || !page.includes('oee-import.js') || !page.includes('calculadora-oee.js')) {
+  failed = true;
+  process.stderr.write('a página da calculadora não referencia os scripts locais\n');
+}
+if (page.includes('whatsapp-float')) {
+  failed = true;
+  process.stderr.write('a página da calculadora ainda inclui o botão flutuante do WhatsApp\n');
+}
+
+if (failed) {
+  process.exit(1);
+}
+
+process.stdout.write('Build estático validado. O GitHub Pages publica estes arquivos diretamente.\n');

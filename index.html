@@ -386,6 +386,14 @@ footer{background:#08080d;border-top:1px solid var(--border)}
 .phase h3{font-family:'Syne',sans-serif;font-size:1.05rem;margin:.45rem 0 .4rem}
 .phase p{color:var(--muted);font-size:.84rem;line-height:1.65}
 .article-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tool-banner{display:grid;grid-template-columns:1.3fr .7fr;gap:1.4rem;align-items:center;background:linear-gradient(135deg,rgba(0,229,160,.08),rgba(91,110,245,.08));border:1px solid rgba(0,229,160,.22);border-radius:20px;padding:clamp(1.3rem,3vw,2rem)}
+.tool-banner h2{font-family:'Syne',sans-serif;font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.15;letter-spacing:-.03em;margin:.35rem 0 .6rem}
+.tool-banner p{color:var(--muted);font-size:.92rem;line-height:1.7}
+.tool-banner .btn{margin-top:1.1rem}
+.tool-metrics{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.tool-metric{background:rgba(10,10,15,.45);border:1px solid var(--border);border-radius:14px;padding:.9rem}
+.tool-metric strong{display:block;font-family:'Syne',sans-serif;color:var(--accent1);font-size:1.05rem}
+.tool-metric span{color:var(--muted);font-size:.76rem}
 
 @media(max-width:1080px){
   .nav-links{gap:.85rem} .nav-links a{font-size:.78rem}
@@ -411,7 +419,7 @@ footer{background:#08080d;border-top:1px solid var(--border)}
   .flow-card::after{display:none}
   .detail-grid,.contact-grid,.about-grid{grid-template-columns:1fr;gap:2.5rem}
   .sticky-copy{position:static}
-  .apps-grid{grid-template-columns:1fr}
+  .apps-grid,.tool-banner{grid-template-columns:1fr}
   .training-grid{grid-template-columns:repeat(2,1fr)}
   .content-strip{grid-template-columns:repeat(2,1fr)}
   .ebook-grid{grid-template-columns:repeat(2,1fr)}
@@ -456,6 +464,7 @@ footer{background:#08080d;border-top:1px solid var(--border)}
       <li><a href="#apps">Aplicativos</a></li>
       <li><a href="#treinamentos">Treinamentos</a></li>
       <li><a href="#ebooks">Livros e E-books</a></li>
+      <li><a href="/calculadora-oee/">Calculadora OEE</a></li>
       <li><a href="#sobre">Sobre nós</a></li>
       <li><a href="#contato" class="nav-cta">Solicitar diagnóstico</a></li>
     </ul>
@@ -678,6 +687,25 @@ footer{background:#08080d;border-top:1px solid var(--border)}
         <ul class="app-features"><li>Lean &amp; Six Sigma</li><li>Ishikawa e 5 Porquês</li><li>VSM e PDCA</li><li>KPIs de processo</li><li>Planos de ação e acompanhamento</li></ul>
         <a href="https://lean.ind.br" target="_blank" rel="noopener" class="btn btn-secondary">Conhecer a Lean Platform →</a>
       </article>
+    </div>
+  </div>
+</section>
+
+<section id="ferramentas">
+  <div class="container">
+    <div class="tool-banner">
+      <div>
+        <div class="eyebrow">Ferramenta gratuita</div>
+        <h2>Calcule o OEE e o custo financeiro das perdas do turno.</h2>
+        <p>Informe tempo planejado, paradas, ciclo ideal, produção e refugo. A calculadora mostra Disponibilidade, Performance, Qualidade, OEE e uma estimativa em reais — tudo no navegador, sem cadastro.</p>
+        <a href="/calculadora-oee/" class="btn btn-primary">Abrir a Calculadora de OEE →</a>
+      </div>
+      <div class="tool-metrics" aria-hidden="true">
+        <div class="tool-metric"><strong>OEE</strong><span>Disponibilidade × Performance × Qualidade</span></div>
+        <div class="tool-metric"><strong>R$/turno</strong><span>Custo estimado das perdas da linha</span></div>
+        <div class="tool-metric"><strong>Gargalo</strong><span>O pilar que mais pesa no resultado</span></div>
+        <div class="tool-metric"><strong>100% local</strong><span>Sem servidor e sem formulário de captura</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -954,7 +982,7 @@ footer{background:#08080d;border-top:1px solid var(--border)}
       <p style="margin-top:.8rem">Processos melhores. Dados confiáveis. Decisões inteligentes. Resultados mensuráveis.</p>
     </div>
     <div class="footer-col"><h4>Soluções</h4><ul><li><a href="#solucoes">Soluções</a></li><li><a href="#engenharia">Engenharia de Processos</a></li><li><a href="#excelencia">Excelência Operacional</a></li><li><a href="#dados">Dados &amp; BI</a></li><li><a href="#tecnologia">Tecnologia &amp; IA</a></li></ul></div>
-    <div class="footer-col"><h4>Produtos &amp; Conteúdo</h4><ul><li><a href="#apps">Aplicativos</a></li><li><a href="https://planner.ind.br" target="_blank" rel="noopener">Planner</a></li><li><a href="https://lean.ind.br" target="_blank" rel="noopener">Lean Analysis Platform</a></li><li><a href="#treinamentos">Treinamentos</a></li><li><a href="#ebooks">Livros e E-books</a></li><li><a href="#sobre">Sobre nós</a></li></ul></div>
+    <div class="footer-col"><h4>Produtos &amp; Conteúdo</h4><ul><li><a href="#apps">Aplicativos</a></li><li><a href="/calculadora-oee/">Calculadora OEE</a></li><li><a href="https://planner.ind.br" target="_blank" rel="noopener">Planner</a></li><li><a href="https://lean.ind.br" target="_blank" rel="noopener">Lean Analysis Platform</a></li><li><a href="#treinamentos">Treinamentos</a></li><li><a href="#ebooks">Livros e E-books</a></li><li><a href="#sobre">Sobre nós</a></li></ul></div>
     <div class="footer-col"><h4>Contato</h4><ul><li><a id="fe-lnk" href="#"><span id="fe-val">E-mail</span></a></li><li><a href="tel:+5518996328579">(18) 99632-8579</a></li><li><a href="tel:+5518998189206">(18) 99818-9206</a></li><li><a href="https://wa.me/5518996328579" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="/politica-de-privacidade/">Política de Privacidade</a></li></ul></div>
   </div>
   <div class="footer-bottom"><span>© 2026 JB Process &amp; Tech. Todos os direitos reservados.</span><a href="/politica-de-privacidade/">Política de Privacidade</a><span>Engenharia · Excelência Operacional · Dados · Tecnologia · IA</span></div>
