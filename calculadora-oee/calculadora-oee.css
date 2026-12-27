@@ -123,10 +123,18 @@ h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);line-height:
 .method ul{margin:.5rem 0 0 1.15rem;display:grid;gap:.3rem}
 
 footer{border-top:1px solid var(--border);background:#08080d}
-.footer-inner{width:min(1200px,calc(100% - 2rem));margin:0 auto;padding:1.5rem 0 5.2rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#d2d2ea;font-size:.82rem}
+.footer-inner{width:min(1200px,calc(100% - 2rem));margin:0 auto;padding:1.5rem 0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#d2d2ea;font-size:.82rem}
 .footer-inner a{color:#d2d2ea}
-.whatsapp-float{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;text-decoration:none;font-size:1.15rem;box-shadow:0 10px 28px rgba(37,211,102,.25)}
-.whatsapp-float.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.import-panel{margin:0 0 1.2rem}
+.privacy-note{color:var(--accent4);font-size:.8rem;margin:-.4rem 0 1rem}
+.import-actions{display:flex;flex-wrap:wrap;gap:.65rem}
+.file-btn{cursor:pointer}
+.import-status{min-height:1.2rem;margin-top:.8rem;color:var(--muted2);font-size:.84rem}
+.import-status.is-error{color:#ffb3bc}
+.import-summary{margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--border)}
+.import-summary p{color:var(--muted2);font-size:.86rem}
+.import-warnings{margin:.55rem 0 0 1.1rem;color:#ffe2b0;font-size:.8rem;display:grid;gap:.25rem}
+.shift-table tr.worst-shift td{background:rgba(245,166,35,.1)}
 
 .print-only{display:none}
 
@@ -143,7 +151,7 @@ footer{border-top:1px solid var(--border);background:#08080d}
   .nav-logo{font-size:.78rem}
   .nav-logo span{white-space:normal}
   .btn{width:100%}
-  .actions,.share-actions,.hero-notes{width:100%}
+  .actions,.share-actions,.hero-notes,.import-actions{width:100%}
   .loss-table,.loss-table thead,.loss-table tbody,.loss-table th,.loss-table td,.loss-table tr{display:block;width:100%}
   .loss-table thead{display:none}
   .loss-table caption{display:block;width:100%;max-width:100%}
@@ -156,12 +164,19 @@ footer{border-top:1px solid var(--border);background:#08080d}
   .loss-table td[data-col="minutes"]::before{content:'Tempo equivalente: ';color:var(--muted)}
   .loss-table td[data-col="shift"]::before{content:'Por turno: ';color:var(--muted)}
   .loss-table td[data-col="month"]::before{content:'Por mês: ';color:var(--muted)}
+  .shift-table td[data-col="oee"]::before{content:'OEE: ';color:var(--muted)}
+  .shift-table td[data-col="availability"]::before{content:'Disponibilidade: ';color:var(--muted)}
+  .shift-table td[data-col="performance"]::before{content:'Performance: ';color:var(--muted)}
+  .shift-table td[data-col="quality"]::before{content:'Qualidade: ';color:var(--muted)}
+  .shift-table td[data-col="loss"]::before{content:'Perda: ';color:var(--muted)}
+  .shift-table tr.worst-shift{border-color:rgba(245,166,35,.45);background:rgba(245,166,35,.1)}
+  .shift-table tr.worst-shift td{background:transparent}
   .meter-head{flex-wrap:wrap}
 }
 
 @media print{
   body{background:#fff;color:#111;padding:0}
-  body::before,nav,.skip,.whatsapp-float,.no-print,.hero-notes,.actions,.share-actions,.menu-toggle{display:none!important}
+  body::before,nav,.skip,.no-print,.hero-notes,.actions,.share-actions,.menu-toggle{display:none!important}
   .print-only{display:block;margin-bottom:1rem}
   .wrap{width:100%}
   .hero,.layout,.cta-grid,.method{padding:0 0 1rem}

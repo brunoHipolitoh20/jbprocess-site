@@ -2,6 +2,7 @@
   'use strict';
 
   var engine = window.OeeEngine;
+  var importer = window.OeeImport;
   if (!engine) return;
 
   var form = document.getElementById('oeeForm');
@@ -32,6 +33,8 @@
   var results = document.getElementById('results');
   var copyStatus = document.getElementById('copyStatus');
   var lastResult = null;
+  var lastImport = null;
+  var importMode = false;
   var syncing = false;
   var lastEditedUnits = 'good';
 
@@ -151,6 +154,9 @@
       warn.textContent = '';
     }
 
+    document.getElementById('costShiftLabel').textContent = result.mode === 'consolidated'
+      ? 'Perda do período importado'
+      : 'Perda estimada / turno';
     document.getElementById('costShift').textContent = engine.formatBRL(result.totalCostShift);
     document.getElementById('costMonth').textContent = engine.formatBRL(result.totalCostMonth);
 
@@ -164,9 +170,11 @@
     });
 
     document.getElementById('bottleneckTitle').textContent = 'Maior gargalo: ' + result.bottleneck.label;
-    document.getElementById('bottleneckText').textContent = result.bottleneck.tied
-      ? 'Há empate técnico no custo estimado. O destaque segue o pilar com menor indicador entre os empatados: ' + result.bottleneck.label + '.'
-      : 'Neste turno, o pilar que mais pesa no custo estimado das perdas é ' + result.bottleneck.label + ' (' + engine.formatBRL(result.bottleneck.costShift) + ' por turno).';
+    document.getElementById('bottleneckText').textContent = result.mode === 'consolidated'
+      ? 'No período importado, o pilar que mais pesa no custo estimado das perdas é ' + result.bottleneck.label + ' (' + engine.formatBRL(result.bottleneck.costShift) + ').'
+      : result.bottleneck.tied
+        ? 'Há empate técnico no custo estimado. O destaque segue o pilar com menor indicador entre os empatados: ' + result.bottleneck.label + '.'
+        : 'Neste turno, o pilar que mais pesa no custo estimado das perdas é ' + result.bottleneck.label + ' (' + engine.formatBRL(result.bottleneck.costShift) + ' por turno).';
 
     var recs = document.getElementById('recs');
     recs.innerHTML = '';
@@ -178,12 +186,129 @@
 
     var wa = document.getElementById('ctaWhatsappResult');
     if (wa) {
-      var msg = 'Olá! Usei a Calculadora de OEE da JB Process & Tech e gostaria de conversar sobre um diagnóstico de processos.\n\n' + engine.buildDiagnosisText(result);
+      var diagnosis = importer && result.mode === 'consolidated'
+        ? importer.buildConsolidatedDiagnosisText(result, lastImport)
+        : engine.buildDiagnosisText(result);
+      var msg = 'Olá! Usei a Calculadora de OEE da JB Process & Tech e gostaria de conversar sobre um diagnóstico de processos.\n\n' + diagnosis;
       wa.href = 'https://wa.me/5518996328579?text=' + encodeURIComponent(msg);
     }
   }
 
+  function setImportStatus(message, isError) {
+    var el = document.getElementById('importStatus');
+    if (!el) return;
+    el.textContent = message || '';
+    el.classList.toggle('is-error', Boolean(isError));
+  }
+
+  function hideImportSummary() {
+    var summary = document.getElementById('importSummary');
+    var tableWrap = document.getElementById('shiftTableWrap');
+    var clearBtn = document.getElementById('clearImport');
+    if (summary) summary.hidden = true;
+    if (tableWrap) tableWrap.hidden = true;
+    if (clearBtn) clearBtn.hidden = true;
+  }
+
+  function renderImportSummary(parsed) {
+    var summary = document.getElementById('importSummary');
+    var text = document.getElementById('importSummaryText');
+    var warnings = document.getElementById('importWarnings');
+    var tableWrap = document.getElementById('shiftTableWrap');
+    var body = document.getElementById('shiftTableBody');
+    var clearBtn = document.getElementById('clearImport');
+    if (!summary || !text || !warnings || !body) return;
+
+    var ignoredCount = parsed.ignored ? parsed.ignored.length : 0;
+    text.textContent = 'Arquivo ' + parsed.fileName + ': ' + parsed.valid.length +
+      (parsed.valid.length === 1 ? ' turno válido' : ' turnos válidos') +
+      (ignoredCount ? ', ' + ignoredCount + (ignoredCount === 1 ? ' linha ignorada.' : ' linhas ignoradas.') : '.');
+
+    warnings.innerHTML = '';
+    (parsed.ignored || []).forEach(function (item) {
+      var li = document.createElement('li');
+      li.textContent = 'Linha ' + item.line + ' (' + item.label + '): ' + item.reason;
+      warnings.appendChild(li);
+    });
+
+    body.innerHTML = '';
+    if (parsed.valid.length > 1) {
+      parsed.valid.forEach(function (row) {
+        var tr = document.createElement('tr');
+        if (parsed.consolidated.worstShift && parsed.consolidated.worstShift.line === row.line) {
+          tr.className = 'worst-shift';
+        }
+        tr.innerHTML = '<td></td><td class="num" data-col="oee"></td><td class="num" data-col="availability"></td><td class="num" data-col="performance"></td><td class="num" data-col="quality"></td><td class="num" data-col="loss"></td>';
+        tr.children[0].textContent = row.label;
+        tr.children[1].textContent = engine.formatPercent(row.result.oee);
+        tr.children[2].textContent = engine.formatPercent(row.result.availability);
+        tr.children[3].textContent = engine.formatPercent(row.result.performance);
+        tr.children[4].textContent = engine.formatPercent(row.result.quality);
+        tr.children[5].textContent = engine.formatBRL(row.result.totalCostShift);
+        body.appendChild(tr);
+      });
+      tableWrap.hidden = false;
+    } else {
+      tableWrap.hidden = true;
+    }
+
+    summary.hidden = false;
+    if (clearBtn) clearBtn.hidden = false;
+  }
+
+  function fillFormFromResult(result) {
+    var v = result.values;
+    fields.plannedMinutes.value = String(v.plannedMinutes);
+    fields.downtimeMinutes.value = String(v.downtimeMinutes);
+    fields.idealCycleSeconds.value = String(v.idealCycleSeconds);
+    fields.totalUnits.value = String(v.totalUnits);
+    fields.goodUnits.value = String(v.goodUnits);
+    fields.scrapUnits.value = String(v.scrapUnits);
+    fields.costPerHour.value = String(v.costPerHour).replace('.', ',');
+    fields.shiftsPerMonth.value = String(v.shiftsPerMonth);
+    lastEditedUnits = 'good';
+    updateCycleReadout();
+  }
+
+  function applyImport(parsed) {
+    lastImport = parsed;
+    renderImportSummary(parsed);
+    if (parsed.valid.length === 1) {
+      importMode = false;
+      fillFormFromResult(parsed.valid[0].result);
+      calculate(true);
+      setImportStatus('Planilha lida no navegador. O turno válido preencheu o formulário.', false);
+    } else {
+      importMode = true;
+      clearErrors();
+      renderResult(parsed.consolidated);
+      setImportStatus('Período consolidado com OEE ponderado. Use Limpar importação para voltar ao modo manual.', false);
+    }
+    results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function downloadBlob(filename, blob) {
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function clearImportMode() {
+    importMode = false;
+    lastImport = null;
+    hideImportSummary();
+    setImportStatus('', false);
+    var fileInput = document.getElementById('importFile');
+    if (fileInput) fileInput.value = '';
+  }
+
   function calculate(showErrors) {
+    if (importMode) return;
     updateCycleReadout();
     var raw = rawValues();
     var allBlank = Object.keys(raw).every(function (key) {
@@ -218,6 +343,7 @@
   }
 
   function fillExample() {
+    clearImportMode();
     var example = engine.EXAMPLE_INPUT;
     fields.plannedMinutes.value = String(example.plannedMinutes);
     fields.downtimeMinutes.value = String(example.downtimeMinutes);
@@ -233,6 +359,7 @@
   }
 
   function clearForm() {
+    clearImportMode();
     form.reset();
     lastEditedUnits = 'good';
     updateCycleReadout();
@@ -246,7 +373,9 @@
       copyStatus.textContent = 'Calcule um turno válido antes de copiar o diagnóstico.';
       return;
     }
-    var text = engine.buildDiagnosisText(lastResult);
+    var text = importer && lastResult.mode === 'consolidated'
+      ? importer.buildConsolidatedDiagnosisText(lastResult, lastImport)
+      : engine.buildDiagnosisText(lastResult);
     function ok() {
       copyStatus.textContent = 'Resumo copiado. Cole no WhatsApp, e-mail ou ata de reunião.';
     }
@@ -262,6 +391,9 @@
   }
 
   form.addEventListener('input', function (event) {
+    if (importMode) {
+      clearImportMode();
+    }
     var id = event.target && event.target.id;
     if (id === 'goodUnits') {
       lastEditedUnits = 'good';
@@ -319,20 +451,44 @@
     });
   }
 
-  var wa = document.querySelector('.whatsapp-float');
-  if (wa) {
-    var updateFloat = function () {
-      var targets = Array.prototype.slice.call(document.querySelectorAll('.btn, .nav-cta'));
-      wa.classList.toggle('is-hidden', targets.some(function (el) {
-        var a = wa.getBoundingClientRect();
-        var b = el.getBoundingClientRect();
-        if (b.bottom < 0 || b.top > innerHeight) return false;
-        return !(a.right < b.left - 8 || a.left > b.right + 8 || a.bottom < b.top - 8 || a.top > b.bottom + 8);
-      }));
-    };
-    addEventListener('scroll', updateFloat, { passive: true });
-    addEventListener('resize', updateFloat);
-    updateFloat();
+  if (importer) {
+    document.getElementById('downloadCsvTemplate').addEventListener('click', function () {
+      downloadBlob('modelo-oee-jbprocess.csv', new Blob([importer.buildTemplateCsv()], { type: 'text/csv;charset=utf-8' }));
+    });
+    document.getElementById('downloadXlsxTemplate').addEventListener('click', function () {
+      downloadBlob(
+        'modelo-oee-jbprocess.xlsx',
+        new Blob([importer.buildTemplateXlsx()], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+      );
+    });
+    document.getElementById('clearImport').addEventListener('click', function () {
+      clearForm();
+    });
+    document.getElementById('importFile').addEventListener('change', function (event) {
+      var file = event.target.files && event.target.files[0];
+      if (!file) return;
+      setImportStatus('Lendo ' + file.name + ' no navegador…', false);
+      importer.parseFile(file).then(function (parsed) {
+        if (!parsed.ok) {
+          lastImport = parsed;
+          hideImportSummary();
+          if (parsed.ignored && parsed.ignored.length) {
+            renderImportSummary({
+              fileName: file.name,
+              valid: [],
+              ignored: parsed.ignored,
+              consolidated: null
+            });
+            document.getElementById('importSummaryText').textContent = 'Arquivo ' + file.name + ': nenhuma linha válida.';
+          }
+          setImportStatus(parsed.error, true);
+          return;
+        }
+        applyImport(parsed);
+      }).catch(function () {
+        setImportStatus('Não foi possível ler o arquivo no navegador. Tente novamente com o modelo .csv ou .xlsx.', true);
+      });
+    });
   }
 
   updateCycleReadout();

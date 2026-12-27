@@ -7,10 +7,12 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const jsFiles = [
   'calculadora-oee/oee-engine.js',
+  'calculadora-oee/oee-import.js',
   'calculadora-oee/calculadora-oee.js',
   'scripts/lint.js',
   'scripts/build.js',
-  'tests/oee-engine.test.js'
+  'tests/oee-engine.test.js',
+  'tests/oee-import.test.js'
 ];
 
 let failed = false;
@@ -40,7 +42,10 @@ const htmlChecks = [
       'id="oeeForm"',
       'Carregar exemplo industrial',
       'Copiar resumo do diagnóstico',
-      'Imprimir / Salvar PDF'
+      'Imprimir / Salvar PDF',
+      'Baixar modelo (.csv)',
+      'Leitura 100% no navegador',
+      'oee-import.js'
     ]
   },
   {
@@ -61,6 +66,18 @@ for (const check of htmlChecks) {
     }
   }
   process.stdout.write(`ok  ${check.file}\n`);
+}
+
+const calculatorHtml = fs.readFileSync(path.join(root, 'calculadora-oee/index.html'), 'utf8');
+const calculatorJs = fs.readFileSync(path.join(root, 'calculadora-oee/calculadora-oee.js'), 'utf8');
+const calculatorCss = fs.readFileSync(path.join(root, 'calculadora-oee/calculadora-oee.css'), 'utf8');
+if (calculatorHtml.includes('whatsapp-float') || calculatorJs.includes('whatsapp-float') || calculatorCss.includes('whatsapp-float')) {
+  failed = true;
+  process.stderr.write('a calculadora ainda contém o botão flutuante do WhatsApp\n');
+}
+if (!fs.readFileSync(path.join(root, 'index.html'), 'utf8').includes('whatsapp-float')) {
+  failed = true;
+  process.stderr.write('a home deveria manter o botão flutuante do WhatsApp\n');
 }
 
 if (failed) {

@@ -97,6 +97,8 @@
       raw = raw.replace(/\./g, '').replace(',', '.');
     } else if (raw.indexOf(',') !== -1) {
       raw = raw.replace(',', '.');
+    } else if (/^-?\d{1,3}(\.\d{3})+$/.test(raw)) {
+      raw = raw.replace(/\./g, '');
     }
     if (!/^-?\d+(\.\d+)?$/.test(raw)) return NaN;
     var parsed = Number(raw);

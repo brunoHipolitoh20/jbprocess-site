@@ -81,6 +81,40 @@
     </div>
   </header>
 
+  <section class="panel import-panel no-print" aria-labelledby="importTitle">
+    <h2 id="importTitle">Importar planilha de turnos</h2>
+    <p class="panel-desc">Envie um arquivo <strong>.csv</strong> ou <strong>.xlsx</strong> com um ou mais turnos. Uma linha válida preenche o formulário. Várias linhas consolidam o período com OEE ponderado — sem média simples de percentuais.</p>
+    <p class="privacy-note">Leitura 100% no navegador — seus dados não saem do seu computador.</p>
+    <div class="import-actions">
+      <label class="btn btn-primary file-btn" for="importFile">Selecionar arquivo .csv ou .xlsx</label>
+      <input id="importFile" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+      <button class="btn" type="button" id="downloadCsvTemplate">Baixar modelo (.csv)</button>
+      <button class="btn" type="button" id="downloadXlsxTemplate">Baixar modelo (.xlsx)</button>
+      <button class="btn" type="button" id="clearImport" hidden>Limpar importação</button>
+    </div>
+    <p class="import-status" id="importStatus" role="status"></p>
+    <div class="import-summary" id="importSummary" hidden>
+      <p id="importSummaryText"></p>
+      <ul class="import-warnings" id="importWarnings"></ul>
+      <div class="table-wrap" id="shiftTableWrap" hidden>
+        <table class="loss-table shift-table" id="shiftTable">
+          <caption class="method-note">Resultado por turno</caption>
+          <thead>
+            <tr>
+              <th>Turno</th>
+              <th class="num">OEE</th>
+              <th class="num">Disponibilidade</th>
+              <th class="num">Performance</th>
+              <th class="num">Qualidade</th>
+              <th class="num">Perda (R$)</th>
+            </tr>
+          </thead>
+          <tbody id="shiftTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <div class="layout">
     <section class="panel" aria-labelledby="formTitle">
       <h2 id="formTitle">Dados do turno</h2>
@@ -149,7 +183,7 @@
 
       <div class="empty-state" id="emptyState">
         <strong>Aguardando os dados do turno</strong>
-        Preencha o formulário ou carregue o exemplo industrial para ver o OEE, as barras dos três pilares e o custo estimado das perdas.
+        Preencha o formulário, carregue o exemplo industrial ou importe uma planilha para ver o OEE, as barras dos três pilares e o custo estimado das perdas.
       </div>
 
       <div class="results" id="results" hidden aria-live="polite">
@@ -187,7 +221,7 @@
         <p class="warn" id="performanceWarn" hidden></p>
 
         <div class="finance">
-          <div class="money-card"><small>Perda estimada / turno</small><strong id="costShift">—</strong></div>
+          <div class="money-card"><small id="costShiftLabel">Perda estimada / turno</small><strong id="costShift">—</strong></div>
           <div class="money-card"><small>Projeção mensal</small><strong id="costMonth">—</strong></div>
         </div>
 
@@ -284,6 +318,7 @@
       <li>OEE = Disponibilidade × Performance × Qualidade</li>
     </ul>
     <p style="margin-top:.8rem">O custo estimado trata cada perda como tempo equivalente da linha: paradas para Disponibilidade, ritmo abaixo do ciclo ideal para Performance e tempo de ciclo das unidades defeituosas para Qualidade. A faixa de OEE é uma referência didática geral, não um laudo do seu processo.</p>
+    <p style="margin-top:.8rem">Na importação de vários turnos, o OEE do período não é a média dos percentuais. Disponibilidade usa a soma dos tempos; Performance usa a soma dos tempos ideais sobre a soma dos tempos em operação; Qualidade usa a soma das peças boas sobre a soma da produção. Os custos das perdas são a soma dos custos de cada turno.</p>
   </section>
 </main>
 
@@ -293,8 +328,8 @@
     <span><a href="/">Início</a> · <a href="/#contato">Contato</a> · <a href="/politica-de-privacidade/">Política de Privacidade</a></span>
   </div>
 </footer>
-<a class="whatsapp-float no-print" href="https://wa.me/5518996328579?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20a%20JB%20Process%20%26%20Tech." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">💬</a>
 <script src="/calculadora-oee/oee-engine.js"></script>
+<script src="/calculadora-oee/oee-import.js"></script>
 <script src="/calculadora-oee/calculadora-oee.js"></script>
 </body>
 </html>

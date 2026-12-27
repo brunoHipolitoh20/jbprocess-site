@@ -8,6 +8,7 @@ const required = [
   'index.html',
   'calculadora-oee/index.html',
   'calculadora-oee/oee-engine.js',
+  'calculadora-oee/oee-import.js',
   'calculadora-oee/calculadora-oee.js',
   'calculadora-oee/calculadora-oee.css',
   'calculadora-oee/og-calculadora-oee.png',
@@ -41,9 +42,13 @@ if (!sitemap.includes('https://jbprocesstech.com.br/calculadora-oee/')) {
 }
 
 const page = fs.readFileSync(path.join(root, 'calculadora-oee/index.html'), 'utf8');
-if (!page.includes('oee-engine.js') || !page.includes('calculadora-oee.js')) {
+if (!page.includes('oee-engine.js') || !page.includes('oee-import.js') || !page.includes('calculadora-oee.js')) {
   failed = true;
   process.stderr.write('a página da calculadora não referencia os scripts locais\n');
+}
+if (page.includes('whatsapp-float')) {
+  failed = true;
+  process.stderr.write('a página da calculadora ainda inclui o botão flutuante do WhatsApp\n');
 }
 
 if (failed) {
