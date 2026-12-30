@@ -32,10 +32,10 @@
       engine.QUESTIONS.filter(function (question) {
         return question.senso === senso.id;
       }).forEach(function (question) {
-        html += '<fieldset class="question" id="q-' + question.id + '">';
-        html += '<legend><span class="q-num">' + question.number + '.</span>' + escapeHtml(question.title) + '</legend>';
+        html += '<div class="question" id="q-' + question.id + '" role="group" aria-labelledby="label-' + question.id + '">';
+        html += '<p class="q-title" id="label-' + question.id + '"><span class="q-num">' + question.number + '.</span>' + escapeHtml(question.title) + '</p>';
         html += '<p class="criterion" id="crit-' + question.id + '">' + escapeHtml(question.criterion) + '</p>';
-        html += '<div class="score-options" role="radiogroup" aria-describedby="crit-' + question.id + '">';
+        html += '<div class="score-options" role="radiogroup" aria-labelledby="label-' + question.id + '" aria-describedby="crit-' + question.id + '">';
         engine.SCORE_SCALE.forEach(function (score) {
           var inputId = question.id + '-' + score.value;
           html += '<div class="score-option">';
@@ -43,7 +43,7 @@
           html += '<label for="' + inputId + '"><strong>' + score.value + '</strong><span>' + escapeHtml(score.label) + '</span></label>';
           html += '</div>';
         });
-        html += '</div></fieldset>';
+        html += '</div></div>';
       });
       html += '</section>';
     });
