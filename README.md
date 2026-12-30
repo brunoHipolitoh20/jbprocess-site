@@ -28,7 +28,8 @@ Site institucional desenvolvido em **HTML, CSS e JavaScript puro**, hospedado vi
 jbprocess-site/
 ├── index.html                 # Página principal do site
 ├── calculadora-oee/           # Calculadora gratuita de OEE + custo das perdas
-├── tests/                     # Testes unitários do motor de OEE
+├── diagnostico-5s/            # Diagnóstico gratuito de maturidade 5S
+├── tests/                     # Testes unitários dos motores de OEE e 5S
 ├── .nojekyll                  # Desabilita o processamento Jekyll do GitHub Pages
 └── README.md                  # Este arquivo
 ```
@@ -47,6 +48,7 @@ jbprocess-site/
 | **Conteúdo** | Artigos e guias sobre metodologias Lean |
 | **Contato** | E-mail, telefone e WhatsApp |
 | **Calculadora OEE** | Ferramenta gratuita em `/calculadora-oee/` para OEE e custo das perdas |
+| **Diagnóstico 5S** | Ferramenta gratuita em `/diagnostico-5s/` para maturidade 5S |
 
 ---
 
@@ -72,6 +74,8 @@ jbprocess-site/
 ## 🧮 Calculadora de OEE
 
 A página [`/calculadora-oee/`](https://jbprocesstech.com.br/calculadora-oee/) calcula Disponibilidade, Performance, Qualidade, OEE e o custo estimado das perdas. O motor fica em `calculadora-oee/oee-engine.js`.
+
+A página [`/diagnostico-5s/`](https://jbprocesstech.com.br/diagnostico-5s/) avalia a maturidade 5S com 25 perguntas, pontuação por senso, radar e 3 ações prioritárias. O motor fica em `diagnostico-5s/five-s-engine.js`.
 
 ```bash
 npm test
